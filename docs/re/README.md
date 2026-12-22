@@ -8,8 +8,18 @@ proven, so a later session doesn't build on a guess:
 - **guess** - and why it seems likely (byte pattern, another game, an earlier patch's notes). Promote it to verified
   before code depends on it.
 
-Addresses are for the dump in `rom.sha1` unless a note says otherwise.
+Addresses are for the dump in `rom.sha1` unless a note says otherwise. The executable and `DATA/` are Hishou-hen's byte for
+byte, so its repo's notes and addresses hold here too, and a finding made there needs no second proof.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| `archives.md` | disc contents, what it shares with its sisters, archives, compression, memory buffers, free space | verified; free space is candidates only |
+| `voices.md` | the digest and the character introductions: voice clips, their timing, where the English subtitles come from | verified |
+| `text.md` | text drawing, control codes, fonts, EXE strings and their tables, `STATUS.BPE` names | verified |
+| `scripts.md` | `TALK.BPE` event scripts: format, text opcodes, branch offsets, which are played here | verified |
+| `graphics.md` | image formats and the graphics-text survey | verified; survey limits listed there |
+| `debug.md` | game flow, disc check, addresses for the debug tool | addresses matched by code, few run yet |
+
+Tools: `tools/disc.py` (unpack the disc), `tools/bpe.py`, `tools/tak.py`, `tools/gfx.py`, `tools/movies.py`, `tools/moviesheets.py`,
+`tools/voices.py`, `tools/voicematch.py`, `tools/exedis.py` (annotated listing), `tools/exerefs.py` (who refers to an EXE address),
+`tools/portmap.py` (prequel address -> this disc's), `tools/debug/charlog.lua` + `readlog.py` (log drawn text).
