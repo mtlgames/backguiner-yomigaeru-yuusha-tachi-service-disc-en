@@ -6,7 +6,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
   No build yet.
 - **Done:** phase 0. Repo wired, tools fetched, the original boots to its title menu (`tools/routes/boot.txt`).
 - **What the disc is:** SLPS-01448, `DISK.ID` = "バックガイナー ACT.2 CD 3": the third disc of Hishou-hen. The title screen
-  is Hishou-hen's (飛翔編「うらぎりの戦場」). `EV_ACT1/` (31 files, EV01A-EV25 and OP) looks like the digest of Kakusei-hen (ACT.1);
+  is Hishou-hen's (飛翔編「うらぎりの戦場」). `EV_ACT1/` (29 files, EV01A-EV25 and OP) looks like the digest of Kakusei-hen (ACT.1);
   `DATA/` has the same kind of `.BPE` archives as the sister games; four movies are in `ZMOV/`. Guess, not yet proven:
   same engine and formats as the sister games.
 - **Next:** phase 1. Start from the sister repos (paths in AGENTS.md): port `bpe.py`, `tak.py`, `gfx.py`, `exedis.py`,
