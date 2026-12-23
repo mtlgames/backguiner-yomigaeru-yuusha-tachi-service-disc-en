@@ -24,3 +24,5 @@ One line each: the skill file it belongs in, then the fact.
 - `references/translation.md`: hand-written translation files lose trailing blanks (the Write tool strips them); add the blank a joined box needs in the script that expands the file.
 - `scripts/qa_gate.py verdict`: "None." followed by a remark under Critical or Important counts as a finding, so an `ok` report becomes `issue`. Tell the reviewer to write only "None." there (done in `tools/story_review.py`).
 - `references/pipeline.md` §Width gate: a box that is wide enough can still lose its last letters to the next field: a number padded with blanks clears what is under it ("Shooting", pilot page). Look at a shot of every row beside a number.
+- `references/graphics.md`: lettering burnt into a movie: look for the same picture as a still on the disc first (here the title logo, pixel on pixel); its outline is an exact mask, where "pixels that do not change" misses edges.
+- `references/graphics.md`: antialiased lettering drawn on black with "black = see-through" gets a dark fringe on a bright picture; draw it on black and on white and take the alpha from the difference.

@@ -430,7 +430,7 @@ CV040_05:01	movie	宮下	I'm Miyashita.	宮下です。	0.7	1.8
 CV040_05:02	movie	宮下	I'm a good shot, so I'm in charge[n]of rear support.	射撃が得意なので、後方支援を担当しています。	1.8	5.4
 CV040_05:03	movie	宮下	Please leave all the guns to me.	銃器の扱いは私に任せてください。	5.4	8.5
 CV040_05:04	movie	草加	She don't look it, but she's[n]a real Edo hothead inside.	見た目はああだけど、中身は江戸っ子だからな。	8.6	12.0
-CV040_05:05	movie	草加	Make her mad and ya better look out!	怒らすと怖えぞ。	12.0	13.9
+CV040_05:05	movie	草加	Make her mad and ya better look out!	怒らすと怖えぞ。	12.0	14.2
 CV040_05:06	movie	宮下	That's right. When I pick[n]a target, I don't miss.	そうよ、狙った標的は外さないんだから。	14.3	17.4
 CV040_06:01	movie	草加	Shizuku Kusaka.	草加雫。	0.8	2.0
 CV040_06:02	movie	草加	I'd quit the force and was driftin' when[n]the captain took me into the Mobile Unit.	警視庁を辞職してフラフラしているところを隊長に拾われて特機隊に入ったってわけだ。	2.0	8.1
@@ -471,7 +471,7 @@ CV040_13:03	movie	鈴音	But then we were attacked by the Rigolz[n]of Lucita, wh
 CV040_13:04	movie	鈴音	It was Raizetsu-sama[n]who came to my rescue.	その時助けていただいたのがライゼツ様だった。	14.4	18.8
 CV040_13:05	movie	鈴音	I shall do my utmost[n]to protect Raizetsu-sama!	私、ライゼツ様をお守りするために頑張ります！	20.0	23.4
 CV040_13:06	movie	水樹	S-Suzune...	す、鈴音…	24.4	25.5
-CV040_13:07	movie	緑川	Hey, hey! Don't you two go off[n]into your own little world!	ちょ、ちょっとちょっと！二人で世界作んないでよ！	25.5	28.6
+CV040_13:07	movie	緑川	Hey, hey! Don't you two go off[n]into your own little world!	ちょ、ちょっとちょっと！二人で世界作んないでよ！	25.5	29.6
 CV040_14:01	movie	ルシータ	I am Lucita.	わが名はルシータ。	0.7	2.3
 CV040_14:02	movie	ルシータ	Countless powers have[n]fallen into my hands.	わが手に落とした勢力は数知れず、	2.3	5.3
 CV040_14:03	movie	ルシータ	All was mine, until Raizetsu[n]and his kind stood in my way.	すべてはわがものであったのだ。ライゼツどもに邪魔されるまではな。	5.3	9.9

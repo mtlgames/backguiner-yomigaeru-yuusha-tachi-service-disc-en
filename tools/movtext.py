@@ -15,7 +15,7 @@ cards.tsv, frames counted from 0 (15 a second), measured on the whole decoded mo
 
 Files, 320x240 each:
   MOV036_cN.png      grey mask of the English (drawn white over its own mask grown by a pixel, in dark blue); the logo in
-                     colour, exactly black = see-through
+                     colour with an alpha channel
   MOV036_cN_jp.png   the strokes to fill, black and white
 """
 import subprocess
@@ -34,6 +34,7 @@ OUT, WORK, MOV = ROOT / "graphics/en/movies", ROOT / "work/gfx", ROOT / "work/mo
 W, H, UP = 320, 240, 4
 ANCHOR = {"l": "ls", "m": "ms", "r": "rs"}
 EDGE = (16, 16, 40)
+STILL = ("MOV036:c3", "MOV036:c11")  # cards over a shot that hardly moves
 
 
 def table(name: str) -> list[dict[str, str]]:
@@ -63,7 +64,12 @@ def path(row: dict[str, str], more: str = "") -> Path:
 def picture(row: dict[str, str]) -> Image.Image:
     """The English of a card: a grey mask, or the logo in colour."""
     if row["layout"] == "logo":
-        return redraw.logo(row["en"], [(121, (255, 214, 74)), (127, (255, 181, 49)), (134, (222, 90, 16))], (33, 8, 0))
+        # Drawn on black and on white: how much of the ground shows through is the alpha
+        look = [(121, (255, 214, 74)), (127, (255, 181, 49)), (134, (222, 90, 16))], (33, 8, 0)
+        black, white = (np.asarray(redraw.logo(row["en"], *look, back)).astype(int) for back in (0, 255))
+        alpha = (255 - (white - black).max(axis=2)).clip(0, 255)
+        colour = (black * 255 / np.maximum(alpha, 1)[..., None]).round().clip(0, 255) * (alpha > 0)[..., None]
+        return Image.fromarray(np.dstack([colour, alpha]).astype("uint8"), "RGBA")
     big = Image.new("L", (W * UP, H * UP))
     for text, place in zip(row["en"].split("[n]"), row["layout"].split(";")):
         size, x, y, side = place.split()
@@ -101,13 +107,28 @@ def widen(m: np.ndarray) -> np.ndarray:
 
 
 def strokes(row: dict[str, str], film: np.ndarray) -> np.ndarray:
-    """What lasts while the card stands at full strength: white for the staff, any colour for the logo."""
-    stands = film[int(row["first"]) + int(row["in"]):int(row["last"]) + 1 - int(row["out"])]
+    """The lettering and the pixels around it, which the movie's compression has mixed with it.
+
+    The logo is the title picture WALL1 95, pixel on pixel. The staff's is what stays bright while the card stands at full
+    strength. In a STILL shot skin and hair stay bright too, but not white: there it must also touch a nearly white pixel."""
     if row["layout"] == "logo":
-        lasting = stands.astype(float).std(axis=0).max(axis=2) < 16
-    else:
-        lasting = np.percentile(stands.min(axis=3), 6, axis=0) > 128
-    return widen(lasting & inside(row)) & widen(inside(row))
+        return widen(widen(np.asarray(redraw.original("DATA/WALL1", 95)).any(axis=2)))
+    least = np.percentile(standing(row, film).min(axis=3), 6, axis=0) * inside(row)
+    lasting = (least > 128) & widen(least > 170) if row["id"] in STILL else least > 100
+    return widen(lasting) & widen(inside(row))
+
+
+def standing(row: dict[str, str], film: np.ndarray) -> np.ndarray:
+    """The frames with the card at full strength."""
+    return film[int(row["first"]) + int(row["in"]):int(row["last"]) + 1 - int(row["out"])]
+
+
+def left(row: dict[str, str], film: np.ndarray, hidden: np.ndarray) -> int:
+    """Pixels of the logo card outside the English that stay orange once `hidden` is filled: the lower lines of the Japanese
+    are orange, the picture behind them only for moments. (The staff's white can't be told from a white drawing this way.)"""
+    seen = [filled(frame, hidden) for frame in standing(row, film)[::5]]
+    orange = np.mean([(a[..., 0] - a[..., 2] > 60) & (a[..., 0] > 120) for a in seen], axis=0) > 0.7
+    return int((orange & (np.asarray(picture(row))[..., 3] == 0)).sum())
 
 
 def filled(frame: np.ndarray, hidden: np.ndarray) -> np.ndarray:
@@ -124,7 +145,7 @@ def shown(row: dict[str, str], frame: np.ndarray, hidden: np.ndarray, n: int) ->
     k, ink = strength(row, n), picture(row)
     im = Image.fromarray((filled(frame, hidden) if k else frame).round().astype("uint8"))
     if row["layout"] == "logo":
-        im.paste(ink, mask=Image.fromarray((np.asarray(ink).any(axis=2) * round(255 * k)).astype("uint8")))
+        im.paste(ink.convert("RGB"), mask=ink.getchannel("A").point(lambda v: round(v * k)))
         return im
     im.paste(EDGE, mask=ink.filter(ImageFilter.MaxFilter(3)).point(lambda v: round(v * k * 0.7)))
     im.paste((255, 255, 255), mask=ink.point(lambda v: round(v * k)))

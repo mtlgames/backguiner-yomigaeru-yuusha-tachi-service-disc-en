@@ -296,15 +296,15 @@ sta2:148	weapon		Bio-Missile	生体ﾐｻｲﾙ[half]ｹﾞﾙﾄｶﾉｰ
 sta2:149	weapon		Scream Il Kry	叫び[half]ｲﾙ･ｸﾗｲ[/half]
 sta2:150	weapon		Missile Il Kry	ﾐｻｲﾙ[half]ｲﾙ･ｸﾗｲ[/half]
 sta2:151	weapon		Scatter Beam	拡散ﾋﾞｰﾑ[half]ﾍﾙｺ[/half]
-sta2:152	weapon		Shock Helco	電撃[half]ﾍﾙｺ[/half]
+sta2:152	weapon		Shock	電撃[half]ﾍﾙｺ[/half]
 sta2:153	weapon		Beam Bonzuu	ﾋﾞｰﾑ[half]ﾎﾞﾝｽﾞｰｳ[/half]
-sta2:154	weapon		Slash Bibrow	切りつけ[half]ﾋﾞﾌﾞﾛｰ[/half]
+sta2:154	weapon		Slash	切りつけ[half]ﾋﾞﾌﾞﾛｰ[/half]
 sta2:155	weapon		Eidnon Messer	ｱｲﾄﾞﾉﾝﾒｯｻｰ
 sta2:156	weapon		Did Worms	ﾃﾞｨｯﾄﾞｳｧｰﾑｽﾞ
 sta2:157	weapon		Mag Spurn	ﾏｸﾞｽﾊﾟｰﾝ
 sta2:158	weapon		Genetic Geist	ｼﾞｪﾈﾃｨｯｸｶﾞｲｽﾄ
 sta2:159	weapon		Tail Shot	ﾃｲﾙｼｮｯﾄ
-sta2:162	weapon		Halberd Marcus	ﾊﾙﾊﾞｰﾄﾞ[half]ﾏｰｶｽ[/half]
+sta2:162	weapon		Halberd	ﾊﾙﾊﾞｰﾄﾞ[half]ﾏｰｶｽ[/half]
 sta2:163	weapon		Beam Whip	ﾋﾞｰﾑｳｨｯﾌﾟ[half]ﾏｰｶｽ[/half]
 sta2:164	weapon		Earth Slash	ｱｰｽｽﾗｯｼｭ[half]ﾏｰｶｽ[/half]
 sta2:165	weapon		Beam Flobros	ﾋﾞｰﾑ[half]ﾌﾛﾌﾞﾛｽ[/half]

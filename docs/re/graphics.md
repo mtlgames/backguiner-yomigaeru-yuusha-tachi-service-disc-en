@@ -32,7 +32,10 @@ English column (phase 6; `tools/phase6.py` checks it): *drawn* = file in `graphi
 `tools/movtext.py`; *composed* = drawn over the picture of the player's disc when the build runs, never committed. Putting them into
 the disc is phase 7 (`tools/pictures.py` is still the prequel's). The cards of `MOV036`: frames, fades and places in `movies/cards.tsv`,
 measured on the decoded movie. They stand on moving pictures, so only the strokes of the Japanese are filled, row by row from the
-pixels beside them (`_jp.png` = strokes); the preview `work/gfx/movie_cards.png` shows no Japanese left. The engine must do the same.
+pixels beside them (`_jp.png` = strokes). The logo's strokes are the outline of `WALL1` 95, which stands on the same pixels; its
+English has an alpha channel. `tools/phase6.py` fails when orange of the Japanese logo lasts outside strokes and English. The staff
+cards have no such test (white can also be the drawing); they were looked at on the preview `work/gfx/movie_cards.png`. The engine
+must fill and blend the same way as `movtext.shown()`.
 
 Already English in the digest pictures: POLICE, WILD WIND, the HUD print of the cockpits. A framed picture on the wall of `EV01A` 4 has
 scribbles for a signature: scenery, not text.

@@ -113,8 +113,8 @@ def preparation(right: bool) -> Image.Image:
     return lettering(ImageChops.lighter(mask("Mission", face, x, 57), mask("Preparation", face, x, 82)))
 
 
-def logo(line: str, colours: list[tuple[float, tuple[int, int, int]]], edge_of_line: tuple[int, int, int]) -> Image.Image:
-    im = Image.new("RGB", (W, H))
+def logo(line: str, colours: list[tuple[float, tuple[int, int, int]]], edge_of_line: tuple[int, int, int], back: int = 0) -> Image.Image:
+    im = Image.new("RGB", (W, H), (back, back, back))
     face = font("RussoOne-Regular.ttf", 47)
     m = mask("BACK GUINER", face, 157, 84, slant=0.22, spacing=-1)
     box = m.getbbox()

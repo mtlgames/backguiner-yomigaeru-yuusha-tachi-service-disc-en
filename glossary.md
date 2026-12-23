@@ -160,11 +160,11 @@ The tables start from the Kakusei-hen repo's `glossary.md` (D10), so all discs r
 |---|---|---|---|---|
 | バックガイナー | Back Guiner | | official: the closing logo in `MOV035` reads BACK GUINER (D10) | BackGuiner, Back Gainer |
 | よみがえる勇者たち | The Heroes Reborn | | subtitle of the series | |
-| ガイナー転生 | Guiner Reincarnation | | subtitle of this part | |
+| ガイナー転生 | Guiner Reincarnation | | subtitle of part 1 | |
 | ガイナー | Guiner | | from the same logo | Gainer, Gyner |
 | ガイナー化 | Guiner | | | |
 | ｶﾞｲﾅｰﾁｪﾝｼﾞ | Guiner Change | | | |
-| 覚醒編 | Awakening Chapter | | part 1, this game | |
+| 覚醒編 | Awakening Chapter | | part 1; this disc retells it | |
 | 飛翔編 | Soaring Chapter | | part 2 | |
 | 完結編 | Final Chapter | | part 3, never released | |
 | ビング | Ving | | official logo VING | Bing |
@@ -223,4 +223,9 @@ The tables start from the Kakusei-hen repo's `glossary.md` (D10), so all discs r
 Ryozo Sugawara, Hisashi Hirai, Ken Otsuka, Takumi Jizomoto, Yuichi Masuda, Hideyuki Tanaka, Noriko Takahashi,
 Takashi Furukawa (Studio F), Kenichi Nohira (Studio F), Takao Kishida, Ving Kid's, Kenichi Hirasawa, Takashi Noto.
 
-## Decisions from earlier batches
+Only in this disc's opening (`MOV036`), in Japanese; the readings are guesses: 竹本純 Jun Takemoto, 森川悟 Satoru Morikawa,
+国井稔 Minoru Kunii.
+
+## Weapons named after the machine that carries them (`script/status.tsv`, `sta2:140`-`169`)
+The owner's name stays (Scream Il Kry, Beam Flobros) unless it would read as the object of a verb or as a person, or the box is
+too narrow: then the weapon stands alone (Shock, Slash, Halberd, Scatter Beam, Beam Whip, Earth Slash, Bio-Missile).

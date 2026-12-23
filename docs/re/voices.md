@@ -34,7 +34,8 @@ six-second parts were found in the prequel's movies, the other two are silence. 
 ## Character introductions - verified (all 26 started in the game, scenes `intro_01`-`intro_1a`)
 Options, third line (キャラ紹介). `TALK` file index 45: 26 characters; up to three speak, their names are the only text (op 1C). Clips
 `CV040` 0-15 and `CV041` 0-4: 21 different ones, about 7 minutes, some used for several characters. They are new recordings, on
-no other disc: **to be transcribed and translated from the sound** (phase 6).
+no other disc. The Japanese in `movies/subs.tsv` (103 lines) is a machine transcription of the sound (Whisper, `tools/voice_whisper.py`),
+translated in phase 6: **unverified, no one has checked it by ear**. The text is coherent and names match the glossary.
 Entries 04, 0D, 0E, 10 and 11 play the first one's clip (`CV040` 0) with its names over picture 508: the game's own data, not a warp
 error. They look like unfinished entries (guess); one subtitle track covers all six.
 
