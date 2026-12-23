@@ -139,6 +139,32 @@ store_image equ 0x8004DBD0
     j     message_ascii
     nop
 
+; ---- subtitles over stills (speech.asm)
+.org 0x80068204 + 8 * 0x4C      ; the handlers of three script instructions
+    .word op_voice
+.org 0x80068204 + 8 * 0x43
+    .word op_ticks
+.org 0x80068204 + 8 * 0x45
+    .word op_skip
+.org 0x8001BF30                 ; the return of the routine that sends every frame to be drawn. Not before: the layer must not be
+    j     speech_frame          ; switched on for a frame that was built without it (the GPU hangs on its old list)
+
+; ---- the cards of the opening movie (opening.asm): calls of the movie player
+.org 0x80030A98
+    jal   movie_begin           ; was sprintf
+.org 0x80030B18
+    jal   movie_end             ; was movie_after
+.org 0x8003057C
+    jal   movie_frame           ; was dec_dct_in
+.org 0x800305BC
+    jal   movie_out             ; was dec_dct_out, as the next one
+.org 0x8003018C
+    jal   movie_out
+.org 0x800301B8
+    jal   movie_load            ; was load_image
+.org 0x800305E4
+    jal   movie_wait            ; was dec_wait
+
 ; ---- window presets (800681B0, 12 bytes each: x, y, w, h, 1, 1)
 .org 0x800681CE                 ; 2, which nothing uses: h (48). Like 6, place and time, but 288 wide instead of 192. The maps
     .halfword 12                ; use it (insert.wider): there a building and a room share the line
@@ -774,6 +800,9 @@ vputc:
 .align 4
 pixels:                         ; one letter: up to 4 halfwords by 12 rows
     .fill 4 * 2 * 12, 0
+
+.include SPEECH_ASM
+.include OPENING_ASM
 
 code_end:
 .if code_end > FONT

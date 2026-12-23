@@ -61,6 +61,7 @@ entries 0-58 are archives themselves. Entries start at multiples of 0x800, or of
   of the digest from chunk 2's start over chunks 2 and 3, at most 0x70804 of their 0x80000 bytes. So only 0xF7FC bytes are free.
   The English build moves 0x5800 of them to chunk 0 (sizes in the table at 800676F4, in KB) for two script buffers of 0x7C00
   (`engine.md`). About 0x29000 bytes of heap above the block are unused as well; the text engine lives there.
+- While the opening movie plays, chunks 2 and 3 are free; the English build keeps its cards there (new file `ZMOV/CARDS.BIN`, `engine.md`).
 
 ## Free space in the EXE - candidates, not proven
 Zero runs: 8006AD3D (0x106B bytes), 8006C138 (0x420). They lie among data tables. New RAM (above) is the better route.

@@ -26,14 +26,14 @@ repo can take the files as they are). Proven by `tests/test_engine.py` (the buil
 | Address | Content |
 |---|---|
 | 800963E0 | end of the BSS; start of the heap in the original |
-| 800963F0 | code (`CODE`), at most 0x1800 bytes |
-| 80097BF0 | font (`FONT`): 95 records of u8 advance, u8 "print reads it as a code", 12 u16 rows |
-| 800985F0 | addresses of up to 1024 strings (`PTRS`) |
-| 800995F0 | the strings; the EXE file ends behind them |
-| 800AF800 | `LIMIT`: the heap must start below it. Its start is patched at 8004B91C |
+| 800963F0 | code (`CODE`), at most 0x2000 bytes; 0x16C4 are used |
+| 800983F0 | font (`FONT`): 95 records of u8 advance, u8 "print reads it as a code", 12 u16 rows |
+| 80098DF0 | addresses of up to 1024 strings (`PTRS`) |
+| 80099DF0 | the strings; the EXE file ends behind them (about 8009F000) |
+| behind it | `WORKBUF`, 0x1A40 bytes: a subtitle is drawn here. The heap starts behind it (patched at 8004B91C) |
+| 800AF800 | `LIMIT`: the heap must start below it |
 
-With the prequel's English on the 2432 texts both games have, the strings end at 8009D800, so some 0x12000 bytes are left for the rest
-and for subtitles. The game takes one block of 0x140000 bytes from the heap and nothing else (`archives.md`). `warp.lua` uses
+With all English some 0xF000 bytes are left. The game takes one block of 0x140000 bytes from the heap and nothing else (`archives.md`). `warp.lua` uses
 801F0000-801F3FFF, also in the unused part.
 
 **Script buffers** (two) are 0x7C00 bytes instead of 0x5000. Chunk 0 is full, so it grows by 0x5800 bytes at the cost of chunk 2: sizes
@@ -92,6 +92,52 @@ Sizes are constants in the code, changed so that full words and names fit (D4); 
 Only seen in the viewer's window, not in the one the game uses: `config_head` and the other `disc` messages; for `exe:06CAF0` (P
 module found) see `tools/debug/scenes.lua`. The save titles (`card_title`) are drawn by the console's memory card screen.
 
-## Not done yet
-Subtitles over the digest's stills, the introductions and the movies (D13): no code for them is in `engine.asm`. The prequel's
-`tools/asm/movies.asm` and `tools/moviedata.py` do the movies; stills need a drawer of their own (`voices.md`).
+## Subtitles over stills (digest, introductions) - verified
+Code `tools/asm/speech.asm`, data `tools/speech.py`, lines `movies/subs.tsv`; proven by `tests/test_speech.py` and
+`tools/debug/speechtour.py`: all 53 scenes played, 529 subtitles, each on its tick and matching the font pixel by pixel.
+- The table lies **behind the script** that plays the clips (`TALK` 43 and 46), and entry point 255, which no script of the game uses,
+  holds its offset. So the lines travel with the script file, and the executable has none of them.
+- Script op 4C (voice clip) looks the clip up, op 43 with 0 (counter 800818A8 = 0) starts it, op 4C without arguments and op 45
+  with 0 (end, or a skip with start) take the line away.
+- Lines are bold, white (layer colour 15) with an edge all around (colour 8, dark), in the window layer: the digest at rows 196-223, the
+  introductions at 6-33, as their portraits and names are at the bottom.
+- The hook for every frame is at the **return** of 8001BBA8, which sends the frame to the GPU. At its start the first subtitle of the
+  digest hung the GPU: the layer went on for a frame whose display list had been built without it.
+- A line that comes with a new picture is up to 25 frames late, as the picture is: the game unpacks it first.
+
+## Cards of the opening movie MOV036 - verified
+Code `tools/asm/opening.asm`, data `tools/opening.py` (layout in its docstring) as the new file `ZMOV/CARDS.BIN`, 260 KB (269,312 bytes fit), no
+footage in the patch but the averaged Japanese logo (in 256 colours, needed to take it out of the picture). Proven by
+`tests/test_opening.py` (the drawing equals `opening.draw()` byte for byte on random pictures) and `tools/debug/opentour.py` (plays
+both discs: length, dropped frames, every shot compared with the frame it must be).
+- The player (80030424) decodes a frame as 20 strips of 16 x 240 pixels, 3 bytes each; the callback 80030024 sends each to the
+  screen. While a card is on, the strips go to a buffer for the whole picture instead; the main loop draws the card once all
+  are there, then sends them. (The prequel changes each strip in the callback; the fills here cross strips.)
+- **Memory:** pool chunks 2 and 3 (from the pointer 8007D7B0, 0x7A800 bytes): picture 0x38400, colours 0x800, then the file. They hold a
+  battle or the pictures of a digest scene, nothing while the title side runs. Tested by filling them with junk during the movie:
+  title, menus and disc prompt afterwards were the same in 107 shots. Movie 36 is only played there; no other movie loads the file.
+- Without the file (another disc in the drive) the movie plays as it was: tried with a disc that lacks it.
+- **Which frame:** when a card is drawn, 8006CC6C already has the number of the next frame (800305CC fetches it), so the hook at 8003057C
+  keeps its own. Taken from 8006CC6C, every fade was a step ahead and a logo could flash after its end.
+- **Staff cards:** from half strength on each stroke pixel is filled from its two nearest clean neighbours, weighted by the squared
+  distance (row by row, as for the logo, faces got streaks). Below that the white lettering is taken out with the opacity of
+  each pixel: treated as opaque, its outlines stayed readable. `movtext.near()` and `look()`.
+- **Fades of the logo**, by kind of pixel: where the English covers the Japanese wholly, `(1 - k) * picture + k * Japanese` becomes the
+  mixture with the English by adding `k * (English - Japanese)`; other pixels as `movtext.behind()` has it, then the English on top.
+- **Speed:** a frame has 2.26 million cycles, decoding takes about 1.0. The staff cards and the logo at full strength (1.12) lose no frame.
+  The logo's fades cost 1.75 to 2.25, so frames take 5 or 6 vblanks there instead of 4 and about 19 of the 66 are dropped; sound and
+  length don't change. Saving less than a third of the drawing would not show, as the player waits for whole vblanks.
+- Loading the file adds about 2 s of black before the movie (`tools/routes/boot.txt` waits for that). A quarter of a second of it lets the
+  drive finish: a movie started 3 vblanks after the read got no data, as the pause that ends the read was still to come, and the
+  player's second try came 3 s later. It depended on the file's size to the sector; `tools/debug/moviestart.py` tries several.
+
+| Address | Was | Now |
+|---|---|---|
+| 80030A98 | `sprintf` of the movie's name | loads the cards for movie 36 |
+| 8003057C | `DecDCTin` | looks for a card in this frame |
+| 800305BC, 8003018C | `DecDCTout` | where the strip goes |
+| 800301B8 | `LoadImage` in the callback | nothing while a card is on |
+| 800305E4 | wait for the last strip | then draws the card and sends the picture |
+| 80030B18 | call after the movie | forgets the cards |
+| 8001BF30 | return of the routine that ends a frame | subtitles |
+| 80068204 + 8 * op | handlers of script ops 43, 45, 4C | subtitles |

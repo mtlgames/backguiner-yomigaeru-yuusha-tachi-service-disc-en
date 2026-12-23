@@ -1,7 +1,7 @@
-# Cold boot to the title menu (new game / load / options). Measured on the original, PCSX-Redux qa-2.
-# VING logo ~frame 600-900, then the opening movie (the first start skips it), then the title: the second start opens
-# the menu.
-1100 -
+# Cold boot to the title menu (new game / load / options). Works on the original and the English disc, PCSX-Redux qa-2.
+# VING logo ~frame 600-900, then the opening movie (from ~1070, in English ~1195: it loads its cards first; the first start
+# skips it, but not before it runs), then the title: the second start opens the menu.
+1300 -
 6 start
 500 -
 6 start

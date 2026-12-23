@@ -1,7 +1,7 @@
 # The digest and the character introductions: voice without text
 
 The parts only this disc can play. Both are speech over pictures with **no text on screen**, so both need subtitles drawn
-by us. Tools: `tools/voices.py` (cuts the clips, `--list`), `tools/voicematch.py` (finds them in the prequel's movies).
+by us: done, `engine.md` "Subtitles over stills". Tools: `tools/voices.py` (cuts the clips, `--list`), `tools/voicematch.py` (finds them in the prequel's movies).
 
 ## The digest - verified (`tests/test_formats.py`; the first scene and stage 1 after it seen in the game)
 `TALK` file index 42 (the game's number 43). Entry 01 is the prologue (`OP`), 02 plays `EV01A`, `B` and `C`, 05-1D play one archive

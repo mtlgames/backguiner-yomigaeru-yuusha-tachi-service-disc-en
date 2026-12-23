@@ -11,6 +11,7 @@ import engine
 import extract
 import font
 import gametext
+import speech
 import tak
 
 TITLE_BYTES = 64  # the BIOS memory card screen shows 32 full-width characters
@@ -137,12 +138,11 @@ def paired(number: int, script: bytes, original: bytes) -> list[tuple[tak.Ins, t
     return list(zip(new, old, strict=True))
 
 
-def talk(texts: dict[str, str]) -> bytes | None:
-    """DATA/TALK.BPE with the lines and speaker names in `texts`."""
+def talk(texts: dict[str, str]) -> bytes:
+    """DATA/TALK.BPE with the lines and speaker names in `texts`, and the subtitles of the voiced scenes."""
     data = (disc.tree() / "DATA/TALK.BPE").read_bytes()
     items = [data[o:o + s] for o, s in bpe.entries(data)]
     speakers = {row["jp"]: texts[i] for i, row in extract.load().items() if i.startswith("spk:") and i in texts}
-    changed = False
     for index, raw in enumerate(items):
         if not raw:
             continue
@@ -157,12 +157,14 @@ def talk(texts: dict[str, str]) -> bytes | None:
             missed = {off: tak.speaker(encode(speakers.get(name, name), ""))
                       for (number, off), name in extract.MISSED_NAMES.items() if number == index + 1}
             script = tak.build(wider(script, index + 1, new), new, missed)
+        if index + 1 in speech.FILES:
+            script = speech.attach(index + 1, script)
+        if new or index + 1 in speech.FILES:
             items[index] = bpe.compress(script)
             if max(len(script), len(items[index])) > engine.SCRIPT_BUFFER:
                 raise ValueError(f"script {index + 1:03d} grew to {len(script):#x} bytes ({len(items[index]):#x} packed): "
                                  f"the buffer holds {engine.SCRIPT_BUFFER:#x}")
-            changed = True
-    return bpe.pack(items, 0x800) if changed else None
+    return bpe.pack(items, 0x800)
 
 
 def status(texts: dict[str, str], strings: engine.Strings) -> bytes | None:

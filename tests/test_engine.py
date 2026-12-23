@@ -282,10 +282,30 @@ class EngineTest(unittest.TestCase):
         for n, (a, b) in enumerate(zip(words, words[1:])):
             if a >> 29 != 4:  # lb lh lwl lw lbu lhu lwr
                 continue
-            loaded, op, rs, rt = a >> 16 & 31, b >> 26, b >> 21 & 31, b >> 16 & 31
-            reads = {rs} if op not in (2, 3, 15) else set()
-            reads |= {rt} if op in (0, 4, 5) or op >> 3 == 5 else set()
-            self.assertFalse(loaded and loaded in reads, f"{engine.CODE + 4 * n:08X}: {a:08X} {b:08X}")
+            then = [b]
+            before = words[n - 1]
+            if before >> 26 in (1, 4, 5, 6, 7):  # a load in a branch's delay slot: what the branch goes to comes next, too
+                then.append(words[n + ((before & 0xFFFF ^ 0x8000) - 0x8000)])
+            elif before >> 26 in (2, 3):
+                goal = (0x80000000 | (before & 0x3FFFFFF) << 2) - engine.FILE_BASE
+                then = [struct.unpack_from("<I", self.exe, goal)[0]]
+            for b in then:
+                loaded, op, rs, rt = a >> 16 & 31, b >> 26, b >> 21 & 31, b >> 16 & 31
+                reads = {rs} if op not in (2, 3, 15) else set()
+                reads |= {rt} if op in (0, 4, 5) or op >> 3 == 5 else set()
+                self.assertFalse(loaded and loaded in reads, f"{engine.CODE + 4 * n:08X}: {a:08X} {b:08X}")
+
+    def test_no_multiplication_right_after_a_result(self):
+        """On the console a mult or div within two instructions of a mflo can spoil what that reads; not in the emulated CPU."""
+        start, stop = engine.CODE - engine.FILE_BASE, engine.FONT - engine.FILE_BASE
+        words = struct.unpack(f"<{(stop - start) // 4}I", self.exe[start:stop])
+        found = 0
+        for n, w in enumerate(words):
+            if w >> 26 == 0 and w & 0x3F in (0x10, 0x12):  # mfhi mflo
+                found += 1
+                for b in words[n + 1:n + 3]:
+                    self.assertFalse(b >> 26 == 0 and b & 0x3F in range(0x18, 0x1C), f"{engine.CODE + 4 * n:08X}")
+        self.assertGreater(found, 10)
 
 
 class EnglishTest(unittest.TestCase):

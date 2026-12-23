@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXE = "SLPS_014.48"
+NEW = {"ZMOV/CARDS.BIN"}  # files the original disc doesn't have (tools/opening.py)
 
 
 def cue() -> Path | None:
@@ -41,7 +42,7 @@ def tree() -> Path:
 
 
 def pack(files: dict[str, bytes], image: Path) -> None:
-    """Write image (.bin) and its .cue: the original disc with `files` ({"DATA/TALK.BPE": bytes}) replaced.
+    """Write image (.bin) and its .cue: the original disc with `files` ({"DATA/TALK.BPE": bytes}) replaced, those in NEW added.
 
     The unpacked tree is never touched: replaced files go to a temporary folder that the layout names one by one.
     """
@@ -54,10 +55,14 @@ def pack(files: dict[str, bytes], image: Path) -> None:
         layout.getroot().find("track/license").set("file", "../disc/tree/license_data.dat")
         for n, (path, data) in enumerate(files.items()):
             *dirs, name = path.split("/")
-            node = root
+            folder = root
             for d in dirs:
-                node = node.find(f"dir[@name='{d}']") if node is not None else None
-            node = node.find(f"file[@name='{name}']") if node is not None else None
+                folder = folder.find(f"dir[@name='{d}']") if folder is not None else None
+            node = folder.find(f"file[@name='{name}']") if folder is not None else None
+            if node is None and path in NEW:
+                last = folder.findall("file")[-1]
+                node = ET.Element("file", {"name": name, "type": "data", "date": last.get("date")})
+                folder.insert(list(folder).index(last) + 1, node)
             if node is None:
                 raise KeyError(f"the disc has no file {path}")
             new = Path(tmp) / f"{n:03d}.bin"

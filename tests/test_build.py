@@ -18,7 +18,10 @@ import extract  # noqa: E402
 import gametext  # noqa: E402
 import insert  # noqa: E402
 import marker  # noqa: E402
+import opening  # noqa: E402
+import pictures  # noqa: E402
 import romdiff  # noqa: E402
+import speech  # noqa: E402
 import tak  # noqa: E402
 
 HEADER_SIZE = range(0x1C, 0x20)
@@ -66,7 +69,7 @@ class MarkerTest(unittest.TestCase):
 
     def test_only_these_files_change(self):
         kinds = {("DATA/TALK.BPE" if n[0].isdigit() or n.startswith("spk:") else "DATA/STATUS.BPE") for n in self.new
-                 if not n.startswith("exe:")}
+                 if not n.startswith("exe:")} | {"DATA/TALK.BPE"}  # it has the subtitles, too
         self.assertEqual(set(self.files), {disc.EXE, *kinds})
 
     def test_exe_writes(self):
@@ -122,8 +125,11 @@ class MarkerTest(unittest.TestCase):
         for number, (a, b) in enumerate(zip(old, new), 1):
             if a == b:
                 continue
-            missed = None
-            for two, one in insert.paired(number, unpacked(b), unpacked(a)):
+            missed, script = None, unpacked(b)
+            if number in speech.FILES:
+                script, tail = speech.split(script)
+                self.assertTrue(tail)
+            for two, one in insert.paired(number, script, unpacked(a)):
                 if one is None:  # a name plate the original forgot: only here may the build add an instruction
                     self.assertEqual((two.op, two.flags, len(two.args)), (0x59, 0, 1))
                     missed = two.args[0][1][:-1]
@@ -182,7 +188,28 @@ class EnglishTest(MarkerTest):
             super().check_whole(named, windows, speakers)
 
     def test_the_build_uses_script(self):
-        self.assertEqual(build.files(), self.files)
+        made = build.files()
+        self.assertEqual({k: v for k, v in made.items() if k in self.files}, self.files)
+        self.assertEqual(set(made) - set(self.files), {f"{n}.BPE" for n in (*pictures.CARDS, *pictures.COMPOSED)} | disc.NEW)
+        self.assertEqual(made[opening.PATH], opening.build())
+        self.pictures(made)
+
+    def pictures(self, made):
+        """Only the listed pictures change, and of the disc's own ones neither the palette nor most of the pixels."""
+        for name, numbers in {**pictures.CARDS, **pictures.COMPOSED}.items():
+            old, new = entries(original(f"{name}.BPE")), entries(made[f"{name}.BPE"])
+            self.assertEqual(len(old), len(new))
+            self.assertEqual([n for n, (a, b) in enumerate(zip(old, new)) if a != b], sorted(numbers), name)
+            for n in numbers:
+                a, b = unpacked(old[n]), unpacked(new[n])
+                at = pictures.PIXELS
+                self.assertEqual((len(a), a[:pictures.HEAD], a[at - 12:at]), (len(b), b[:pictures.HEAD], b[at - 12:at]))
+                if name in pictures.COMPOSED:
+                    self.assertEqual(a[:at], b[:at])
+                    self.assertLess(sum(x != y for x, y in zip(a[at:], b[at:])), 0.35 * len(a), f"{name} {n}")
+                else:
+                    self.assertEqual(b[pictures.HEAD:pictures.HEAD + 2], b"\0\0")  # colour 0 is see-through, no other one
+                    self.assertNotIn(b"\0\0", {b[k:k + 2] for k in range(pictures.HEAD + 2, pictures.HEAD + 2 * max(b[at:]) + 2, 2)})
 
 
 if __name__ == "__main__":

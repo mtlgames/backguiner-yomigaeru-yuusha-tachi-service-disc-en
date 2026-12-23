@@ -1,21 +1,29 @@
-"""Puts the redrawn pictures (tools/redraw.py) into WALL1, WALL2 and WALL3.BPE; build.py calls files().
+"""Puts the redrawn pictures (tools/redraw.py) into WALL1, WALL2, WALL3 and the digest's EV12A; build.py calls files().
+
+    python -X utf8 tools/pictures.py      -> work/gfx/in_build.png: every changed picture as the build has it
 
 They are 320x240 TIMs with 256 colours of their own. Colour 0 of the cards and logos is 0000, see-through; no other colour
-may be 0000. The publisher card is the disc's own picture: only the pixels the redraw changes get a new colour number, from
-the palette that is there.
+may be 0000. The composed ones (redraw.COMPOSED) are the disc's own pictures: only the pixels the redraw changes get a new
+colour number, from the palette that is there.
 """
 import struct
+import sys
 from functools import lru_cache
+from pathlib import Path
 
 from PIL import Image, ImageChops
 
-import bpe
-import disc
-import gfx
-import redraw
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT / "tools"))
+import bpe  # noqa: E402
+import disc  # noqa: E402
+import gfx  # noqa: E402
+import redraw  # noqa: E402
 
 HEAD, CLUT, PIXELS, SIZE = 20, 0x200, 20 + 0x200 + 12, 77344  # TIM: header and CLUT block head, colours, image block head
-CARDS = {"WALL1": (89, 94), "WALL2": tuple(range(9))}
+CARDS = {"DATA/WALL1": (89, 94, 95), "DATA/WALL2": tuple(range(29))}
+COMPOSED = {"DATA/WALL3": (0, 59), "EV_ACT1/EV12A": (1,)}
+WALLS = [f"DATA/WALL{n}" for n in range(4)]
 FAINT = 20  # the shadows are 40 to 48 at their brightest channel
 
 
@@ -64,19 +72,41 @@ def patched(tim: bytes, im: Image.Image) -> bytes:
 
 
 def files() -> dict[str, bytes]:
-    todo = {name: {n: Image.open(redraw.OUT / f"{name}_{n}.png") for n in numbers} for name, numbers in CARDS.items()}
-    todo["WALL3"] = {0: redraw.publisher()}
+    todo = {name: {n: Image.open(redraw.OUT / f"{Path(name).name}_{n}.png") for n in numbers} for name, numbers in CARDS.items()}
+    todo |= {name: {n: redraw.COMPOSED[f"{Path(name).name}_{n}"]() for n in numbers} for name, numbers in COMPOSED.items()}
     archives, out = {}, {}
-    for number in range(4):
-        data = (disc.tree(1) / f"DATA/WALL{number}.BPE").read_bytes()
-        archives[f"WALL{number}"] = [data[o:o + s] for o, s in bpe.entries(data)]
-    most = max(len(raw) for items in archives.values() for raw in items)  # one routine (8001F538) loads all four
+    for name in {**todo, **dict.fromkeys(WALLS)}:
+        data = (disc.tree() / f"{name}.BPE").read_bytes()
+        archives[name] = [data[o:o + s] for o, s in bpe.entries(data)]
+    most = max(len(raw) for name in WALLS for raw in archives[name])  # one routine loads an entry of any of the four
     for name, images in todo.items():
         items = archives[name]
         for n, im in images.items():
             tim = bpe.decompress(items[n])
-            items[n] = bpe.compress(patched(tim, im) if name == "WALL3" else lettering(tim, im))
-            if len(items[n]) > most:
+            items[n] = bpe.compress(patched(tim, im) if name in COMPOSED else lettering(tim, im))
+            if name in WALLS and len(items[n]) > most:
                 raise ValueError(f"{name} {n}: {len(items[n])} bytes packed, more than any entry of the four archives ({most})")
-        out[f"DATA/{name}.BPE"] = bpe.pack(items, 0x800)
+        out[f"{name}.BPE"] = bpe.pack(items, 0x800 if name in WALLS else 4)
     return out
+
+
+def main() -> int:
+    """The pictures of the build, and under each composed one the picture of the disc."""
+    shown = []
+    for path, data in files().items():
+        name = path.removesuffix(".BPE")
+        items = [data[o:o + s] for o, s in bpe.entries(data)]
+        for n in (*CARDS.get(name, ()), *COMPOSED.get(name, ())):
+            shown.append(gfx.images(items[n])[0])
+            if name in COMPOSED:
+                shown.append(redraw.original(name, n))
+    sheet = Image.new("RGB", (6 * 324, -(-len(shown) // 6) * 244), (90, 0, 90))
+    for k, im in enumerate(shown):
+        sheet.paste(im, (k % 6 * 324, k // 6 * 244))
+    sheet.save(ROOT / "work/gfx/in_build.png")
+    print(f"{len(shown)} pictures, work/gfx/in_build.png")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

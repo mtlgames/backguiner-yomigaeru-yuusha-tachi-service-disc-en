@@ -1,12 +1,14 @@
-"""Builds the English executable: the text engine (tools/asm/engine.asm), its font and the strings of the EXE.
+"""Builds the English executable: the text engine (tools/asm/engine.asm, speech.asm), its font and the strings of the EXE.
 
 The payload lies between the game's BSS and its heap, so the EXE file grows to reach it (docs/re/engine.md):
-CODE, FONT (tools/font.py), PTRS (u32 addresses of up to 1024 strings), the strings. A string of the original EXE stays
-where it is and becomes the 3-byte code [str:N]: no reference to it has to change.
+CODE, FONT (tools/font.py), PTRS (u32 addresses of up to 1024 strings), the strings. Behind the file, up to the heap, are
+the WORKBUF_SIZE bytes the subtitles are drawn in. A string of the original EXE stays where it is and becomes the 3-byte code
+[str:N]: no reference to it has to change.
 """
 import struct
 import subprocess
 import tempfile
+from functools import cache
 from pathlib import Path
 
 import font
@@ -16,10 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 FILE_BASE = 0x80010000 - 0x800  # address of file offset 0
 BSS_END = 0x800963E0
 CODE = 0x800963F0
-FONT = CODE + 0x1800
+FONT = CODE + 0x2000
 PTRS = FONT + 0xA00
 MAX_STRINGS = 1024
 STRINGS = PTRS + 4 * MAX_STRINGS
+WORKBUF_SIZE = 0x1A40
 LIMIT = 0x800AF800  # the heap must keep the game's one block of 0x140000 bytes, and the block must end below 801F0000,
 # where the debug tools keep their log (tools/debug/warp.lua)
 SCRIPT_BUFFER, SCRIPT_BUFFER_JP = 0x7C00, 0x5000  # bytes for a script of TALK.BPE, packed or not: ours, the original's
@@ -52,6 +55,17 @@ class Strings:
         return bytes(table), bytes(body)
 
 
+@cache
+def symbols() -> dict[str, int]:
+    """Addresses of the labels in tools/asm; the code comes before the strings, so they hold for every build."""
+    import extract
+    with tempfile.TemporaryDirectory() as tmp:
+        listing = Path(tmp) / "symbols.txt"
+        build(extract.exe_bytes(), {}, Strings(), listing)
+        rows = [line.split() for line in listing.read_text().splitlines()]
+    return {r[1]: int(r[0], 16) for r in rows if len(r) == 2 and not r[1].startswith(("@", "."))}
+
+
 def armips() -> Path:
     found = next((p for p in (ROOT / "tools/armips").glob("armips*") if p.is_file()), None)
     if found is None:
@@ -62,12 +76,14 @@ def armips() -> Path:
 def assemble(exe: bytes, end: int, listing: Path | None = None) -> bytes:
     """The EXE with the code and hooks in it. `end`: start of the heap."""
     symbols = {"CODE": CODE, "FONT": FONT, "PTRS": PTRS, "PAYLOAD_END": end, "SCRIPT_BUFFER": SCRIPT_BUFFER,
-               "SCRIPT_MORE": SCRIPT_MORE}
+               "SCRIPT_MORE": SCRIPT_MORE, "WORKBUF": end - WORKBUF_SIZE, "WORKBUF_SIZE": WORKBUF_SIZE}
     (ROOT / "work").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="asm_", dir=ROOT / "work") as tmp:
         target = Path(tmp) / "exe.bin"
         target.write_bytes(exe)
-        args = [str(armips()), str(ROOT / "tools/asm/engine.asm"), "-erroronwarning", "-strequ", "EXE_FILE", target.as_posix()]
+        args = [str(armips()), str(ROOT / "tools/asm/engine.asm"), "-erroronwarning", "-strequ", "EXE_FILE", target.as_posix(),
+                "-strequ", "SPEECH_ASM", (ROOT / "tools/asm/speech.asm").as_posix(),
+                "-strequ", "OPENING_ASM", (ROOT / "tools/asm/opening.asm").as_posix()]
         for name, value in symbols.items():
             args += ["-equ", name, f"0x{value:X}"]
         if listing:
@@ -90,7 +106,7 @@ def build(exe: bytes, texts: dict[int, bytes], strings: Strings, listing: Path |
         out[at:at + room] = code.ljust(room, b"\0")
     table, body = strings.layout()
     size = -(-(STRINGS + len(body) - FILE_BASE) // 0x800) * 0x800
-    end = FILE_BASE + size
+    end = FILE_BASE + size + WORKBUF_SIZE
     if end > LIMIT:
         raise ValueError(f"payload ends at {end:08X}, over the limit {LIMIT:08X}")
     out += bytes(size - len(out))

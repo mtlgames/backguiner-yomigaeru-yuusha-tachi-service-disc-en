@@ -21,16 +21,17 @@ import check_rom  # noqa: E402
 import disc  # noqa: E402
 import extract  # noqa: E402
 import insert  # noqa: E402
+import opening  # noqa: E402
+import pictures  # noqa: E402
 
 
 def files(marker: bool = False, qa: dict[str, str] | None = None) -> dict[str, bytes]:
     """{path on the disc: new bytes}"""
     if marker:
         import marker as marker_text
-        texts = marker_text.texts()
-    else:
-        texts = {name: row["en"] for name, row in extract.load().items() if row["en"]}
-    return insert.files(texts | (qa or {}))
+        return insert.files(marker_text.texts() | (qa or {}))
+    texts = {name: row["en"] for name, row in extract.load().items() if row["en"]}
+    return insert.files(texts | (qa or {})) | pictures.files() | {opening.PATH: opening.build()}
 
 
 def main() -> int:

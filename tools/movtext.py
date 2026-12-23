@@ -5,8 +5,8 @@
 
 The movie is not re-encoded: the engine is to change the decoded picture before it is shown, as in the prequel. Its cards
 stand on sky or black; these stand on moving pictures. So the Japanese is not covered by a band: only its strokes are
-filled, each row straight from the pixel left of a stroke to the pixel right of it, and the English goes over that. While
-the large logo is faint, in its fades, it is taken out of the picture instead (behind()).
+filled, each pixel of the staff's from the two nearest clean ones (near()), the logo row by row (filled()), and the English
+goes over that. While lettering is faint, in the fades, it is taken out of the picture instead (behind()).
 
 cards.tsv, frames counted from 0 (15 a second), measured on the whole decoded movie:
   first, last  every frame with Japanese lettering on it, however faint
@@ -38,6 +38,9 @@ ANCHOR = {"l": "ls", "m": "ms", "r": "rs"}
 EDGE = (16, 16, 40)
 STILL = ("MOV036:c3", "MOV036:c11")  # cards over a shot that hardly moves
 UNMIX = 0.35, 0.65 # strengths of the logo between which behind() goes from taking it out to filling it
+FAINT = 0.5  # the staff's lettering is taken out below this strength, filled from it on: the console has no time for both
+FAR = 31  # near() looks no further along a row
+WHITE = 253  # the staff's lettering, measured
 
 
 def table(name: str) -> list[dict[str, str]]:
@@ -140,7 +143,39 @@ def left(row: dict[str, str], film: np.ndarray, hidden: np.ndarray) -> int:
     return int((orange & (np.asarray(picture(row))[..., 3] == 0)).sum())
 
 
+def nearest(hidden: np.ndarray) -> tuple[np.ndarray, ...]:
+    """For every hidden pixel, in the order of np.nonzero: (its y and x; y and x of the nearest clean pixel left, right,
+    above or below and of the second nearest, 2 rows each; how much of 256 the second counts: by the squared distances)."""
+    y, x = np.mgrid[:H, :W]
+    none = 10 ** 6
+    ways = np.stack([
+        x - np.maximum.accumulate(np.where(hidden, -none, x), axis=1),
+        np.minimum.accumulate(np.where(hidden, none, x)[:, ::-1], axis=1)[:, ::-1] - x,
+        y - np.maximum.accumulate(np.where(hidden, -none, y), axis=0),
+        np.minimum.accumulate(np.where(hidden, none, y)[::-1], axis=0)[::-1] - y])[:, hidden]
+    ways[:2][ways[:2] > FAR] = none
+    order = np.argsort(ways, axis=0, kind="stable")[:2]
+    far = np.take_along_axis(ways, order, 0)
+    if far.size and far.max() > max(H, W):
+        raise ValueError("a pixel with less than two clean ones around it")
+    ys, xs = np.nonzero(hidden)
+    down, right = np.array([0, 0, -1, 1])[order] * far, np.array([-1, 1, 0, 0])[order] * far
+    a, b = far ** 2
+    return ys, xs, ys + down, xs + right, np.rint(256 * a / (a + b)).astype(int)
+
+
+def near(frame: np.ndarray, hidden: np.ndarray) -> np.ndarray:
+    """The staff's strokes filled. (Row by row, as filled() does it, faces get streaks: the mean error on frames without
+    lettering is 17 to 22 levels there, 12 to 15 here, and no smaller with all four neighbours.)"""
+    out = frame.astype(float)
+    y, x, ys, xs, second = nearest(hidden)
+    a, b = out[ys, xs]
+    out[y, x] = a + (b - a) * second[:, None] / 256
+    return out
+
+
 def filled(frame: np.ndarray, hidden: np.ndarray) -> np.ndarray:
+    """The logo's strokes filled, each row straight from the pixel left of a stroke to the one right of it."""
     out, x = frame.astype(float), np.arange(W)
     for y in np.nonzero(hidden.any(axis=1))[0]:
         ok = ~hidden[y]
@@ -150,25 +185,47 @@ def filled(frame: np.ndarray, hidden: np.ndarray) -> np.ndarray:
 
 
 def look(row: dict[str, str], film: np.ndarray) -> np.ndarray:
-    """The Japanese logo as the movie shows it: its mean over the frames at full strength. (The still WALL1 95 has other
-    levels and sharper colour edges: taken out of a frame, it leaves coloured outlines.)"""
-    return standing(row, film).mean(axis=0)
+    """The Japanese as the movie shows it: colour times opacity, and opacity from 0 to 255.
+
+    The logo: opaque, its mean over the frames at full strength. (The still WALL1 95 has other levels and sharper colour
+    edges: taken out of a frame, it leaves coloured outlines.) The staff's lettering is white and its edges are half
+    see-through: how much, the frames at full strength tell, compared with near(). Taken out as if opaque, its outlines stay.
+    In a STILL shot skin and hair can pass for lettering all the time: there the fade in, over another shot, has a say too."""
+    if row["layout"] == "logo":
+        return np.dstack([standing(row, film).mean(axis=0), np.full((H, W), 255.0)])
+    hidden, first, start = strokes(row, film), int(row["first"]), int(row["in"])
+
+    def opacity(numbers):
+        over = under = 0
+        for n in numbers:
+            k, back = strength(row, n), near(film[n], hidden)[hidden]
+            over = over + k * ((film[n][hidden] - back) * (WHITE - back)).sum(axis=1)
+            under = under + ((k * (WHITE - back)) ** 2).sum(axis=1)
+        return over / np.maximum(under, 1)
+
+    seen = opacity(range(first + start, int(row["last"]) + 1 - int(row["out"]), 2))
+    if row["id"] in STILL:
+        seen = np.minimum(seen, opacity(range(first, first + start // 2)) + 0.05)
+    out = np.zeros((H, W, 4))
+    out[hidden] = seen.clip(0, 1)[:, None] * np.array([WHITE, WHITE, WHITE, 255])
+    return out
 
 
-def behind(row: dict[str, str], frame: np.ndarray, hidden: np.ndarray, n: int, logo: np.ndarray | None = None) -> np.ndarray:
-    """A frame without the Japanese, before the English goes on.
+def behind(row: dict[str, str], frame: np.ndarray, hidden: np.ndarray, n: int, japanese: np.ndarray) -> np.ndarray:
+    """A frame without the Japanese, before the English goes on; japanese = look().
 
-    The staff's strokes are filled. The logo is too large for that while the English is too faint to cover the fill: below
-    a strength of UNMIX[0] it is taken out of the mixture instead, from UNMIX[1] on it is filled, between them the two blend."""
-    k = strength(row, n)
+    While the lettering is faint, the English is too faint to cover a fill: there it is taken out of the mixture instead.
+    The logo below a strength of UNMIX[0]; from UNMIX[1] on it is filled, between them the two blend. The staff's below FAINT."""
+    k, logo = strength(row, n), row["layout"] == "logo"
     if not k:
         return frame.astype(float)
-    fill = 1.0 if row["layout"] != "logo" else min(1.0, max(0.0, (k - UNMIX[0]) / (UNMIX[1] - UNMIX[0])))
+    fill = min(1.0, max(0.0, (k - UNMIX[0]) / (UNMIX[1] - UNMIX[0]))) if logo else float(k >= FAINT)
+    fills = filled if logo else near
     if fill == 1:
-        return filled(frame, hidden)
-    out, on = frame.astype(float), outline()
-    out[on] = ((out[on] - k * logo[on]) / (1 - k)).clip(0, 255)
-    return out + fill * (filled(frame, hidden) - out) if fill else out
+        return fills(frame, hidden)
+    out, on = frame.astype(float), outline() if logo else hidden
+    out[on] = ((out[on] - k * japanese[on, :3]) / (1 - k * japanese[on, 3:] / 255)).clip(0, 255)
+    return out + fill * (fills(frame, hidden) - out) if fill else out
 
 
 def print_left(back: np.ndarray, logo: np.ndarray) -> float:
@@ -187,25 +244,30 @@ def fades(row: dict[str, str], film: np.ndarray, hidden: np.ndarray) -> list[tup
     for n in [*range(first, first + int(row["in"])), *range(last + 1 - int(row["out"]), last + 1)]:
         k, back = strength(row, n), behind(row, film[n], hidden, n, logo)
         moved = np.abs(back - film[n]).max(axis=2) - 40
-        out.append((n, print_left(back, logo), int((moved > 255 * k).sum())))
+        out.append((n, print_left(back, logo[..., :3]), int((moved > 255 * k).sum())))
     return out
 
 
-def shown(row: dict[str, str], frame: np.ndarray, hidden: np.ndarray, n: int, logo: np.ndarray | None = None) -> Image.Image:
-    """A frame as the game is to show it. The logo card needs look()."""
-    k, ink = strength(row, n), picture(row)
-    im = Image.fromarray(behind(row, frame, hidden, n, logo).round().astype("uint8"))
+def shown(row: dict[str, str], frame: np.ndarray, hidden: np.ndarray, n: int, japanese: np.ndarray) -> Image.Image:
+    """A frame as the game is to show it; japanese = look()."""
+    k, (colour, alpha) = strength(row, n), layer(row, picture(row))
+    back = behind(row, frame, hidden, n, japanese)
+    return Image.fromarray((back * (1 - k * alpha[..., None]) + k * colour).round().clip(0, 255).astype("uint8"))
+
+
+def layer(row: dict[str, str], ink: Image.Image) -> tuple[np.ndarray, np.ndarray]:
+    """(colour times alpha, alpha from 0 to 1) of picture(row): the letters of the staff cards get their edge here."""
     if row["layout"] == "logo":
-        im.paste(ink.convert("RGB"), mask=ink.getchannel("A").point(lambda v: round(v * k)))
-        return im
-    im.paste(EDGE, mask=ink.filter(ImageFilter.MaxFilter(3)).point(lambda v: round(v * k * 0.7)))
-    im.paste((255, 255, 255), mask=ink.point(lambda v: round(v * k)))
-    return im
+        both = np.asarray(ink).astype(float)
+        return both[..., :3] * both[..., 3:] / 255, both[..., 3] / 255
+    edge, letter = (np.asarray(m).astype(float) / 255 for m in (ink.filter(ImageFilter.MaxFilter(3)), ink))
+    edge = 0.7 * edge * (1 - letter)
+    return edge[..., None] * np.array(EDGE) + letter[..., None] * 255, edge + letter
 
 
 def measure(row: dict[str, str], film: np.ndarray) -> str:
     m, out = strokes(row, film), []
-    hidden, logo = widen(m), look(row, film) if row["layout"] == "logo" else None
+    hidden, logo = widen(m), look(row, film)[..., :3] if row["layout"] == "logo" else None
     first, last = int(row["first"]), int(row["last"])
     for n in [*range(first - 4, first + int(row["in"]) + 3), *range(last - int(row["out"]) - 2, last + 5)]:
         if logo is not None:  # measured / as strength() has it
@@ -230,9 +292,9 @@ def main() -> int:
         picture(row).save(path(row))
         Image.fromarray(hidden).save(path(row, "_jp"))
         first, last = int(row["first"]), int(row["last"])
-        step, logo = (last - first) // 4, look(row, film) if row["layout"] == "logo" else None
+        step, japanese = (last - first) // 4, look(row, film)
         for x, n in enumerate((first + step, first + 6, first + step + 1, first + 2 * step, first + 3 * step, last - 6)):
-            im = Image.fromarray(film[n]) if x == 0 else shown(row, film[n], hidden, n, logo)
+            im = Image.fromarray(film[n]) if x == 0 else shown(row, film[n], hidden, n, japanese)
             sheet.paste(im, (x * (W + 4), y * (H + 4)))
     sheet.save(WORK / "movie_cards.png")
     print(f"{len(rows)} cards, work/gfx/movie_cards.png (first column: the original)")

@@ -29,10 +29,10 @@ read on a sheet; movie text on screen for under a second.
 | G37 | ガルデラント RE-99 | `EV12A` 1 | **only on this disc**: caption at the bottom left of a digest picture (`EV_ACT1/EV12A.BPE`). The prequel's scrolling caption in `MOV014` is longer: 特機隊専用輸送機 ガルデラント RE-99, there "Mobile Unit Transport Galderant RE-99" | composed: `redraw.galderant()` |
 
 English column (phase 6; `tools/phase6.py` checks it): *drawn* = file in `graphics/en/`, lettering only, made by `tools/redraw.py` or
-`tools/movtext.py`; *composed* = drawn over the picture of the player's disc when the build runs, never committed. Putting them into
-the disc is phase 7 (`tools/pictures.py` is still the prequel's). The cards of `MOV036`: frames, fades and places in `movies/cards.tsv`,
-measured on the decoded movie. They stand on moving pictures, so only the strokes of the Japanese are filled, row by row from the
-pixels beside them (`_jp.png` = strokes). The logo's strokes are the outline of `WALL1` 95, which stands on the same pixels; its
+`tools/movtext.py`; *composed* = drawn over the picture of the player's disc when the build runs, never committed. `tools/pictures.py` puts them into the
+archives, the engine draws the cards into the movie (`engine.md`). The cards of `MOV036`: frames, fades and places in `movies/cards.tsv`,
+measured on the decoded movie. They stand on moving pictures, so only the strokes of the Japanese are filled, from the
+pixels beside them: the logo row by row, the staff's from the two nearest (`_jp.png` = strokes). The logo's strokes are the outline of `WALL1` 95, which stands on the same pixels; its
 English has an alpha channel. `tools/phase6.py` fails when orange of the Japanese logo lasts outside strokes and English. The staff
 cards have no such test (white can also be the drawing); they were looked at on the preview `work/gfx/movie_cards.png`.
 
@@ -41,8 +41,8 @@ large to fill while the English is faint, the ship behind it would be torn into 
 `(frame - k * logo) / (1 - k)` on the pixels of `WALL1` 95, k = strength. `logo` is the logo **as the movie shows it**, the mean of
 the frames at full strength (`movtext.look()`; 11665 pixels): `WALL1` 95 itself has other levels and leaves coloured outlines.
 From k = 0.35 to 0.65 this blends over to the fill (`UNMIX`), as noise grows with 1 / (1 - k). `phase6.py` tests every frame of
-the fades for torn picture and Japanese left. The staff's thin lettering is filled in its fades too. The engine must do the same
-as `movtext.shown()`, with `behind()` for the picture under the English; `look()` is made when the build runs, never committed.
+the fades for torn picture and Japanese left. The staff's thin lettering is taken out below half strength too, with an opacity per pixel (it is white). The engine does the same as
+`movtext.shown()`, but fills nothing that the English covers wholly; `look()` is made when the build runs, never committed.
 
 Already English in the digest pictures: POLICE, WILD WIND, the HUD print of the cockpits. A framed picture on the wall of `EV01A` 4 has
 scribbles for a signature: scenery, not text.

@@ -24,13 +24,15 @@ class Ins:
 
 
 def parse(data: bytes) -> tuple[int, list[int], list[Ins]]:
-    """Header count, 256 entry points, instructions. Raises unless every byte from CODE to the end parses."""
+    """Header count, 256 entry points, instructions. Raises unless every byte from CODE to the end parses.
+
+    Behind the end may be the build's table of subtitles, which entry point 255 names (speech.py)."""
     if data[:4] != MAGIC:
         raise ValueError("no TAK magic")
     size, count = struct.unpack_from("<HH", data, 4)
-    if size != len(data):
-        raise ValueError(f"header size {size:#x}, file {len(data):#x}")
     slots = list(struct.unpack_from(f"<{SLOTS}H", data, 8))
+    if size != len(data) and not size <= slots[-1] < len(data):
+        raise ValueError(f"header size {size:#x}, file {len(data):#x}")
     out, p = [], CODE
     while p < size:
         out.append(instruction(data, p))
