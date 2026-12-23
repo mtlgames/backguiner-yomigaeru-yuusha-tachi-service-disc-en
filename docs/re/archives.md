@@ -57,9 +57,10 @@ entries 0-58 are archives themselves. Entries start at multiples of 0x800, or of
 | symbols | 1 | 0x69C | 8006CD34 |
 
 - **The largest script is 0x46FB bytes, so English will not fit 0x5000.** Unlike the prequel, chunk 0 is nearly full
-  (0x3EF70 used). Chunk 2 uses only 0x16B40, which leaves 0x294C0 bytes: a candidate for larger script buffers, to be
-  trap-filled first. About 0x29000 bytes of heap above the block are unused as well (candidate, as in the prequel,
-  where the text engine lives there).
+  (0x3EF70 used). In a battle chunk 2 uses only 0x16B40, but that is not free space: 80020D0C loads a whole `EV_ACT1/` archive
+  of the digest from chunk 2's start over chunks 2 and 3, at most 0x70804 of their 0x80000 bytes. So only 0xF7FC bytes are free.
+  The English build moves 0x5800 of them to chunk 0 (sizes in the table at 800676F4, in KB) for two script buffers of 0x7C00
+  (`engine.md`). About 0x29000 bytes of heap above the block are unused as well; the text engine lives there.
 
 ## Free space in the EXE - candidates, not proven
 Zero runs: 8006AD3D (0x106B bytes), 8006C138 (0x420). They lie among data tables. New RAM (above) is the better route.

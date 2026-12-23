@@ -101,11 +101,12 @@ def view(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--build", choices=("en", "marker"))
-    ap.add_argument("--jobs", type=int, default=8, help="emulators at once")
+    ap.add_argument("--jobs", type=int, default=8, help="emulators at once, in each half")
     ap.add_argument("--resume", action="store_true", help="keep scenes already proven by an identical run")
     ap.add_argument("--only", choices=("scenes", "view"))
     args = ap.parse_args()
-    codes = [f(args) for name, f in (("scenes", scenes), ("view", view)) if args.only in (None, name)]
+    with ThreadPoolExecutor(2) as pool:  # they share nothing: side by side in half the time
+        codes = list(pool.map(lambda f: f(args), [f for name, f in (("scenes", scenes), ("view", view)) if args.only in (None, name)]))
     return 1 if any(codes) else 0
 
 

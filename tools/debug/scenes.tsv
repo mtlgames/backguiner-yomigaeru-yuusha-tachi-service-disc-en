@@ -206,6 +206,11 @@ weapon_cost	8000C010=01
 quote	8000C010=01
 chant	8000C010=01
 turn_over	8000C010=01
+item_ammo	8000C010=01
+item_hp	8000C010=01
+item_synchro	8000C010=01
+item_burning	8000C010=01
+item_revive	8000C010=01	7000
 # movies: 36 is the opening, 33 and 34 only developers saw
 mov33	8000C010=01
 mov34	8000C010=01

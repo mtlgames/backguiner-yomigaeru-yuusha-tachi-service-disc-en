@@ -3,7 +3,8 @@
 Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.json; other agents: `~/.claude/plugins/marketplaces/retro-translation/skills/translate-retro-game/SKILL.md`; the skill directory is what `python tools/skill.py` prints). Read it before ROM, text or QA work. One-time after clone: `git config core.hooksPath tools/hooks`.
 
 ## Commands (run from repo root)
-- Build:    `python -X utf8 build.py`        -> build/backguiner_service_en.cue (checks the dump against `rom.sha1` first)
+- Build:    `python -X utf8 build.py`        -> build/backguiner_service_en.cue (checks the dump against `rom.sha1` first; `--marker`: every line shows its id, `--qa ID=TEXT`: one line replaced)
+- Fit:      `python -X utf8 tools/fit.py [ID [TEXT]]` (English against the boxes of `docs/boxes.tsv`; `tools/wrap.py ID TEXT` breaks lines)
 - Check:    `python -X utf8 tools/check.py`  (disc hash + tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner_service_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (original: `python -X utf8 tools/doctor_check.py`)
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner_service_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 3600 --sheet` (scenes: `tools/debug/scenes.tsv`; all of them, saves and string viewer, about 2 min: `python -X utf8 tools/debug/regen.py`; never ask the user to play to a scene)

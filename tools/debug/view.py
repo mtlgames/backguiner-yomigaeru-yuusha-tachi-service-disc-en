@@ -29,6 +29,7 @@ sys.path.append(str(ROOT / "tools"))
 import bpe  # noqa: E402
 import disc  # noqa: E402
 import extract  # noqa: E402
+import insert  # noqa: E402
 import tak  # noqa: E402
 from skill import SCRIPTS  # noqa: E402
 
@@ -89,7 +90,7 @@ def script_groups(number, data, original, frameless=None):
     """
     _count, slots, code = tak.parse(data)
     bare = False  # the window that is open has no frame
-    named = {new.off: old.off for new, old in zip(code, tak.parse(original)[2], strict=True)}
+    named = {new.off: old.off for new, old in insert.paired(number, data, original) if old}
     starts = {s for s in slots if s}
     groups, out, ids, window = [], b"", [], False
 
@@ -123,9 +124,10 @@ def script_groups(number, data, original, frameless=None):
                     raw = op(PRINT, text)
                 if ins.op == MESSAGE:  # the byte is the typing speed, frames per character
                     raw = op(MESSAGE, 1, text)
-                ids.append((len(out) + len(raw) - len(text), f"{number:03d}:{named[ins.off]:04x}", text))
-                if bare and frameless is not None:
-                    frameless.add(ids[-1][1])
+                if ins.off in named:  # a name plate the build added has no id
+                    ids.append((len(out) + len(raw) - len(text), f"{number:03d}:{named[ins.off]:04x}", text))
+                    if bare and frameless is not None:
+                        frameless.add(ids[-1][1])
                 window = window or ins.op in (NAME, MESSAGE)
                 out += bytes(raw)
                 if ins.op in (PRINT, MESSAGE) and not text.rstrip(b"\0").endswith(b"_"):

@@ -16,6 +16,7 @@ byte, so its repo's notes and addresses hold here too, and a finding made there 
 | `archives.md` | disc contents, what it shares with its sisters, archives, compression, memory buffers, free space | verified; free space is candidates only |
 | `voices.md` | the digest and the character introductions: voice clips, their timing, where the English subtitles come from | verified |
 | `text.md` | text drawing, control codes, fonts, EXE strings and their tables, `STATUS.BPE` names | verified |
+| `engine.md` | the English text engine: memory, hooks, wider windows, marker disc | verified by `tests/test_engine.py`, `tests/test_build.py`, the marker tour |
 | `scripts.md` | `TALK.BPE` event scripts: format, text opcodes, branch offsets, which are played here | verified |
 | `graphics.md` | image formats and the graphics-text survey | verified; survey limits listed there |
 | `debug.md` | the debug tool, game flow, disc check, variables and flags, saves | verified by `tools/debug/regen.py` |

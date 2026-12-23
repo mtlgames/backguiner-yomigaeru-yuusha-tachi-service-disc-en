@@ -19,8 +19,8 @@ tab of an empty last column. Ids: `054:02fe` = script and offset of the instruct
 **Offsets and addresses are not the prequel's**: the same line can have another id there.
 
 `box` is the window or column the string is drawn in. The names are given by the code or table that uses the string
-(`extract.BOXES`); phase 5 measures them into `docs/boxes.tsv`. New beside the prequel's: `config_head`, `start_menu`,
-`start_help`, `wait_prompt`, `item_pop`, `intro_name` (script 46), `upgrade` and `upgrade_head` (script 110).
+(`extract.BOXES`); `docs/boxes.tsv` has the measured width and lines of each, `tools/fit.py` checks every English text against them. New beside the prequel's: `config_head`, `start_menu`,
+`start_help`, `wait_prompt`, `item_pop`, `intro_name` (script 46), `heal_pop`, `pilot_skills`, `poster_head` and `poster_menu` (script 61), `upgrade`, `upgrade_name`, `upgrade_count` and `upgrade_note` (script 110).
 
 `speaker` of EXE lines comes from the game's own tables (`docs/re/text.md` §Who says a line). Where the original forgot to
 change the name plate, `extract.MISSED_NAMES` has the right speaker (D14). In a row whose speaker is a group (`雫＆絵里`) they
@@ -41,15 +41,21 @@ written as they are: the encoder adds the game's escape.
 | `[cell16]` `[cell12]` | `$[` `$]` | new in this game: the window's cell becomes 16 or 12 px wide |
 | `[half]` `[/half]` | `[` `]` | spaces are 8 px wide in between |
 | `[wide]` `[/wide]` | `{` `}` | digits are drawn full-width in between |
-| `[f1000]` `[/f1000]` | `<` `>` | flag 0x1000, use not known |
+| `[f1000]` `[/f1000]` | `<` `>` | bold; an English letter is one pixel wider |
 | `[&]` | `&` | escape before a character that needs none (`[&]%%` = a drawn %) |
 | `[lb]` `[rb]` | `&[` `&]` | a drawn square bracket |
 | `[1D]` | that byte | any other byte: glyphs such as the arrows 1C and 1D |
 
 `%d`, `%s`, `%-40s` are printf fields: keep them, in the same order.
 
-The codec also knows the codes of the prequel's English engine (`[vwf]`, `[mono]`, `[x:N]`, `[str:N]`). They do nothing here
-until phase 5 brings that engine over; the original text has none of them.
+Codes of the English engine (`docs/re/engine.md`), which the original text never has:
+
+| Code | Bytes | Meaning |
+|---|---|---|
+| `[vwf]` | 01 | the proportional English font from here on; a line with a lowercase letter starts in it, others get this code when built |
+| `[mono]` | 02 | the game's own fonts; boxes marked `mono` in `docs/boxes.tsv` need it in front (capitals and digits only) |
+| `[x:N]` | 03 a b | the next letter starts N pixels from the left edge of the window: columns, and centring |
+| `[str:N]` | 04 a b | string N of the table of long strings; written by the build only |
 
 What to keep from the Japanese when a string is a piece of a screen:
 - `[n]` at the start or end: the next piece starts there. A prompt that ends in `[n]  ` is followed by its choices.

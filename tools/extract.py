@@ -56,13 +56,13 @@ BOXES = [  # box each run of strings is drawn in, from its first address on; pha
     (0x80013D74, "turn_over"), (0x80013D8C, "unit_menu"), (0x80013DAC, "wait_prompt"), (0x80013DEC, "system_help"),
     (0x80013FE8, "config_menu"), (0x80014034, "system_menu"), (0x80014078, "ai_prompt"), (0x800140B8, "turn_prompt"),
     (0x80014160, "item_pop"), (0x800141C8, "weapon_power"), (0x800141D4, "weapon_effect"), (0x800141EC, "weapon_power"),
-    (0x80014208, "weapon_range"), (0x80014214, "weapon_kind"), (0x8001426C, "pilot_stats"), (0x800142C4, "pilot_record"),
+    (0x80014208, "weapon_range"), (0x80014214, "weapon_kind"), (0x8001426C, "pilot_stats"), (0x800142AC, "pilot_skills"), (0x800142C4, "pilot_record"),
     (0x800142DC, "level"), (0x800142EC, "gauge_hp"), (0x800142F8, "gauge"), (0x80014318, "status_head"),
     (0x80014330, "unit_stats"), (0x80014364, "unit_name"), (0x80014370, "level_line"), (0x80014380, "list_page"),
     (0x800143A4, "unit_help"), (0x80014400, "unit_cost"), (0x8001440C, "unit_help"), (0x800144D0, "action_menu"),
     (0x80014514, "equip_head"), (0x8001452C, "equip_note"), (0x80014558, "equip_prompt"), (0x80014574, "equip_choice"),
     (0x80014584, "equip_prompt"), (0x800145A0, "equip_choice"), (0x800145B0, "exp_gain"), (0x800145C8, "battle_pop"),
-    (0x80014608, "battle_gauge"), (0x80014664, "battle_text"), (0x800146D0, "chant"), (0x800148BC, "forecast_one"),
+    (0x800145E4, "heal_pop"), (0x800145F0, "battle_pop"), (0x80014608, "battle_gauge"), (0x80014664, "battle_text"), (0x800146D0, "chant"), (0x800148BC, "forecast_one"),
     (0x8001491C, "forecast_all"), (0x80014948, "forecast_sum"), (0x8006C8E4, "disc"), (0x8006C928, "shout"),
     (0x8006C9E4, "card_title"), (0x8006CA0C, "save_head"), (0x8006CA5C, "replay_list"), (0x8006CAF0, "item_pop"),
     (0x8006CB0C, "weapon_range"), (0x8006CB1C, "weapon_cost"), (0x8006CB28, "weapon_count"), (0x8006CB58, "action_menu"),
@@ -78,7 +78,10 @@ CHANT_PILOTS = ((11, 14, 1), (15, 18, 2), (19, 22, 3), (23, 26, 4))  # weapons, 
 RECORDS = ((34, "unit"), (50, "pilot"), (32, "weapon"))  # STATUS.BPE: record size; the name is the first 17 bytes
 NAME = 17
 DEV_MENUS = (120, 121)  # TALK numbers of the developers' menus: listed in keep_jp.txt
-INTROS, UPGRADES = 46, 110  # TALK numbers of the character introductions and the upgrade shop
+INTROS = 46  # TALK number of the character introductions
+# Windows at a given place (op 1B: x, y, w, h) that hold something else than the name under a portrait
+FREE = {(24, 97, 128, 20): "upgrade_name", (24, 205, 128, 20): "upgrade_name", (184, 20, 120, 20): "upgrade_count",
+        (188, 54, 104, 16): "upgrade_note", (96, 64, 120, 128): "poster_head"}
 
 
 @dataclass
@@ -108,14 +111,14 @@ MISSED_NAMES = {(54, 0x14CB): "草加 雫"}
 def talk_rows(number: int, data: bytes) -> tuple[list[Row], list[str]]:
     """Rows of one script (the game's number: file index + 1) and the speakers it names, in order."""
     rows, speakers = [], []
-    speaker, window, before = "", "", 0
+    speaker, window, before, place = "", "", 0, ()
     for ins in tak.parse(data)[2]:
         if ins.op in (0x00, 0x52):
             speaker = window = ""
         elif ins.op == 0x1A:
             speaker, window = "", f"win{ins.args[0][1]}"
         elif ins.op == 0x1B:
-            speaker, window = "", "free"
+            speaker, window, place = "", "free", tuple(v for _kind, v in ins.args[:4])
         elif ins.op == 0x59:
             speaker = gametext.decode(ins.args[-1][1][:-1])
             speakers.append(speaker)
@@ -124,7 +127,7 @@ def talk_rows(number: int, data: bytes) -> tuple[list[Row], list[str]]:
             if ins.op == 0x60:
                 box = "upgrade"
             elif ins.op in (0x1F, 0x4B, 0x5F):
-                box = "unit_choice" if before == 0x1B else "choice"
+                box = "unit_choice" if before == 0x1B else "poster_menu" if window == "free" else "choice"
             elif before == 0x05:  # calls an entry that opens the window and prints the building ("place")
                 box = "caption"
             elif window == "win6" and 101 <= number <= 109:
@@ -134,7 +137,7 @@ def talk_rows(number: int, data: bytes) -> tuple[list[Row], list[str]]:
             else:
                 box = window or "print"
                 if box == "free":  # windows at a given place; most hold a name under a portrait
-                    box = {INTROS: "intro_name", UPGRADES: "upgrade_head"}.get(number, box)
+                    box = "intro_name" if number == INTROS else FREE.get(place, box)
             rows.append(Row(f"{number:03d}:{ins.off:04x}", box, speaker, gametext.decode(ins.args[-1][1][:-1])))
         before = ins.op
     return rows, speakers

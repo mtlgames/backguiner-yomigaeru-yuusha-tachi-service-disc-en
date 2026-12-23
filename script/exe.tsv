@@ -496,7 +496,7 @@ exe:01426C	pilot_stats			[half]ｼﾝｸﾛ限界　 %2d
 exe:01427C	pilot_stats			[n]精神耐久値 %3d
 exe:01428C	pilot_stats			[n]精神集中値 %3d
 exe:01429C	pilot_stats			[n]熱血値　　 %3d
-exe:0142AC	pilot_stats			格闘戦[n]近接戦[n]射撃戦
+exe:0142AC	pilot_skills			格闘戦[n]近接戦[n]射撃戦
 exe:0142C4	pilot_record			[half]撃破数%4d[n]
 exe:0142D0	pilot_record			退却数%4d
 exe:0142DC	level			LV  %2d[n]EXP%3d
@@ -530,7 +530,7 @@ exe:0145B0	exp_gain			[half]EXP +%d
 exe:0145BC	exp_gain			[clear]ﾚﾍﾞﾙｱｯﾌﾟ
 exe:0145C8	battle_pop			ｼﾝｸﾛﾚﾍﾞﾙ低下
 exe:0145D8	battle_pop			[half]HP  -%d
-exe:0145E4	battle_pop			%sで回復
+exe:0145E4	heal_pop			%sで回復
 exe:0145F0	battle_pop			[half]自己修復
 exe:0145FC	battle_pop			[clear][half]HP  +%d
 exe:014608	battle_gauge			[half]HP %4d/%4d

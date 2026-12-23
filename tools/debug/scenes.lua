@@ -172,7 +172,7 @@ for n = 1, 9 do  -- the same window for every stage, without its battle
   S["goal" .. n] = { code = code(op(0x44, 0), op(0x3A, 100, 1), op(0x0E, { 0x85, var = true }, n),
                      op(0x0E, { 0x83, var = true }, 1), op(0x05, n, 0xFA)), ok = goal_drawn(n).ok }
 end
-S.goal7_child = { code = S.goal7.code, ok = S.goal7.ok, frame = function(G) G.set_flag(534, true) end }  -- after the rescue
+S.goal7_child = { code = S.goal7.code, ok = S.goal7.ok, frame = function(G) G.set_flag(398, true) end }  -- after the rescue (007:2a2a)
 S.goal9 = on(S.battle9, "600 cross;60 down;60 circle", nil, goal_drawn(9))  -- pans over the map first: needs the battle
 
 -- Attacks of stage 4's Baisch on the enemy to the left: weapon list row, then the pointer.
@@ -190,6 +190,24 @@ S.forecast_mind = on(S.fight, "600 circle;60 down;60 circle;60 down;60 circle;" 
 S.attack_mind = on(S.forecast_mind, "60 circle;120 circle", "exe:014694")
 S.repair = on(S.fight, "600 circle;60 down;60 circle;60 down;40 down;40 down;60 circle", "exe:0148E8")
 S.repaired = on(S.repair, "60 circle;120 circle", "exe:0145BC")
+-- Pop-ups over a unit. Op 51 gives one an item's effect; the first unit stands far from the edge of the map.
+for kind, shows in pairs({ ammo = { 1, "exe:014160" }, hp = { 2, "exe:01416C" }, synchro = { 3, "exe:01417C" },
+                           burning = { 4, "exe:014188" } }) do
+  S["item_" .. kind] = { stage = 4, quiet = true, hold = 40, shows = shows[2],
+                         turn = op(0x51, 0, 1, shows[1]) }
+  S["item_" .. kind].turn[#S["item_" .. kind].turn + 1] = 0
+end
+S.item_hp.frame = function(G)  -- only a damaged unit is repaired
+  if G.u16(G.var(0x83)) == 1 then for _, u in ipairs(G.units(0)) do G.w16(u + 0x22, 1) end end
+end
+-- One of ours is shot down with Full Repair (weapon 7) in its first slot. (No scene has the fifth item, a P module: exe:06CAF0
+-- shows when a unit has moved beside one, 80037D5C, in a window of the same width.)
+S.item_revive = on(S.enemy_turn, "", "exe:0145E4", { hold = 40, start = function(G)
+  boost(G)
+  for _, u in ipairs(G.units(0)) do
+    G.w16(u + 0x22, 1); G.w8(G.u32(u) + 0x18, 7); G.w8(u + 0x1C, 1)
+  end
+end })
 -- The screen before a transformed hero's special attack or healing: no hero here, so the test is skipped, a chant given.
 S.chant = on(S.forecast, "60 circle;120 circle", "exe:014850", { hold = 150, frame = function(G)
   if G.u32(0x8003F9C8) == 0x10400039 then G.w32(0x8003F9C8, 0) end           -- beqz: this attack is a special one
