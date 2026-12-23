@@ -2,8 +2,14 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release is next (phase 8, QA in the emulator, passed 2026-12-24: `python -X utf8 tools/phase8.py`, about 1 min; it judges the last
-  tour, so after any change of the disc the tour comes first: `docs/re/debug.md`, QA tour, about 10 min).
+- **Phase:** 9. Release: passed 2026-12-24. `python -X utf8 tools/release.py --version 1.0 --force` builds the disc (sha1 162c141077d0), runs every
+  gate, makes `release/BackGuiner_Service_EN_v1.0.zip` (0.9 MB: patch and README), applies the patch again and compares. About 1 min.
+  **Not published:** that is the owner's call (D9). The gates judge the last QA tour, so after any change of the disc the tour comes first
+  (`docs/re/debug.md`, QA tour, about 5 min).
+- **Playtest:** eleven agents played the release candidate: chapters 1-9 to their save screens (cheat on), the digest and stage 1 by hand, all menus.
+  Findings, fixes and rulings: `docs/bugs.md`. The three small fixes made after it were seen in the tour of the final disc, not played again.
+- **Changing discs with Hishou-hen** (its patched disc 1 of 2026-12-24, both ways): the game goes on in English, but without a restart the other
+  disc's voiced scenes and movies have no subtitles (D23). A save made after stage 9 loads on its disc 1. Both README files say so.
 - **Phase 8:** every scene, edited save, string, subtitle, movie card and 11 made-up saves with the longest names and extreme numbers were shot on the
   final build beside the original and judged by an independent reviewer: 683 sheets, all ok (one note overruled with the reason in
   `work/qa/verdicts/chunk_zzz_ruled.tsv`: a fleck the original movie has too). All 3590 translated strings were drawn, none in the
@@ -31,13 +37,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
   new-game menu plays the digest of the prequel (Kakusei-hen, ACT.1): voiced stills, then stages 1-9 with the full story text.
   After stage 9 it asks for disc 1. The options' character introductions play here too.
 - **Where the English comes from:** the prequel's text by the `jp` column, never by id (offsets differ); D11, D15-D18 have the rest.
-- **Next:** phase 9. `tools/release.py` is not here yet (the prequel's `tools/` and the skill's `assets/release.py` have one). Agent playtesters with
-  `docs/playtester-brief.md` on the release candidate, findings in `docs/bugs.md`; the disc swap both ways with Hishou-hen's patched disc 1 (D11);
-  README with the base hashes. A picture of part two that no scene of this disc shows has its own warp (`wall1_..`, `wall2_..`, `wall3_..`, `upgrade_..`).
+- **Next:** nothing is open here. The owner publishes v1.0 (skill, `references/pipeline.md` §Publish). When Hishou-hen's patch is released, its README should
+  say the same about changing discs, and D23 can be taken up again. A picture of part two that no scene of this disc shows has its own warp
+  (`wall1_..`, `wall2_..`, `wall3_..`, `upgrade_..`).
 - **Known limits:** the logo in the opening movie fades in and out at about 11 frames per second instead of 15 (D21); the movie starts 2 s
   later than the original's (black screen, it loads the cards); level smears between the letters of the
   opening's logo and soft patches beside the staff's names where Japanese stood (D22).
-- **For the Hishou-hen repo:** take over our English of `exe:012368`, `exe:014740` and `exe:014824` (same Japanese, reviewed here); the weapon names
+- **For the Hishou-hen repo:** its load screen shows a chapter 9 save of this disc without its title (only "Opening"; its slots are narrower, the 156 px
+  slots of `engine.asm` here show "9. Secret of the P-Weapons"; seen on its build of 2026-12-24). Take over our English of `exe:012368`, `exe:014740` and `exe:014824` (same Japanese, reviewed here); the weapon names
   `sta2:144`-`176` are that repo's wording since 2026-12-23, so compare them again if it changes them (D11). Its pilot page still cuts the "g" of "Shooting"; `engine.asm` 8003CA98 here has the fix. Names of part two are in our
   `glossary.md` (D16). Its discs hold the same scripts 43 and 46, `MOV036` and movie player, so `speech.*`, `opening.*` and their hooks fit as they are.
   With our executable in memory and a disc without `ZMOV/CARDS.BIN` in the drive the opening stays Japanese, nothing worse.
@@ -53,4 +60,5 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Keyboard input in the emulator's window. Scripted input works, and the default bindings are sane (Enter = Start), but key
     messages posted to the unfocused window did not reach the pad. To test: run `tools/pcsx/pcsx-redux.exe`, load the disc,
     press Enter at the title.
-- **Waiting on the user:** nothing.
+- **Waiting on the user** (neither stops the release): publish v1.0 or not; and whether this disc and Hishou-hen's should later share one executable, so
+  that subtitles survive a disc change without a restart (D23; work in both repos).
