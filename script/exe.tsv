@@ -8,7 +8,7 @@ exe:010244	disc		[clear]There is no disc	[clear]ＤＩＳＣが入っていま�
 exe:010260	disc		[clear]The disc is not inserted properly	[clear]ＤＩＳＣが正しくセットされていません
 exe:010288	disc		[clear]There is a problem with the disc	[clear]ＤＩＳＣが異常です
 exe:0102A0	disc		[n]Please insert the disc again	[n]ＤＩＳＣを入れ直してください
-exe:0102C0	disc		[clear]Please insert Back Guiner, %s,[n]Disc %d	[clear][half]ＤＩＳＣをバックガイナー %s の[n]ＤＩＳＣ [wide]%d[/wide]に交換してください
+exe:0102C0	disc		[clear]Please insert Back Guiner,[n]%s, Disc %d	[clear][half]ＤＩＳＣをバックガイナー %s の[n]ＤＩＳＣ [wide]%d[/wide]に交換してください
 exe:010304	disc		[clear]This is the wrong disc[n]This is Disc %d	[clear]ＤＩＳＣが違います[n]これはＤＩＳＣ[half] [/half][wide]%d[/wide]です
 exe:010334	disc		[clear]Disc change canceled[n]Checking the disc	[clear]ＤＩＳＣ交換はキャンセルされました[n]ＤＩＳＣをチェックしています
 exe:010378	weapon_note		Launches a special weapon	特殊兵器の射出を行う
@@ -325,8 +325,8 @@ exe:012F6C	start_help		Start a new game in the Soaring Chapter[n]If you have a c
 exe:012FD4	start_help		Start the Soaring Chapter where the last one ended[n]You need a cleared save from the Awakening Chapter[n]Your stats and other data will carry over	覚醒編をクリアした所から飛翔編を始めます[n]覚醒編をクリアしたデータが必要です[n]以前のパラメーターなどを引き継ぎます
 exe:013048	start_help		The Awakening Chapter Digest on Disc 3 leaves out[n]movies and other content. We recommend starting[n]with the full version of the Awakening Chapter.	ＤＩＳＣ ３に収録されている覚醒編ダイジェスト版[n]はムービーなどがカットされています[n]製品版の覚醒編から始める事をおすすめします
 exe:0130C8	title_head		[x:12]Options	オプション
-exe:0130D4	title_menu		[x:17]Events[x:72][n][x:21]Music[x:72][n][x:6]Characters[x:72]	イベント再生[n] ＢＧＭ再生[n] キャラ紹介
-exe:0130FC	title_menu		[x:15]New Game[x:72][n][x:14]Load Data[x:72][n][x:22]Options[x:72]	ゲームスタート[n] データロード [n]  オプション  
+exe:0130D4	options_menu		[x:17]Events[x:72][n][x:21]Music[x:72][n][x:6]Characters[x:72]	イベント再生[n] ＢＧＭ再生[n] キャラ紹介
+exe:0130FC	title_menu		[x:15]New Game[x:84][n][x:14]Load Data[x:84][n][x:22]Options[x:84]	ゲームスタート[n] データロード [n]  オプション  
 exe:01312C	push_start		[f1000][x:33]PUSH START BUTTON	[f1000]ＰＵＳＨ　ＳＴＡＲＴ　ＢＵＴＴＯＮ
 exe:013150	replay_page		[x:8]Page %d/%d	[half] %d/%d[/half]ﾍﾟｰｼﾞ
 exe:013160	replay_head		Whose introduction do you want?	どのキャラ紹介を見ますか？

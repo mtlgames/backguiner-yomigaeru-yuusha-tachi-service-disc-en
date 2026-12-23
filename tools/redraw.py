@@ -232,7 +232,7 @@ def galderant() -> Image.Image:
         w = 1 / (((clean - (y, x)) ** 2).sum(axis=1) ** 1.5)
         part[y, x] = (colours * w[:, None]).sum(axis=0) / w.sum()
     im = Image.fromarray(px.round().astype("uint8"))
-    m = mask("Galderant", font("LiberationSans-Regular.ttf", 25), 113, 221)
+    m = mask("Galderant", font("LiberationSans-Regular.ttf", 25), 113, 220)  # RE-99 stands on row 219
     im.paste((140, 90, 214), mask=small(grow(m, 0.75)).point(lambda v: v * 3 // 5))
     im.paste((248, 240, 255), mask=small(m))
     return im

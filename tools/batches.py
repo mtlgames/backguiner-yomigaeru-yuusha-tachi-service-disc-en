@@ -59,7 +59,7 @@ NEWLINE = "[n]"  # how the script writes a line break inside en
 PADS = set()  # codes that draw a blank cell (e.g. "[F4]"): placed freely, and count as blanks in the leading-blank check
 WIDTH_UNIT = "chars"  # "bytes" when a limit is a byte budget (one-byte English in an SJIS/UTF-8 slot)
 # box groups whose line breaks separate records: EN keeps JP's line count
-LISTS = {"choice", "unit_choice", "title_menu", "config_menu", "system_menu", "stage_end", "system_help", "ai_prompt",
+LISTS = {"choice", "unit_choice", "title_menu", "options_menu", "config_menu", "system_menu", "stage_end", "system_help", "ai_prompt",
          "turn_prompt", "equip_choice", "unit_menu", "action_menu", "start_menu", "poster_menu", "upgrade", "wait_prompt",
          "pilot_skills"}
 # where the next string goes on behind this one, so a blank at its end counts

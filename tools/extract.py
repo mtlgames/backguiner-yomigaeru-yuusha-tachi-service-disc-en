@@ -51,7 +51,7 @@ BOXES = [  # box each run of strings is drawn in, from its first address on; pha
     (0x800126B4, "card_title"), (0x80012704, "card"), (0x80012A20, "save_head"), (0x80012A2C, "save_prompt"),
     (0x80012A90, "save_head"), (0x80012AAC, "save_free"), (0x80012AC8, "save_page"), (0x80012AD4, "save_slot"),
     (0x80012B3C, "save_chapter"), (0x80012B48, "save_slot"), (0x80012B80, "card"), (0x80012F24, "start_menu"),
-    (0x80012F6C, "start_help"), (0x800130C8, "title_head"), (0x800130D4, "title_menu"), (0x8001312C, "push_start"),
+    (0x80012F6C, "start_help"), (0x800130C8, "title_head"), (0x800130D4, "options_menu"), (0x800130FC, "title_menu"), (0x8001312C, "push_start"),
     (0x80013150, "replay_page"), (0x80013160, "replay_head"), (0x800131B0, "replay_list"), (0x80013CD0, "stage_end"),
     (0x80013D74, "turn_over"), (0x80013D8C, "unit_menu"), (0x80013DAC, "wait_prompt"), (0x80013DEC, "system_help"),
     (0x80013FE8, "config_menu"), (0x80014034, "system_menu"), (0x80014078, "ai_prompt"), (0x800140B8, "turn_prompt"),

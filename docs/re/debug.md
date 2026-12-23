@@ -17,9 +17,12 @@ saves load. The executable is Hishou-hen's, so all of this holds there too. `TAL
 | `tools/debug/qasheets.py` | review sheets, English beside Japanese, from all of the above: `work/qa/tour/<group>/` |
 | `tools/debug/cover.py` | was every translated string drawn, was anything drawn in the Japanese font (waivers: `docs/text_unshown.tsv`) |
 | `tools/debug/units.lua`, `freeram.lua` | list the units on the field; is the RAM the tools use left alone by the game |
+| `tools/debug/playstart.py`, `cheat.lua` | sessions for the agent playtests, one per chapter, on a frozen copy of the disc; our units lose no HP, enemies fall to the first hit |
+| `tools/debug/swap.lua` | changes the disc while the game runs (D23) |
 
 ## QA tour (phase 8, after a change of the disc)
-`tools/phase8.py` says what is missing. In this order, never beside a build:
+`tools/phase8.py` says what is missing. In this order, never beside a build; the parts of step 1 can run side by side (`regen.py --only scenes`
+and `--only view` too) as long as memory holds, about 300 MB per emulator:
 
 1. `python -X utf8 tools/debug/regen.py --build en`, `stress.py`, `speechtour.py --jobs 10`, `opentour.py`, and the publisher card:
    `emu.py build/backguiner_service_en.cue --out work/qa/boot/en --frames 850 --shots 840` (original: `work/qa/boot/jp`).

@@ -2,7 +2,7 @@
 # Shots: marker disc, made by `python -X utf8 tools/debug/regen.py --build marker` (work/ isn't in git).
 # group	wrap	width	shot	note: lines=N, "mono" for 8 px lines, then what else is in the box
 map	px	92	work/states/marker/map.png	lines=1
-disc	px	288	work/states/marker/disc_prompt.png	lines=3
+disc	px	224	work/states/marker/events_disc.png	lines=2; the event list's box, the narrowest (elsewhere 288 px, 3 lines: disc_prompt)
 config_head	px	64	work/qa/view_marker/b32/run/v_exe-0100A0_1.png	lines=1; window 160,56 64x14 of 8001B154, read from the code: no scene opens it
 weapon_note	px	284	work/states/marker/weapon_note.png	lines=1; second line of the weapon's details; the one with a weapon_power behind it: 256 together, the area is drawn there
 chapter	px	136	work/states/marker/saved_list.png	lines=1; starts at pixel 20, after save_chapter
@@ -19,7 +19,8 @@ save_chapter	px	20	work/states/marker/saved_list.png	lines=1; the chapter's titl
 start_menu	px	208	work/states/marker/newgame.png	lines=2; two windows: two lines, then the third choice
 start_help	px	288	work/states/marker/newgame.png	lines=3
 title_head	px	64	work/states/marker/options.png	lines=1
-title_menu	px	72	work/states/marker/menu.png	lines=3; the options' window, the title menu's has 84
+title_menu	px	84	work/states/marker/menu.png	lines=3
+options_menu	px	72	work/states/marker/options.png	lines=3
 push_start	px	204	work/states/marker/title.png	lines=1; bold, starts at x 57, 17 full-width letters in the original
 replay_page	px	64	work/states/marker/events2.png	lines=1
 replay_head	px	208	work/states/marker/events.png	lines=1

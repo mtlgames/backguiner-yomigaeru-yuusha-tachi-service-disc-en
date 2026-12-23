@@ -111,6 +111,7 @@ S.load = on(S.menu, "1200 circle", "exe:012B6C")
 S.options = on(S.menu, "1200 down;60 circle", "exe:0130D4", { frame = seen_all })
 S.events = on(S.options, "400 circle", "exe:013194")
 for n = 2, 8 do S["events" .. n] = on(S["events" .. (n > 2 and n - 1 or "")], "100 right", "exe:013150") end
+S.events_disc = on(S.events, "200 circle", "@023A24", { hold = 120 })  -- first line, an event of disc 1: the narrower disc prompt
 S.songs = on(S.options, "400 down;60 circle", "exe:01317C")
 S.songs2 = on(S.songs, "100 right", "exe:013150")
 S.songs3 = on(S.songs2, "100 right", "exe:013150")
