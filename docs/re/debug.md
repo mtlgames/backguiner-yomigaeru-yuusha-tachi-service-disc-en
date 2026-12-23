@@ -1,52 +1,95 @@
-# Game flow and the addresses a debug tool needs
+# Debug tool, game flow and saves
 
-Start for phase 2: the prequel's warp (`tools/debug/` there, explained in its `docs/re/debug.md`) patches these places.
-Addresses found with `tools/portmap.py`: "code" = the same instructions, "refs" = what the same instructions point at. **Read the
-listing (`tools/exedis.py ADDR`) before patching:** the code around the title menu and the stage loop has changed.
+**Verified** unless marked: every scene in `tools/debug/scenes.tsv` is reached from a cold boot by `tools/debug/regen.py`, and edited
+saves load. The executable is Hishou-hen's, so all of this holds there too. `TALK` numbers here are the game's (file index + 1), as in
+`tools/debug/`; `voices.md` and `graphics.md` count from 0 where they say "file index".
 
-| Prequel | Here | What |
-|---|---|---|
-| 80015098 | 80015E7C | main |
-| 80032464 | 80032CE4 | title menu |
-| (none) | near 80032880 | new-game menu: 飛翔編 / 覚醒編の続き / ダイジェスト (uses string 80013048) |
-| 8001AAF8 | 8001BF38 | new stage: runs `TALK` 111 |
-| 8001ABB0 | 8001B264 | the call that plays the chapter's story (`jal 80028D98`) |
-| 8003454C | 800350CC | stage loop |
-| 80035780 | 8003641C | turn loop |
-| 800335F0 | 80033ECC | game over |
-| 80033CE4 | 800345F8 | save screen |
-| 80023D94 | 80023B30 | disc check |
-| 8003055C | 80030A14 | movie player |
-| 80034954 | 80035550 | after the last stage |
-| 8003F540 | 80041124 | ｶﾞｲﾅｰﾁｪﾝｼﾞ |
-| 8002DB74 | 8002E02C | save checksum |
-| 80028E70, 80028EEC, 80028A60 | 80028D1C, 80028D98, 80028A54 | scripts: run entry (other script), run entry, interpreter |
-| 80025E84, 80026778, 800267D0, 80027804 | 80025CB8, 80026448, 800264F8, 800274F4 or 800278B0 | text: print, printf, message, menu (check which) |
-| 8002596C | 80025884 | putchar |
-| 8002C11C, 8002C154 | 8002C638, 8002C670 | get, set variable |
-| 8002BD80, 8002BDD4, 8002BE2C | 8002C280, 8002C2D4, 8002C32C | set, clear, get flag |
-| 8007B0B8, 8007ADD0 | 8007D968, 8007D7C0 | variables (s16), flags |
-| 8006A630, 8006A51C, 8006A274 | 8006CE08, 8006CCF4, 8006C9D4 | script buffers, loaded numbers, context pointer |
-| 8007F042, 8007F650 | 80081902, 80081F38 | script running, copy of the save header |
-| 800938B0 | 800961D8 | unit pointers |
+## Tools
+| File | Use |
+|---|---|
+| `tools/debug/warp.lua`, `scenes.lua` | the warp and its scene table (fields: head of `scenes.lua`). `--var "SCENE='talk3'"`; `NOSTOP=1` plays on; `PRESS="'60 circle'"` replaces the scene's keys |
+| `tools/debug/scenes.tsv` | scene list for `scene_states.py regen` |
+| `tools/debug/view.py`, `view.lua` | string viewer: any `TALK`, EXE or `STATUS` string in the game's own windows, one shot per page: `view.py 054 030:0314 exe:01` |
+| `tools/debug/save.py` | save editor (`show`, `edit`) |
+| `tools/debug/regen.py` | runs all of the above: the phase-2 check. `--build marker` or `en` for the discs of `build.py`; `--only scenes` or `view`; `--resume` keeps proven scenes |
+| `tools/debug/units.lua`, `freeram.lua` | list the units on the field; is the RAM the tools use left alone by the game |
 
-Verified in the game: print and putchar (hooked, `tools/debug/charlog.lua`). The rest: matched code, not run yet.
+## How the warp works
+No breakpoints: `scene_states.py` starts PS1 runs without `--debugger`. Once the EXE is in RAM, `warp.lua` patches it:
+
+| Address | Patch |
+|---|---|
+| 80033028, 80032D1C, 80032DB8 | title: start pressed, cursor on new game, confirmed |
+| 80032A60, 80032A74 | new-game menu: confirmed; on this line (0 Hishou-hen, 1 import, 2 digest) |
+| 8003237C, 8003238C | digest: `li $a1, stage` = first stage; `li $a2, 1` = part of the series |
+| 80035398 | the unit of ours the cursor starts on |
+| 8001621C | no opening movie |
+| 8001B264 | the call that plays the chapter's story waits in a stub at 8000C100 until Lua has put the scene's own event code at offset 0x1000 of the script buffer |
+| 80025CB8, 80026448, 800264F8, 800278B0, 80027A10, 80027C20 | the text routines log string, caller and window to a ring at 801F0000 (0x4000 bytes): the `S` lines of a run, with `BOXES=1` also `B` lines (window, pen, cell); with `GLYPHS=1` putchar 80025884 gives `J` lines (2-byte characters drawn by the game's own font) |
+
+**A build that moves or changes these instructions must keep them, or update `warp.lua`** (it waits for the original words at 8001B264,
+8003237C, 80033028 and 8006C918, so a mismatch shows as "no PATCHED line"). Menu scenes are proven by the EXE address of a string they
+draw (`shows`). Free RAM used: 8000C000-8000C8FF and the ring; a build must leave both alone.
+A scene's `swap = { from, to }` draws another string where the game draws `from`: for boxes that need a rare situation.
 
 ## Flow
+main 80015E7C -> title -> title menu 80032CE4 -> new-game menu (near 80032880) -> stage loop 800350CC. New stage (turn variable -1):
+8001BF38 loads `TALK` 111 and plays entry 64 (story before the battle) or 6E (after it), looping while flag 30D (adventure mode) is on;
+then the stage's script: C8 set-up, D2 start of a player turn, DC and E6 enemy turn, F0 won, FA objectives. Turn loop 8003641C,
+game over 80033ECC, save screen 800345F8, movie player 80030A14, after the last stage 80035550.
+
 - Title menu: ゲームスタート, データロード (cursor starts here), オプション. New game opens a second menu, confirmed with **circle** (start does
   nothing there): 飛翔編から始める; 覚醒編の続きから (imports a cleared save of the prequel, `BISLPS-01217`); 覚醒編ダイジェスト版.
-- **On this disc the third line works** (seen, `work/qa/ng_c`, `digest`): digest prologue, scenes, then stage 1 of the prequel. The first
-  line asks for disc 1 (seen, `ng_a`); the second reads the memory card (seen, `ng_b`), then needs disc 1 (guess).
-  Start skips digest scenes, circle advances text.
-- `TALK` 111 (file index 110) is the chapter flow, as in the prequel: entries 64 before the battle, 6E after it, C8 and D2 stage set-up.
-- Options (seen): event replay (77 titles; `前回のあらすじ` asks for disc 1), 25 music tracks, 26 character introductions, which play here.
+- The third line plays on this disc: digest prologue (`TALK` 43), then stage 1 of the prequel. The first asks for disc 1 (scene
+  `disc_prompt`); the second reads the memory card (scene `import`), then needs disc 1 (guess).
+- After stage 9: "record?" (scene `record9`), then the prompt for disc 1 (scene `swap_prompt`). This is the end of what this disc plays.
+- Options: event replay (77 titles; `前回のあらすじ` asks for disc 1), 25 music tracks, 26 character introductions (`TALK` 46), which play here.
+- Start skips digest scenes, circle advances text. Voiced scenes are timed by the frame counter 800818A8.
 
-State in stage 1's first dialogue: `work/states/digest_after.state`. Route: `boot.txt`, up, circle, 250 frames, down, down, circle,
-600 frames, 12 x (start 6, 150 frames).
+| `TALK` | Content |
+|---|---|
+| 1-9 | battles of stages 1-9 |
+| 30-33 | the prequel's story scenes |
+| 43, 46 | voiced digest scenes 01-1D (03 and 04 don't exist); character introductions 01-1A |
+| 54-59 | adventure mode of stages 4-9; 101-109 its rooms |
+| 111 | chapter flow |
+| 120 | developers' menu: stage, event, movie and room picker |
 
 ## Disc check - read in the listing, prompt seen
 80023B30 asks 80023914 which disc is in the drive: 800234D0 opens `DISK.ID`, compares it with `バックガイナー ACT.2` and returns the number.
 The byte 80081FA4 is the part of the series: 0 = 覚醒編, 1 = 飛翔編, 2 = 完結編. Tables by part: 8006C918 = 09 12 1B (its last stage),
-8006C91C = 02 03 03 (its number of discs), 8006C920 = 05 0D 16 (last stage of its first disc). The stage number is variable 85.
+8006C91C = 02 03 03 (its number of discs), 8006C920 = 05 0D 16 (last stage of its first disc).
 Wanted disc: 3 if the part isn't 0 and the stage is one of an earlier part (1-9 for 飛翔編); else 1 up to the first disc's last
 stage, 2 after it. The current disc is kept at 80081909 and in variable 17C for the scripts.
+
+## Variables, flags, script engine
+Variables: s16 at 8007D968 + 2n (get 8002C638, set 8002C670). 83 turn (-1 new stage, 1000 cleared), 85 stage, 10E room script, 10F
+adventure script. Flags: bit array at 8007D7C0, top bit first (set 8002C280, clear 8002C2D4, get 8002C32C). 309 ask to save, 30A lost,
+30B won, 30D adventure mode.
+Run entry of a loaded script 80028D98(entry); of another script 80028D1C(script, entry), slot B; interpreter 80028A54. Buffers
+8006CE08 / 0C, loaded numbers u16 8006CCF4 / F6, running 80081902, context pointer 8006C9D4 (+0 buffer, +4 entry, +6 offset,
++8 slot). Opcodes: `scripts.md`, and the table in the prequel's `docs/re/debug.md`.
+Op 60 (menu with set flags) is (cursor variable, 2 text colours, (target, flag) pairs, string).
+
+## Units
+Pointers at 800961D8 + side * C0 + 4 * i, counts 80081F56 / 57. Record: +22 HP, +24 synchro (100 per level), +26 burning, +28 EXP,
++2A state (bit 1: has acted).
+
+## Saves
+One 8 KB block per save, `BISLPS-01446...` on all three discs of Hishou-hen; 0x200 header and icons, then:
+
+| Offset | Content |
+|---|---|
+| 004 | title, Shift-JIS, with the chapter number |
+| 200-27D | copy of 80081F38; 210 turn, 220 stage: what the load screen shows |
+| 27E | checksum of 200-27D |
+| 280, 380 | flags (0x100 bytes), variables (0x300 bytes) |
+| B00 + side * 540 + slot * 1C | units: x, y, unit, pilot, -, level, ..., +12 HP, +14 synchro, +16 burning, +18 EXP |
+| 1580 | checksum of 200-157F |
+
+Checksum (8002E02C): sum of each byte times (the byte before it + 1, low 8 bits), low 16 bits. A wrong one keeps the save from
+loading. `stage=N turn=-1` (between chapters) starts any chapter with its story.
+
+## Address map, prequel to here
+Found with `tools/portmap.py`; use it for any other address in the prequel's notes, and read the listing (`tools/exedis.py ADDR`) before
+patching. Not named above: ｶﾞｲﾅｰﾁｪﾝｼﾞ 8003F540 -> 80041124.

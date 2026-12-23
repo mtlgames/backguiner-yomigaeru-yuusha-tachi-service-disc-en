@@ -20,7 +20,7 @@ the low bits the least number of them. Ops 5A-61 are new in this game.
 | 1F | targets.., string | choice list, one target per `@` line | 93 |
 | 4B | cursor variable, targets.., string | choice that remembers its cursor | 20 |
 | 5F (new) | (target, flag).., string | choice; each line knows whether its flag is set. One use: the posters | 1 |
-| 60 (new) | cursor variable, x, y, (target, flag).., string | upgrade list; a line whose flag is set is off (already bought) | 11 |
+| 60 (new) | cursor variable, 2 text colours, (target, flag).., string | upgrade list; a line whose flag is set is off (already bought) | 11 |
 | 5E (new) | file name, or nothing | opens another archive (`EV_ACT1\*.BPE`), nothing = closes it. **Not text** | 29 + 27 |
 
 ## Branches: patch these when text moves

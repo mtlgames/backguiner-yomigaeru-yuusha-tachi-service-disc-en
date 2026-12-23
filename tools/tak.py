@@ -33,37 +33,40 @@ def parse(data: bytes) -> tuple[int, list[int], list[Ins]]:
     slots = list(struct.unpack_from(f"<{SLOTS}H", data, 8))
     out, p = [], CODE
     while p < size:
-        op = data[p]
-        if op == 0:
-            out.append(Ins(p, 0, 1, 0, []))
-            p += 1
-            continue
-        argc = data[p + 1]
-        length = struct.unpack_from("<H", data, p + 2)[0]
-        end = p + length
-        if length < 4 or end > size:
-            raise ValueError(f"{p:#x}: op {op:02x} length {length:#x}")
-        # two MSB-first bitmaps of ceil(argc / 8) bytes: argument is a variable number; argument is one byte
-        width = (argc + 7) // 8
-        q = p + 4 + width * 2
-        flags = int.from_bytes(data[p + 4:p + 4 + width], "big")
-        kinds = int.from_bytes(data[p + 4 + width:q], "big")
-        args = []
-        for i in range(argc):
-            if kinds >> (width * 8 - 1 - i) & 1:
-                args.append(("b", data[q]))
-                q += 1
-            elif i == argc - 1 and end - q != 2:
-                args.append(("s", data[q:end]))
-                q = end
-            else:
-                args.append(("w", struct.unpack_from("<H", data, q)[0]))
-                q += 2
-        if q != end:
-            raise ValueError(f"{p:#x}: op {op:02x} args end at {q:#x}, length says {end:#x}")
-        out.append(Ins(p, op, length, flags, args))
-        p = end
+        out.append(instruction(data, p))
+        p += out[-1].length
     return count, slots, out
+
+
+def instruction(data: bytes, p: int) -> Ins:
+    """The instruction at offset p."""
+    op = data[p]
+    if op == 0:
+        return Ins(p, 0, 1, 0, [])
+    argc = data[p + 1]
+    length = struct.unpack_from("<H", data, p + 2)[0]
+    end = p + length
+    if length < 4 or end > len(data):
+        raise ValueError(f"{p:#x}: op {op:02x} length {length:#x}")
+    # two MSB-first bitmaps of ceil(argc / 8) bytes: argument is a variable number; argument is one byte
+    width = (argc + 7) // 8
+    q = p + 4 + width * 2
+    flags = int.from_bytes(data[p + 4:p + 4 + width], "big")
+    kinds = int.from_bytes(data[p + 4 + width:q], "big")
+    args = []
+    for i in range(argc):
+        if kinds >> (width * 8 - 1 - i) & 1:
+            args.append(("b", data[q]))
+            q += 1
+        elif i == argc - 1 and end - q != 2:
+            args.append(("s", data[q:end]))
+            q = end
+        else:
+            args.append(("w", struct.unpack_from("<H", data, q)[0]))
+            q += 2
+    if q != end:
+        raise ValueError(f"{p:#x}: op {op:02x} args end at {q:#x}, length says {end:#x}")
+    return Ins(p, op, length, flags, args)
 
 
 TEXT_OPS = {0x1C, 0x1F, 0x4B, 0x58, 0x59, 0x5F, 0x60}  # print, choice, choice with cursor, message, speaker, 2 flag menus
@@ -87,7 +90,7 @@ def targets(ins: Ins) -> list[int]:
         return list(range(1, n - 1))
     if ins.op == 0x5F:  # (target, flag) pairs, string
         return list(range(0, n - 1, 2))
-    if ins.op == 0x60:  # cursor variable, x, y, (target, flag) pairs, string
+    if ins.op == 0x60:  # cursor variable, 2 text colours, (target, flag) pairs, string
         return list(range(3, n - 1, 2))
     if ins.op == 0x42:
         return list(range(1, n))

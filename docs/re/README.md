@@ -18,7 +18,7 @@ byte, so its repo's notes and addresses hold here too, and a finding made there 
 | `text.md` | text drawing, control codes, fonts, EXE strings and their tables, `STATUS.BPE` names | verified |
 | `scripts.md` | `TALK.BPE` event scripts: format, text opcodes, branch offsets, which are played here | verified |
 | `graphics.md` | image formats and the graphics-text survey | verified; survey limits listed there |
-| `debug.md` | game flow, disc check, addresses for the debug tool | addresses matched by code, few run yet |
+| `debug.md` | the debug tool, game flow, disc check, variables and flags, saves | verified by `tools/debug/regen.py` |
 
 Tools: `tools/disc.py` (unpack the disc), `tools/bpe.py`, `tools/tak.py`, `tools/gfx.py`, `tools/movies.py`, `tools/moviesheets.py`,
 `tools/voices.py`, `tools/voicematch.py`, `tools/exedis.py` (annotated listing), `tools/exerefs.py` (who refers to an EXE address),

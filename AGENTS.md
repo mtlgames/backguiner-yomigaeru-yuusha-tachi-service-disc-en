@@ -6,7 +6,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Build:    `python -X utf8 build.py`        -> build/backguiner_service_en.cue (checks the dump against `rom.sha1` first; build.py arrives in phase 3)
 - Check:    `python -X utf8 tools/check.py`  (disc hash + tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner_service_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (original: `python -X utf8 tools/doctor_check.py`)
-- Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner_service_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 900 --sheet` (scenes: `tools/debug/scenes.tsv`, phase 2; never ask the user to play to a scene)
+- Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner_service_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 3600 --sheet` (scenes: `tools/debug/scenes.tsv`; all of them, saves and string viewer, about 2 min: `python -X utf8 tools/debug/regen.py`; never ask the user to play to a scene)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (patch + verify, phase 9; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 

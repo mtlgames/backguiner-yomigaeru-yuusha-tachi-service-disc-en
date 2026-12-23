@@ -2,9 +2,10 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 2. Debug tool is next (phase 1, recon, passed 2026-12-23: `python -X utf8 tools/check.py test_formats test_survey`).
+- **Phase:** 3. Identity build is next (phase 2, debug tool, passed 2026-12-23: `python -X utf8 tools/debug/regen.py`, about 2 minutes).
   No build yet.
-- **Done:** phase 0 (setup). Phase 1: `docs/re/` (start at its `README.md`).
+- **Done:** phase 0 (setup). Phase 1: `docs/re/` (start at its `README.md`). Phase 2: `tools/debug/` (`docs/re/debug.md`): 196 scenes from a
+  cold boot, 10 edited saves, all 5532 strings shown in the game's own windows (`work/qa/view`, index `strings.tsv`).
 - **What the disc is:** CD 3 of Hishou-hen (ACT.2). Its executable and `DATA/` are that game's, byte for byte. The third line of the
   new-game menu plays the digest of the prequel (Kakusei-hen, ACT.1): voiced stills, then stages 1-9 with the full story text.
   After stage 9 it asks for disc 1. The options' character introductions play here too.
@@ -14,13 +15,17 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Digest speech (29 clips, 36 min): subtitles with times are in the prequel's `movies/subs.tsv` (`docs/re/voices.md` has the map).
   - Character introductions (21 clips, about 7 min): new, to be transcribed. The prequel's `tools/voice_whisper.py` did its movies.
   - Pictures: redraws for `WALL1` 89 and 94, `WALL2` 0-8, `WALL3` 0 are in the prequel's `graphics/en/`. New here: one caption (G37).
-- **Next:** phase 2. Port the prequel's `tools/debug/` (warp, viewer, save editor, regen), or Hishou-hen's port if it has one by then:
-  same executable, so its addresses and patches work here unchanged. Scenes to add for this disc: the 28 entries of `TALK` file index
-  42, the 26 introductions, the swap prompt after stage 9. `docs/re/debug.md` has the addresses.
+- **Next:** phase 3. Port the prequel's `build.py` and its identity tests (`tests/test_identity.py`, `test_identity_discs.py`): same disc
+  layout family, one disc here. The build must run `tools/check_rom.py` first and write `build/backguiner_service_en.cue`, the name
+  `tools/debug/regen.py --build en` expects.
 - **For later phases:** a subtitle drawer over full-screen stills, timed by the frame counter 800818A8 (`docs/re/voices.md`). Script
-  buffers are 0x5000 bytes and their chunk is full; chunk 2 has 0x294C0 spare bytes (candidate, `docs/re/archives.md`).
+  buffers are 0x5000 bytes and their chunk is full; chunk 2 has 0x294C0 spare bytes (candidate, `docs/re/archives.md`). A build must keep
+  the instructions `warp.lua` patches and leave its RAM alone (`docs/re/debug.md`).
 - **Limits of the survey:** the `DATA/` pictures were looked at in Hishou-hen's repo, not again here (same files). Very small lettering
   can have been missed; the marker tour of phase 5 is the second pass.
+- **Limits of the debug tool:** a scene is proven when it starts (its text or picture is on screen), not played to its end; `NOSTOP=1` plays on.
+  Four boxes that need a rare situation are shown by swapping the string or skipping the test (`quote`, `weapon_note`, `weapon_cost`,
+  `chant`).
 - **Open bugs:** none.
 - **Not checked:**
   - Keyboard input in the emulator's window. Scripted input works, and the default bindings are sane (Enter = Start), but key

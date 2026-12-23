@@ -31,10 +31,12 @@ six-second parts were found in the prequel's movies, the other two are silence. 
 | `CV033` 4-15 | `MOV005`-`016`, in order |
 | `CV034` 0-12 | `MOV017`-`029`, in order (the last clip: 0.85 and up, mixed a little differently) |
 
-## Character introductions - verified (two of 26 played in the game, `work/qa/intros`)
+## Character introductions - verified (all 26 started in the game, scenes `intro_01`-`intro_1a`)
 Options, third line (キャラ紹介). `TALK` file index 45: 26 characters; up to three speak, their names are the only text (op 1C). Clips
 `CV040` 0-15 and `CV041` 0-4: 21 different ones, about 7 minutes, some used for several characters. They are new recordings, on
 no other disc: **to be transcribed and translated from the sound** (phase 6).
+Entries 04, 0D, 0E, 10 and 11 play the first one's clip (`CV040` 0) with its names over picture 508: the game's own data, not a warp
+error. They look like unfinished entries (guess); one subtitle track covers all six.
 
 ## XA files - verified
 2336-byte sectors: file, channel, submode, coding, then the same four again. Up to 16 channels interleaved, coding 05 =
