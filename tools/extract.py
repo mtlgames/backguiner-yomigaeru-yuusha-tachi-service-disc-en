@@ -1,0 +1,323 @@
+"""Extracts the game's text to script/*.tsv. Format and files: docs/script-format.md.
+
+    python -X utf8 tools/extract.py            write script/; English already there is kept, by id
+    python -X utf8 tools/extract.py --check    compare script/ with the disc, write nothing
+
+A row whose Japanese would change while it has English, or that would vanish with English in it, stops the run.
+"""
+import re
+import struct
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT / "tools"))
+import bpe  # noqa: E402
+import disc  # noqa: E402
+import gametext  # noqa: E402
+import tak  # noqa: E402
+
+SCRIPT = ROOT / "script"
+COLUMNS = ("id", "box", "speaker", "en", "jp")  # jp last: a file-edit tool drops the tab of an empty last column
+EXE_BASE = 0x80010000 - 0x800  # address = file offset + this
+
+# ---- the EXE: every byte of these address ranges is a string of script/exe.tsv, an entry of DATA or zero ----
+RANGES = [(0x80010000, 0x80014990), (0x8006C8E4, 0x8006CB90)]  # the C library's strings follow the first one
+TABLES = [  # (first address, end, what it is)
+    (0x800100F0, 0x80010174, "jump table"), (0x800124AC, 0x80012698, "jump tables of print"),
+    (0x800129EC, 0x80012A20, "jump table"), (0x800140FC, 0x80014114, "jump table"),
+    (0x80014134, 0x80014140, "byte tables"), (0x800141A8, 0x800141C8, "jump table"),
+    (0x80014390, 0x800143A4, "jump table"),
+    (0x8006C8FC, 0x8006C900, "bytes"), (0x8006C918, 0x8006C928, "byte tables"),
+    (0x8006C990, 0x8006C9A0, "font masks"), (0x8006C9A0, 0x8006C9AC, "codes of the four marks 、。？！"),
+    (0x8006C9B4, 0x8006C9B8, "coordinates"), (0x8006C9BC, 0x8006C9C0, "pointer"),
+    (0x8006C9C8, 0x8006C9DC, "variables, pointers"), (0x8006CA04, 0x8006CA0C, "variables"),
+    (0x8006CA30, 0x8006CA34, "bytes"), (0x8006CA3C, 0x8006CA58, "variables, glyph codes"),
+    (0x8006CAB4, 0x8006CAF0, "variables, coordinates, colours"), (0x8006CAF8, 0x8006CB04, "variables, bytes"),
+    (0x8006CB60, 0x8006CB64, "bytes"), (0x8006CB70, 0x8006CB90, "coordinates, bytes"),
+]
+SIGNATURES = {  # strings that code compares or uses as a name
+    0x800100D0: "tag after the table of the WALL archives", 0x800101F4: "start of DISK.ID, compared",
+    0x800126F8: "save file name", 0x80012E44: "save file name", 0x80012E54: "save file name of the prequel",
+    0x8006C9DC: "compression tag", 0x8006C9AC: "makes the format of a number (script op 34)",
+    0x8006C9C0: "makes a coloured string from its number and text",
+    0x80010180: "message to the developers' console", 0x8001247C: "message to the developers' console",
+    0x80012490: "message to the developers' console", 0x800126A8: "message to the developers' console",
+}
+BOXES = [  # box each run of strings is drawn in, from its first address on; phase 5 measures them (docs/boxes.tsv)
+    (0x80010000, "map"), (0x800100A0, "config_head"), (0x800101E0, "disc"), (0x80010378, "weapon_note"),
+    (0x800103D0, "chapter"), (0x800104E4, "quote"), (0x80011940, "shout"), (0x80011CE0, "profile"),
+    (0x800126B4, "card_title"), (0x80012704, "card"), (0x80012A20, "save_head"), (0x80012A2C, "save_prompt"),
+    (0x80012A90, "save_head"), (0x80012AAC, "save_free"), (0x80012AC8, "save_page"), (0x80012AD4, "save_slot"),
+    (0x80012B3C, "save_chapter"), (0x80012B48, "save_slot"), (0x80012B80, "card"), (0x80012F24, "start_menu"),
+    (0x80012F6C, "start_help"), (0x800130C8, "title_head"), (0x800130D4, "title_menu"), (0x8001312C, "push_start"),
+    (0x80013150, "replay_page"), (0x80013160, "replay_head"), (0x800131B0, "replay_list"), (0x80013CD0, "stage_end"),
+    (0x80013D74, "turn_over"), (0x80013D8C, "unit_menu"), (0x80013DAC, "wait_prompt"), (0x80013DEC, "system_help"),
+    (0x80013FE8, "config_menu"), (0x80014034, "system_menu"), (0x80014078, "ai_prompt"), (0x800140B8, "turn_prompt"),
+    (0x80014160, "item_pop"), (0x800141C8, "weapon_power"), (0x800141D4, "weapon_effect"), (0x800141EC, "weapon_power"),
+    (0x80014208, "weapon_range"), (0x80014214, "weapon_kind"), (0x8001426C, "pilot_stats"), (0x800142C4, "pilot_record"),
+    (0x800142DC, "level"), (0x800142EC, "gauge_hp"), (0x800142F8, "gauge"), (0x80014318, "status_head"),
+    (0x80014330, "unit_stats"), (0x80014364, "unit_name"), (0x80014370, "level_line"), (0x80014380, "list_page"),
+    (0x800143A4, "unit_help"), (0x80014400, "unit_cost"), (0x8001440C, "unit_help"), (0x800144D0, "action_menu"),
+    (0x80014514, "equip_head"), (0x8001452C, "equip_note"), (0x80014558, "equip_prompt"), (0x80014574, "equip_choice"),
+    (0x80014584, "equip_prompt"), (0x800145A0, "equip_choice"), (0x800145B0, "exp_gain"), (0x800145C8, "battle_pop"),
+    (0x80014608, "battle_gauge"), (0x80014664, "battle_text"), (0x800146D0, "chant"), (0x800148BC, "forecast_one"),
+    (0x8001491C, "forecast_all"), (0x80014948, "forecast_sum"), (0x8006C8E4, "disc"), (0x8006C928, "shout"),
+    (0x8006C9E4, "card_title"), (0x8006CA0C, "save_head"), (0x8006CA5C, "replay_list"), (0x8006CAF0, "item_pop"),
+    (0x8006CB0C, "weapon_range"), (0x8006CB1C, "weapon_cost"), (0x8006CB28, "weapon_count"), (0x8006CB58, "action_menu"),
+    (0x8006CB68, "attack_line"),
+]
+# Who says it: tables of string pointers, indexed by bytes of the pilot records (docs/re/text.md)
+QUOTES, SHOUTS, PROFILES, CHANTS = 0x80067958, 0x80067E78, 0x80068154, 0x8006951C
+QUOTE_SETS, SHOUT_SETS, PROFILE_COUNT, CHANT_WEAPONS = 27, 23, 23, range(13, 27)
+HERO_SETS = {1: 1, 3: 2, 5: 3, 6: 4}  # quote sets of transformed heroes: pilot
+QUOTE_KINDS = ("light damage", "more damage", "heavy damage", "can't move", "withdraws", "special attack")
+CHANT_PILOTS = ((11, 14, 1), (15, 18, 2), (19, 22, 3), (23, 26, 4))  # weapons, pilot
+
+RECORDS = ((34, "unit"), (50, "pilot"), (32, "weapon"))  # STATUS.BPE: record size; the name is the first 17 bytes
+NAME = 17
+DEV_MENUS = (120, 121)  # TALK numbers of the developers' menus: listed in keep_jp.txt
+INTROS, UPGRADES = 46, 110  # TALK numbers of the character introductions and the upgrade shop
+
+
+@dataclass
+class Row:
+    id: str
+    box: str
+    speaker: str
+    jp: str
+
+
+def exe_bytes() -> bytes:
+    return (disc.tree() / disc.EXE).read_bytes()
+
+
+def archive(name: str) -> list[bytes]:
+    data = (disc.tree() / "DATA" / name).read_bytes()
+    raw = [data[o:o + s] for o, s in bpe.entries(data)]
+    return [bpe.decompress(r) if bpe.is_block(r) else r for r in raw]
+
+
+# ---- TALK.BPE ----
+# Lines whose name plate the original forgot to change: the portrait and the words are this speaker's, the plate still has
+# the one before (the prequel's D28, there 054:14c3). The build adds the missing op 59.
+MISSED_NAMES = {(54, 0x14CB): "草加 雫"}
+
+
+def talk_rows(number: int, data: bytes) -> tuple[list[Row], list[str]]:
+    """Rows of one script (the game's number: file index + 1) and the speakers it names, in order."""
+    rows, speakers = [], []
+    speaker, window, before = "", "", 0
+    for ins in tak.parse(data)[2]:
+        if ins.op in (0x00, 0x52):
+            speaker = window = ""
+        elif ins.op == 0x1A:
+            speaker, window = "", f"win{ins.args[0][1]}"
+        elif ins.op == 0x1B:
+            speaker, window = "", "free"
+        elif ins.op == 0x59:
+            speaker = gametext.decode(ins.args[-1][1][:-1])
+            speakers.append(speaker)
+        elif ins.op in tak.TEXT_OPS:
+            speaker = MISSED_NAMES.get((number, ins.off), speaker)
+            if ins.op == 0x60:
+                box = "upgrade"
+            elif ins.op in (0x1F, 0x4B, 0x5F):
+                box = "unit_choice" if before == 0x1B else "choice"
+            elif before == 0x05:  # calls an entry that opens the window and prints the building ("place")
+                box = "caption"
+            elif window == "win6" and 101 <= number <= 109:
+                box = "place"
+            elif speaker or ins.op == 0x58:
+                box = "talk"
+            else:
+                box = window or "print"
+                if box == "free":  # windows at a given place; most hold a name under a portrait
+                    box = {INTROS: "intro_name", UPGRADES: "upgrade_head"}.get(number, box)
+            rows.append(Row(f"{number:03d}:{ins.off:04x}", box, speaker, gametext.decode(ins.args[-1][1][:-1])))
+        before = ins.op
+    return rows, speakers
+
+
+# ---- the EXE ----
+def string_at(exe: bytes, address: int) -> bytes:
+    at = address - EXE_BASE
+    return exe[at:exe.index(b"\0", at)]
+
+
+def is_text(jp: str) -> bool:
+    """Japanese or Latin letters outside codes and printf fields."""
+    return bool(re.search(r"[^\W\d_]", re.sub(r"%[-\d.]*[a-z]", "", gametext.plain(jp))))
+
+
+def exe_strings(exe: bytes) -> tuple[list[tuple[int, bytes]], list[tuple[int, int, str]]]:
+    """([(address, bytes)] of the text, [(address, end, why)] of everything in RANGES that isn't)."""
+    texts, data = [], [(a, b, why) for a, b, why in TABLES]
+    skip = {a: b for a, b, _why in TABLES}
+    for start, stop in RANGES:
+        at = start
+        while at < stop:
+            if at in skip:
+                at = skip[at]
+            elif exe[at - EXE_BASE] == 0:
+                at += 1
+            else:
+                raw = string_at(exe, at)
+                end = at + len(raw)
+                if at in SIGNATURES:
+                    data.append((at, end, SIGNATURES[at]))
+                elif raw.isascii() and b"\\" in raw or raw in (b";1", b"DISK.ID"):  # 5C also ends 申, 能, 予, ソ
+                    data.append((at, end, "file name"))
+                elif not is_text(gametext.decode(raw)):
+                    data.append((at, end, "format or code without words"))
+                else:
+                    texts.append((at, raw))
+                at = end
+    return texts, sorted(data)
+
+
+def exe_speakers(exe: bytes, pilots: list[str], weapons: list[str], records: bytes) -> dict[int, str]:
+    """{string address: "pilot (occasion)"} from the pointer tables; a line several pilots share lists them all."""
+    found: dict[int, list[str]] = {}
+
+    def add(pointer, text):
+        target = struct.unpack_from("<I", exe, pointer - EXE_BASE)[0]
+        if any(a <= target < b for a, b in RANGES):
+            if text not in found.setdefault(target, []):
+                found[target].append(text)
+
+    size = RECORDS[1][0]
+    users = {0x29: {}, 0x2A: {}}  # byte of the record -> value -> first pilot that has it
+    for n, name in enumerate(pilots):
+        for byte, known in users.items():
+            if name:
+                known.setdefault(records[n * size + byte], name)
+    for n in range(QUOTE_SETS):  # value v uses set v - 1, and set v once transformed
+        if n in HERO_SETS:
+            who = pilots[HERO_SETS[n]] + ", transformed"
+        else:
+            who = users[0x29].get(n + 1, "soldier")
+        for k, kind in enumerate(QUOTE_KINDS):
+            add(QUOTES + 48 * n + 8 * k + 4, f"{who}: {kind}")
+    for n in range(SHOUT_SETS):
+        for k in range(8):
+            who = users[0x2A].get(n, f"set {n}")
+            add(SHOUTS + 32 * n + 4 * k, f"{who}: attack" if k < 4 else f"{who}, transformed: attack")
+    for n in range(PROFILE_COUNT):
+        add(PROFILES + 4 * n, f"about {users[0x2A].get(n, f'pilot {n}')}")
+    for n in CHANT_WEAPONS:
+        pilot = next(p for a, b, p in CHANT_PILOTS if a <= n <= b)
+        add(CHANTS + 8 * n, f"{pilots[pilot]}, transformed: {weapons[n]}")
+    return {a: " / ".join(t) for a, t in found.items()}
+
+
+def box_of(address: int) -> str:
+    return next(box for start, box in reversed(BOXES) if start <= address)
+
+
+# ---- STATUS.BPE ----
+def names(tables: list[bytes]) -> list[tuple[str, str, bytes]]:
+    """(id, kind, 17-byte field) of every record with a name."""
+    out = []
+    for t, (size, kind) in enumerate(RECORDS):
+        for n in range(len(tables[t]) // size):
+            field = tables[t][n * size:n * size + NAME]
+            if field.strip(b"\0"):
+                out.append((f"sta{t}:{n:03d}", kind, field))
+    return out
+
+
+def extract() -> dict[str, list[Row]]:
+    """{path below script/: rows} for the whole game."""
+    files, speakers = {}, {}
+    for index, data in enumerate(archive("TALK.BPE")):
+        if data:
+            rows, said = talk_rows(index + 1, data)
+            if rows:
+                files[f"talk/{index + 1:03d}.tsv"] = rows
+            for name in said:
+                speakers.setdefault(name, len(speakers))
+    files["speakers.tsv"] = [Row(f"spk:{n:02d}", "speaker", "", name) for name, n in speakers.items()]
+    tables = archive("STATUS.BPE")
+    found = [(i, kind, gametext.decode(field.rstrip(b"\0"))) for i, kind, field in names(tables)]
+    files["status.tsv"] = [Row(i, kind, "", jp) for i, kind, jp in found]
+    label = {i: jp for i, _kind, jp in found}
+    pilots = [label.get(f"sta1:{n:03d}", "") for n in range(len(tables[1]) // RECORDS[1][0])]
+    weapons = [label.get(f"sta2:{n:03d}", "") for n in range(len(tables[2]) // RECORDS[2][0])]
+    exe = exe_bytes()
+    who = exe_speakers(exe, pilots, weapons, tables[1])
+    files["exe.tsv"] = [Row(f"exe:{a & 0xFFFFFF:06X}", box_of(a), who.get(a, ""), gametext.decode(raw))
+                        for a, raw in exe_strings(exe)[0]]
+    return files
+
+
+# ---- script/ ----
+def read(path: Path) -> list[dict[str, str]]:
+    lines = path.read_text(encoding="utf-8").split("\n")
+    if tuple(lines[0].split("\t")) != COLUMNS or lines[-1]:
+        raise ValueError(f"{path}: expected the columns {COLUMNS} and a newline at the end")
+    rows = []
+    for n, line in enumerate(lines[1:-1], 2):
+        cells = line.split("\t")
+        if len(cells) != len(COLUMNS):
+            raise ValueError(f"{path}:{n}: {len(cells)} columns, not {len(COLUMNS)}")
+        rows.append(dict(zip(COLUMNS, cells)))
+    return rows
+
+
+def load() -> dict[str, dict[str, str]]:
+    """{id: row} of all of script/."""
+    rows = {}
+    for path in sorted(SCRIPT.rglob("*.tsv")):
+        for row in read(path):
+            if row["id"] in rows:
+                raise ValueError(f"{path}: {row['id']} is in script/ twice")
+            rows[row["id"]] = row
+    return rows
+
+
+def render(rows: list[Row], english: dict[str, str]) -> str:
+    lines = ["\t".join(COLUMNS)] + ["\t".join((r.id, r.box, r.speaker, english.get(r.id, ""), r.jp)) for r in rows]
+    return "\n".join(lines) + "\n"
+
+
+def keep_file(files: dict[str, list[Row]]) -> str:
+    lines = ["# Lines that stay Japanese: id, reason. tools/batches.py reads it."]
+    for number in DEV_MENUS:
+        lines += [f"{r.id} developers' menu, never shown to players" for r in files[f"talk/{number:03d}.tsv"]]
+    return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    if sys.argv[1:] not in ([], ["--check"]):
+        print(__doc__)
+        return 2
+    files = extract()
+    old = load() if SCRIPT.is_dir() else {}
+    new = {r.id: r.jp for rows in files.values() for r in rows}
+    english = {i: row["en"] for i, row in old.items() if row["en"]}
+    if lost := [i for i in english if new.get(i) != old[i]["jp"]]:
+        print(f"these rows have English, but their Japanese changed or is gone: {' '.join(lost[:20])}")
+        return 1
+    want = {SCRIPT / name: render(rows, english) for name, rows in files.items()}
+    want[SCRIPT / "keep_jp.txt"] = keep_file(files)
+    ours = SCRIPT / "glossary_ok.txt"  # written by hand (tools/batches.py)
+    have = {p for p in SCRIPT.rglob("*") if p.is_file() and p != ours} if SCRIPT.is_dir() else set()
+    stale = sorted(have - set(want))
+    differ = [p for p, text in want.items() if p not in have or p.read_text(encoding="utf-8") != text]
+    if sys.argv[1:] == ["--check"]:
+        for p in differ + stale:
+            print(f"differs from the disc: {p.relative_to(ROOT).as_posix()}")
+        return 1 if differ or stale else 0
+    for p in differ:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(want[p], encoding="utf-8", newline="\n")
+    chars = sum(len(gametext.plain(r.jp)) for rows in files.values() for r in rows)
+    print(f"{len(new)} rows, {chars} characters, {len(files)} files; {len(differ)} written"
+          + (f"; not from the disc: {', '.join(p.name for p in stale)}" if stale else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

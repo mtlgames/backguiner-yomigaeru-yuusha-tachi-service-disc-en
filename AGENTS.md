@@ -12,7 +12,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 
 ## Paths
 - Original disc: `rom/BackGuiner - Yomigaeru Yuusha-tachi - Service Disc (Japan).bin/.cue`, one MODE2/2352 track (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`); `tools/disc.py` unpacks it to `work/disc/`. Emulator: this repo's own PCSX-Redux QA fork in `tools/pcsx/` (release `qa-2`, URL in its `SOURCE.txt`; gitignored), BIOS `tools/bios/scph5500.bin`; disc tools `tools/mkpsxiso/` (v2.30), `tools/armips/` (v0.11.0), `tools/xdelta3/` (v3.1.0); restore any with the skill's `fetch_emu.py --version`. Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
-- Text: `script/` (TSV). Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
+- Text: `script/` (TSV; format `docs/script-format.md`, written by `tools/extract.py`, codec `tools/gametext.py`). Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`.
 - Sister repos on the owner's machine (read only, never edit them from here): `../backguiner-yomigaeru-yuusha-tachi-kakusei-hen-guiner-tensei-en/` (ACT.1, whose events this disc retells) and `../backguiner-yomigaeru-yuusha-tachi-hishou-hen-uragiri-no-senjou-en/` (ACT.2; this is its CD 3). Their `docs/re/`, `tools/`, `glossary.md` and `script/` are the first place to look; prove each finding on this disc before relying on it.
 
 ## Rulings

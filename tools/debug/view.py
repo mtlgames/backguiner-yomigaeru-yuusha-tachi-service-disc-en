@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(ROOT / "tools"))
 import bpe  # noqa: E402
 import disc  # noqa: E402
+import extract  # noqa: E402
 import tak  # noqa: E402
 from skill import SCRIPTS  # noqa: E402
 
@@ -40,8 +41,6 @@ FRAMES = 24000
 FRAME_COLOUR = (90, 255, 255)  # a window's edge: a shot without it shows no window
 WINDOW, CLOSE, FACE, PRINT, CHOICE, MESSAGE, NAME = 0x1A, 0x52, 0x31, 0x1C, 0x1F, 0x58, 0x59
 KEEP = {WINDOW, 0x1B, CLOSE, FACE, 0x34} | tak.TEXT_OPS
-EXE_BASE = 0x80010000 - 0x800
-EXE_TEXT = [(0x800, 0x5188), (0x5D0FC, 0x5D370)]  # file ranges with strings (docs/re/text.md)
 MENUS = tak.TEXT_OPS - {PRINT, MESSAGE, NAME}  # choice lists: 1F; 4B, shown as 1F; 5F and 60, which draw differently
 FLAG_MENUS = {0x5F, 0x60}
 CALL, RETURN, PLACED = 0x03, 0x00, 0x1B  # PLACED: a window at x, y, w, h, frame, frame
@@ -142,19 +141,10 @@ def script_groups(number, data, original, frameless=None):
 
 
 def exe_strings(exe, original):
-    """The original's Japanese strings as `exe` has them: a build keeps their addresses."""
-    data, new, out = original.read_bytes(), exe.read_bytes(), []
-    for at, stop in EXE_TEXT:
-        while at < stop:
-            end = data.index(b"\0", at)
-            text = data[at:end]
-            try:
-                if len(text) > 1 and any(ord(c) > 0x7F for c in text.decode("cp932")):
-                    out.append((f"exe:{(at + EXE_BASE) & 0xFFFFFF:06X}", new[at:new.index(b"\0", at) + 1]))
-            except UnicodeDecodeError:
-                pass
-            at = end + 1
-    return out
+    """The rows of script/exe.tsv as `exe` has them: a build keeps their addresses."""
+    new = exe.read_bytes()
+    return [(f"exe:{a & 0xFFFFFF:06X}", extract.string_at(new, a) + b"\0")
+            for a, _raw in extract.exe_strings(original.read_bytes())[0]]
 
 
 def names(tables):
