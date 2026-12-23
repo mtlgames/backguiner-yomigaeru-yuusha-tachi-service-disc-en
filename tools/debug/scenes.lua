@@ -129,7 +129,7 @@ S.newgame_digest = on(S.newgame_import, "60 down", "exe:013048")
 S.import = { native = true, line = 1, shows = "exe:012A2C", hold = 200 }
 S.disc_prompt = { native = true, line = 0, shows = "@023A24", hold = 120 }
 
-S.equip_note = on(S.equip, "400 up;40 up", "exe:01452C")
+S.equip_note = on(S.equip, "600 up;60 up", "exe:01452C")
 S.equip_prompt = on(S.equip, "400 circle", "exe:014558")
 S.unit_menu = on(S.battle4, "600 circle", "exe:014364")
 S.unit_move = on(S.unit_menu, "100 circle", nil, after(30))

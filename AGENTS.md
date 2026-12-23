@@ -6,6 +6,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Build:    `python -X utf8 build.py`        -> build/backguiner_service_en.cue (checks the dump against `rom.sha1` first; `--marker`: every line shows its id, `--qa ID=TEXT`: one line replaced)
 - Fit:      `python -X utf8 tools/fit.py [ID [TEXT]]` (English against the boxes of `docs/boxes.tsv`; `tools/wrap.py ID TEXT` breaks lines)
 - Check:    `python -X utf8 tools/check.py`  (disc hash + tests + lint; the pre-commit hook runs this)
+- Story:    `python -X utf8 tools/story_review.py --jobs 10` (the review agent reads each chapter whose text changed, under 1 min; then `tools/phase6.py`)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner_service_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (original: `python -X utf8 tools/doctor_check.py`)
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner_service_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 3600 --sheet` (scenes: `tools/debug/scenes.tsv`; all of them, saves and string viewer, about 2 min: `python -X utf8 tools/debug/regen.py`; never ask the user to play to a scene)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (patch + verify, phase 9; never publish without the user)

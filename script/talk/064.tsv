@@ -1,93 +1,93 @@
 id	box	speaker	en	jp
-064:02e2	caption			執務室
-064:03fa	caption			執務室
-064:0477	caption			１Ｆ
-064:04c8	talk	水樹 慎		ここは…、警備室か。[wait]
-064:054d	talk	警備員		こら、ここに勝手に入ってきちゃいかん！[wait]
-064:061e	talk	草加 雫		よう、慎、お前もか？　
-064:063b	choice	草加 雫		話をする[n]やめておく
-064:0679	talk	水樹 慎		お前もか…って、何のことです？[wait]
-064:06b8	talk	草加 雫		だって、お前も始末書を書きにきたんだろ。[n]執務室なんて、それ以外には用がないもんな。[wait]
-064:072e	talk	宮下 絵里		あいかわらず、他人を自分の尺度で測るのは[n]よくないな、雫ちゃん。[wait]
-064:078e	talk	草加 雫		ちぇっ！でも、絵里だって人のこと言えないだろ。[n]今だって、この前のエスケープの始末書を[n]書いてるくせに。[wait]
-064:0817	talk	宮下 絵里		えっ、まあ、そういうこともあるかな…なんて…[wait]
-064:0864	talk	矢代 要		まぁまぁ、二人とも。[n]似たもの同士で傷つけあっても不毛よ。[n]ね、慎君。[wait]
-064:08c8	talk	水樹 慎		はぁ、ところで要さんは何をしているんですか？[wait]
-064:0915	talk	矢代 要		アタシ？アタシはねぇ、この前のドライブの事が[n]バレちゃって、始末書なの。[wait]
-064:097c	talk	水樹 慎		ハ、ハハハ…[wait]
-064:09fc	talk	水樹 慎		待機任務中だから、外には出られないな。[wait]
-064:0a97	free			[half]神田 二佐
-064:0ac0	talk	水樹 慎		神田二佐は、鈴音の事で防衛庁へ行ったのか。[wait]
-064:0b33	talk	水樹 慎		ここには、誰もいないな。[wait]
-064:0bab	talk	水樹 慎		特に部屋でやることもないし、[n]もう少し本部内を廻ってみよう。[wait]
-064:0c19	talk	水樹 慎		さてと、今日はもうすることはないかな？[n]　
-064:0c49	choice	水樹 慎		部屋で待機する[n]もう少し本部内を廻ってみる
-064:0d22	talk	緑川 なつみ		あっ、慎、なにか用？　
-064:0d3f	choice	緑川 なつみ		話をする[n]やめておく
-064:0d86	talk	水樹 慎		何してるんだ、なつみ。[n]学校の制服なんか着て…[wait]
-064:0dd8	talk	緑川 なつみ		この間外出した時、家から持ってきた服の中に[n]まざっていたのよ。[n]それに…、ちょっとなつかしい気がして…[wait]
-064:0e5c	talk	水樹 慎		なつかしい…って、俺達がここに来てからそんなに[n]たってないよ。[wait]
-064:0eb7	talk	緑川 なつみ		そうね。[n]でもなんだか、すごく遠くにきちゃったような気が[n]する…[wait]
-064:0f15	talk	水樹 慎		………そうだな。[wait]
-064:0f90	free			[half]苗場 菜々美
-064:0fbb	talk	水樹 慎		菜々美さんは、いないみたいだな。[wait]
-064:1023	free			[half]鈴木 舞子
-064:104c	talk	水樹 慎		舞子さんは、いないみたいだな。[wait]
-064:10b2	free			[half]湊 響子
-064:10d9	talk	水樹 慎		瀬川隊長の部屋は、響子さんの部屋になったのか…[n]でも、瀬川隊長の名札も残っているし、荷物も[n]とっておいてあるみたいだ。[wait]
-064:1195	free			[half]麻生 鈴音
-064:11be	talk	水樹 慎		鈴音は、いないみたいだな。[wait]
-064:1220	free			[half]草加 雫
-064:1247	talk	水樹 慎		雫さんは、いないみたいだな。[wait]
-064:12ab	free			[half]宮下 絵里
-064:12d4	talk	水樹 慎		絵里さんは、いないみたいだな。[wait]
-064:133a	free			[half]矢代 要
-064:1361	talk	水樹 慎		要さんは、いないみたいだな。[wait]
-064:13c5	free			[half]相田 ひびき
-064:13f0	talk	水樹 慎		ひびきさんは、いないみたいだな。[wait]
-064:14b0	talk	鈴木 舞子		あら、慎君。いらっしゃい。　
-064:14d3	choice	鈴木 舞子		話をする[n]やめておく
-064:1511	talk	水樹 慎		あれ、菜々美さんに小太郎…[wait]
-064:1550	talk	苗場 菜々美		今ね、小太郎君に鈴音さんの事とか教えて[n]もらってたんだ。[wait]
-064:15a7	talk	小太郎		そうそう、何でも聞いておくれよ。[wait]
-064:15e7	talk	水樹 慎		なんだ、小太郎。[n]女の子相手だと、ずいぶん愛想がいいじゃないか。[n]俺が聞いたときには、いい加減なことばかり言って。[wait]
-064:1677	talk	小太郎		あの時には、鈴音様に口止めされていたからね。[n]でも、鈴音様自身がこの時代に来たからには[n]いまさら、隠すこともないよ。[wait]
-064:1705	talk	鈴木 舞子		今までの話だと、過去にルシータの率いる[n]リゴルズ軍団はガイナーによって倒されたのね。[n]そして、ルシータ達は鈴音さんの力で封印された。[wait]
-064:178f	talk	鈴木 舞子		[clear]でも、鈴音さんはルシータ達の封印がいずれ[n]解けることを予想して、小太郎君をこの時代に[n]送ったわけね。[wait]
-064:1813	talk	小太郎		そうそう、でも予想以上に力をつけたリゴルズには[n]ライゼツとゼルウィードだけじゃあ戦えない。[n]そこで、鈴音様自身がこの時代へ来たのさ。[wait]
-064:18a8	talk	小太郎		[clear]昔のことは、後で鈴音様に聞けばもっと詳しいことが[n]わかるさ。[wait]
-064:190a	talk	苗場 菜々美		慎君やなつみさんも記憶がはっきりしないみたいだし[n]響子さんと一緒に聞いてみるといいんじゃないかな。[wait]
-064:198b	talk	水樹 慎		そうですね。[wait]
-064:19e1	talk	水樹 慎		ここには、誰もいないな。[wait]
-064:1a37	talk	水樹 慎		ここには、誰もいないな。[wait]
-064:1ab1	talk	水樹 慎		ここには、誰もいないな。[wait]
-064:1b07	talk	水樹 慎		ここには、誰もいないな。[wait]
-064:1b5d	talk	水樹 慎		ここには、誰もいないな。[wait]
-064:1c28	caption			シェル格納庫
-064:1c4a	talk	整備班長		よぉ、何をして欲しいんだ？　
-064:1c76	choice	整備班長		武装の交換[n]機体の改造[n]何もしない
-064:1cb8	caption			シェル格納庫
-064:1cda	talk	整備班長		[clear]どの機体の武装を交換する？
-064:1d09	unit_choice			キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
-064:1e59	caption			シェル格納庫
-064:1e7b	talk	整備班長		[clear]どの機体を改造する？
-064:1ea4	unit_choice			キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
-064:2078	talk	麻生 鈴音		あっ、慎さま、来てくれたんですか。[wait]
-064:2104	talk	湊 響子		ちょうどよかった。[n]せっかくですから、鈴音さんのシンクロレベルを[n]調べようとしたのだけれど…[wait]
-064:21cb	talk	相田 ひびき		鈴音さんがシミュレーターをこわがっているの。[n]慎君からも説明して上げてくれる。[wait]
-064:223b	talk	麻生 鈴音		だって、だって…痛くしません？[wait]
-064:2279	talk	水樹 慎		大丈夫だよ、鈴音。[n]俺やなつみも何回も乗ったことあるし、[n]痛いことなんか何もないから。[wait]
-064:22f0	talk	麻生 鈴音		ほんとうに？[wait]
-064:231c	talk	水樹 慎		大丈夫だって。[wait]
-064:234d	talk	麻生 鈴音		わかりました。[n]慎さまがそこまで言われるのなら、鈴音は信じます。[wait]
-064:23ad	talk	湊 響子		ま、あんなに嫌がってたのに…[wait]
-064:23ee	talk	相田 ひびき		しかたありませんね。[n]私達とは付き合いの長さが違いますよ。[n]なにせ、千年の時をこえたきずなですから…[wait]
-064:2473	talk	麻生 鈴音		はい。[wait]
-064:2499	talk	水樹 慎		やだな、ひびきさん。[n]からかわないで下さいよ。[wait]
-064:24e7	talk	湊 響子		じゃあ、さっそくテストを始めます。[n]ひびきさん、スタンバイお願い。[wait]
-064:2581	talk	相田 ひびき		ハッチオープン。[wait]
-064:2600	talk	麻生 鈴音		やはり、こういうときは正装しなくては[n]いけませんね。[wait]
-064:26b6	talk	湊 響子		はいはい、もう好きにしてちょうだい。[wait]
-064:2769	talk	相田 ひびき		ハッチ閉鎖、安全装置確認。[wait]
-064:27dd	talk	湊 響子		ＢＣＳ起動。[wait]
-064:2859	talk	水樹 慎		シンクロレベルのテスト中だから[n]入るのはやめておこう。[wait]
+064:02e2	caption		Office	執務室
+064:03fa	caption		Office	執務室
+064:0477	caption		1F	１Ｆ
+064:04c8	talk	水樹 慎	This is... the Security Room, I guess.[wait]	ここは…、警備室か。[wait]
+064:054d	talk	警備員	Hey! You can't just come waltzing in here![wait]	こら、ここに勝手に入ってきちゃいかん！[wait]
+064:061e	talk	草加 雫	Yo, Shin, you too, huh?[n]  	よう、慎、お前もか？　
+064:063b	choice	草加 雫	Talk[n]Never mind	話をする[n]やめておく
+064:0679	talk	水樹 慎	Me too...? What do you mean?[wait]	お前もか…って、何のことです？[wait]
+064:06b8	talk	草加 雫	You're here to write an apology too, right?[n]Ain't no other reason to come to the Office.[wait]	だって、お前も始末書を書きにきたんだろ。[n]執務室なんて、それ以外には用がないもんな。[wait]
+064:072e	talk	宮下 絵里	Same as ever, I see. It's not nice to judge others[n]by your own standards, Shizuku-chan.[wait]	あいかわらず、他人を自分の尺度で測るのは[n]よくないな、雫ちゃん。[wait]
+064:078e	talk	草加 雫	Tch! Look who's talkin', Eri. You're writin' your own[n]apology right now, for sneakin' out the other day.[wait]	ちぇっ！でも、絵里だって人のこと言えないだろ。[n]今だって、この前のエスケープの始末書を[n]書いてるくせに。[wait]
+064:0817	talk	宮下 絵里	Oh, well, I guess things like that happen... Ha ha...[wait]	えっ、まあ、そういうこともあるかな…なんて…[wait]
+064:0864	talk	矢代 要	Now, now, you two.[n]You're birds of a feather, so there's no point[n]in hurting each other. Right, Shin-kun?[wait]	まぁまぁ、二人とも。[n]似たもの同士で傷つけあっても不毛よ。[n]ね、慎君。[wait]
+064:08c8	talk	水樹 慎	I guess. So what are you doing, Kaname-san?[wait]	はぁ、ところで要さんは何をしているんですか？[wait]
+064:0915	talk	矢代 要	Me? Well, y'see, they found out about that little[n]drive the other day, so I'm writing an apology.[wait]	アタシ？アタシはねぇ、この前のドライブの事が[n]バレちゃって、始末書なの。[wait]
+064:097c	talk	水樹 慎	Ha, ha ha ha...[wait]	ハ、ハハハ…[wait]
+064:09fc	talk	水樹 慎	I'm on standby duty, so I can't go outside.[wait]	待機任務中だから、外には出られないな。[wait]
+064:0a97	free		Colonel Kanda	[half]神田 二佐
+064:0ac0	talk	水樹 慎	So Colonel Kanda's gone to the Defense[n]Agency about Suzune.[wait]	神田二佐は、鈴音の事で防衛庁へ行ったのか。[wait]
+064:0b33	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+064:0bab	talk	水樹 慎	There's nothing much to do in my room.[n]I'll look around headquarters some more.[wait]	特に部屋でやることもないし、[n]もう少し本部内を廻ってみよう。[wait]
+064:0c19	talk	水樹 慎	Well, I guess I'm done for today...[n]  	さてと、今日はもうすることはないかな？[n]　
+064:0c49	choice	水樹 慎	Wait in my room[n]Look around headquarters some more	部屋で待機する[n]もう少し本部内を廻ってみる
+064:0d22	talk	緑川 なつみ	Oh, Shin. Did you want something?[n]  	あっ、慎、なにか用？　
+064:0d3f	choice	緑川 なつみ	Talk[n]Never mind	話をする[n]やめておく
+064:0d86	talk	水樹 慎	What are you doing, Natsumi?[n]Wearing your school uniform...[wait]	何してるんだ、なつみ。[n]学校の制服なんか着て…[wait]
+064:0dd8	talk	緑川 なつみ	It was mixed in with the clothes I brought from[n]home when we went out the other day.[n]And... it made me feel kind of nostalgic...[wait]	この間外出した時、家から持ってきた服の中に[n]まざっていたのよ。[n]それに…、ちょっとなつかしい気がして…[wait]
+064:0e5c	talk	水樹 慎	Nostalgic...? It hasn't been that long[n]since we came here.[wait]	なつかしい…って、俺達がここに来てからそんなに[n]たってないよ。[wait]
+064:0eb7	talk	緑川 なつみ	I know. But somehow it feels like we've[n]come such a long way...[wait]	そうね。[n]でもなんだか、すごく遠くにきちゃったような気が[n]する…[wait]
+064:0f15	talk	水樹 慎	...Yeah. It does.[wait]	………そうだな。[wait]
+064:0f90	free		Nanami Naeba	[half]苗場 菜々美
+064:0fbb	talk	水樹 慎	Looks like Nanami-san isn't in.[wait]	菜々美さんは、いないみたいだな。[wait]
+064:1023	free		Maiko Suzuki	[half]鈴木 舞子
+064:104c	talk	水樹 慎	Looks like Maiko-san isn't in.[wait]	舞子さんは、いないみたいだな。[wait]
+064:10b2	free		Kyoko Minato	[half]湊 響子
+064:10d9	talk	水樹 慎	So Captain Segawa's room is Kyoko-san's now...[n]But Captain Segawa's nameplate is still here, and[n]it looks like her things have been kept too.[wait]	瀬川隊長の部屋は、響子さんの部屋になったのか…[n]でも、瀬川隊長の名札も残っているし、荷物も[n]とっておいてあるみたいだ。[wait]
+064:1195	free		Suzune Aso	[half]麻生 鈴音
+064:11be	talk	水樹 慎	Looks like Suzune isn't in.[wait]	鈴音は、いないみたいだな。[wait]
+064:1220	free		Shizuku Kusaka	[half]草加 雫
+064:1247	talk	水樹 慎	Looks like Shizuku-san isn't in.[wait]	雫さんは、いないみたいだな。[wait]
+064:12ab	free		Eri Miyashita	[half]宮下 絵里
+064:12d4	talk	水樹 慎	Looks like Eri-san isn't in.[wait]	絵里さんは、いないみたいだな。[wait]
+064:133a	free		Kaname Yashiro	[half]矢代 要
+064:1361	talk	水樹 慎	Looks like Kaname-san isn't in.[wait]	要さんは、いないみたいだな。[wait]
+064:13c5	free		Hibiki Aida	[half]相田 ひびき
+064:13f0	talk	水樹 慎	Looks like Hibiki-san isn't in.[wait]	ひびきさんは、いないみたいだな。[wait]
+064:14b0	talk	鈴木 舞子	Oh, Shin-kun. Welcome![n]  	あら、慎君。いらっしゃい。　
+064:14d3	choice	鈴木 舞子	Talk[n]Never mind	話をする[n]やめておく
+064:1511	talk	水樹 慎	Huh? Nanami-san, and Kotaro...[wait]	あれ、菜々美さんに小太郎…[wait]
+064:1550	talk	苗場 菜々美	Kotaro-kun was just telling us about[n]Suzune-san and things.[wait]	今ね、小太郎君に鈴音さんの事とか教えて[n]もらってたんだ。[wait]
+064:15a7	talk	小太郎	Yep, yep! Ask me anything you like![wait]	そうそう、何でも聞いておくれよ。[wait]
+064:15e7	talk	水樹 慎	What's this, Kotaro?[n]You're awfully friendly when it's girls.[n]When I asked you, all you gave me was nonsense.[wait]	なんだ、小太郎。[n]女の子相手だと、ずいぶん愛想がいいじゃないか。[n]俺が聞いたときには、いい加減なことばかり言って。[wait]
+064:1677	talk	小太郎	Suzune-sama had told me to keep quiet back[n]then. But now that she's come to this age[n]herself, there's nothing left to hide.[wait]	あの時には、鈴音様に口止めされていたからね。[n]でも、鈴音様自身がこの時代に来たからには[n]いまさら、隠すこともないよ。[wait]
+064:1705	talk	鈴木 舞子	From what you've said so far, in the past, Lucita's[n]Rigolz legion was defeated by the Guiners.[wait][clear]And then Lucita and the others were sealed[n]away by Suzune-san's power.[wait]	今までの話だと、過去にルシータの率いる[n]リゴルズ軍団はガイナーによって倒されたのね。[n]そして、ルシータ達は鈴音さんの力で封印された。[wait]
+064:178f	talk	鈴木 舞子	[clear]But Suzune-san foresaw that the seal on[n]Lucita and the others would break someday, so[n]she sent you to this age, Kotaro-kun.[wait]	[clear]でも、鈴音さんはルシータ達の封印がいずれ[n]解けることを予想して、小太郎君をこの時代に[n]送ったわけね。[wait]
+064:1813	talk	小太郎	Yep. But the Rigolz got stronger than we expected,[n]and Raizetsu and Zelwied can't fight them alone.[n]So Suzune-sama came to this age herself.[wait]	そうそう、でも予想以上に力をつけたリゴルズには[n]ライゼツとゼルウィードだけじゃあ戦えない。[n]そこで、鈴音様自身がこの時代へ来たのさ。[wait]
+064:18a8	talk	小太郎	[clear]If you want to know more about the old[n]days, ask Suzune-sama later.[wait]	[clear]昔のことは、後で鈴音様に聞けばもっと詳しいことが[n]わかるさ。[wait]
+064:190a	talk	苗場 菜々美	You and Natsumi-san don't seem to remember[n]it clearly, Shin-kun, so maybe you should go[n]and ask her together with Kyoko-san.[wait]	慎君やなつみさんも記憶がはっきりしないみたいだし[n]響子さんと一緒に聞いてみるといいんじゃないかな。[wait]
+064:198b	talk	水樹 慎	Good idea.[wait]	そうですね。[wait]
+064:19e1	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+064:1a37	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+064:1ab1	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+064:1b07	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+064:1b5d	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+064:1c28	caption		Shell Hangar	シェル格納庫
+064:1c4a	talk	整備班長	Yo, what do you need?  	よぉ、何をして欲しいんだ？　
+064:1c76	choice	整備班長	Swap weapons[n]Upgrade a machine[n]Nothing	武装の交換[n]機体の改造[n]何もしない
+064:1cb8	caption		Shell Hangar	シェル格納庫
+064:1cda	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
+064:1d09	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
+064:1e59	caption		Shell Hangar	シェル格納庫
+064:1e7b	talk	整備班長	[clear]Which machine do you want to upgrade?	[clear]どの機体を改造する？
+064:1ea4	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
+064:2078	talk	麻生 鈴音	Ah, Shin-sama, you came![wait]	あっ、慎さま、来てくれたんですか。[wait]
+064:2104	talk	湊 響子	Perfect timing. Since she's here, we were going[n]to test Suzune-san's Synchro Level, but...[wait]	ちょうどよかった。[n]せっかくですから、鈴音さんのシンクロレベルを[n]調べようとしたのだけれど…[wait]
+064:21cb	talk	相田 ひびき	Suzune-san's scared of the simulator.[n]Shin-kun, would you explain it to her too?[wait]	鈴音さんがシミュレーターをこわがっているの。[n]慎君からも説明して上げてくれる。[wait]
+064:223b	talk	麻生 鈴音	But, but... it will not hurt, will it?[wait]	だって、だって…痛くしません？[wait]
+064:2279	talk	水樹 慎	It's okay, Suzune. Natsumi and I have both been[n]in it lots of times. It doesn't hurt at all.[wait]	大丈夫だよ、鈴音。[n]俺やなつみも何回も乗ったことあるし、[n]痛いことなんか何もないから。[wait]
+064:22f0	talk	麻生 鈴音	Truly?[wait]	ほんとうに？[wait]
+064:231c	talk	水樹 慎	Really, it's fine.[wait]	大丈夫だって。[wait]
+064:234d	talk	麻生 鈴音	Very well. If you say so, Shin-sama, then[n]Suzune shall believe you.[wait]	わかりました。[n]慎さまがそこまで言われるのなら、鈴音は信じます。[wait]
+064:23ad	talk	湊 響子	Well! After all that fuss...[wait]	ま、あんなに嫌がってたのに…[wait]
+064:23ee	talk	相田 ひびき	It can't be helped. She's known him far longer[n]than we have. After all, theirs is a bond that[n]has lasted a thousand years...[wait]	しかたありませんね。[n]私達とは付き合いの長さが違いますよ。[n]なにせ、千年の時をこえたきずなですから…[wait]
+064:2473	talk	麻生 鈴音	Yes.[wait]	はい。[wait]
+064:2499	talk	水樹 慎	Come on, Hibiki-san. Don't tease me.[wait]	やだな、ひびきさん。[n]からかわないで下さいよ。[wait]
+064:24e7	talk	湊 響子	Then let's start the test right away.[n]Hibiki-san, please stand by.[wait]	じゃあ、さっそくテストを始めます。[n]ひびきさん、スタンバイお願い。[wait]
+064:2581	talk	相田 ひびき	Hatch open.[wait]	ハッチオープン。[wait]
+064:2600	talk	麻生 鈴音	On such occasions, one must dress[n]properly, after all.[wait]	やはり、こういうときは正装しなくては[n]いけませんね。[wait]
+064:26b6	talk	湊 響子	Yes, yes, do as you like.[wait]	はいはい、もう好きにしてちょうだい。[wait]
+064:2769	talk	相田 ひびき	Hatch closed. Safety devices confirmed.[wait]	ハッチ閉鎖、安全装置確認。[wait]
+064:27dd	talk	湊 響子	Start up the BCS.[wait]	ＢＣＳ起動。[wait]
+064:2859	talk	水樹 慎	They're in the middle of a Synchro Level[n]test, so I'd better not go in.[wait]	シンクロレベルのテスト中だから[n]入るのはやめておこう。[wait]

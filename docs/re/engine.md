@@ -72,7 +72,7 @@ Sizes are constants in the code, changed so that full words and names fit (D4); 
 | unit list, pilot column (8003D894, 8003D96C) | x 112 | x 96: units have 80 px, pilots 104 |
 | weapon, shots left (8003C73C) | x 208 | x 212: "Ammo" is 30 px |
 | status: LV and EXP, their bar (8003CFFC, 8003C0B0) | x 128, 184 | 140, 196: "Natsumi Midorikawa" in bold is 119 px |
-| pilot page: names of the fighting skills (8003C9F4) | w 36 | 48, up to their numbers: "Shooting" |
+| pilot page: names of the fighting skills (8003C9F0), their numbers (8003CA98) | x 128, w 36; numbers x 164 | x 124, w 48: "Shooting" is 45 px; numbers x 172, whose empty first digit clears what is under it (Hishou-hen's repo has the names' x only, so its "g" is still cut) |
 | pilot's profile (8003CCCC) | 3 lines of 16 | same window, 4 lines of 12 |
 | battle messages and quotes (800425AC-800425E8) | y 184, h 32: 2 lines of 16 | y 183, h 36: 3 lines of 12 |
 | pop-ups of items over a unit (80037EB0, 8003ADC8, 8003AE20, 8003AEDC, 8003AFAC) | w 64-96 | 112 |

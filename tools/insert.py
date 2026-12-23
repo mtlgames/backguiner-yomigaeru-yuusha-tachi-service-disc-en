@@ -20,7 +20,7 @@ MAPS = range(101, 110)  # scripts of the floors the player walks through
 # Elsewhere, windows with a place name over 192 pixels: script -> op 1A. None has a portrait at the top right, which the wide one
 # covers. In 059, 241C, 3718 and 38E8 have short names, but nothing erases the wide window before them: a narrow one would leave
 # its end. 034 to 036 are new here (inside the Galderant). tools/fit.py names any other place that is too long.
-LONG_PLACES = {30: (0x113E, 0x17C1), 31: (0x255,), 34: (0x245, 0xD70), 35: (0x2499,), 36: (0x128E,),
+LONG_PLACES = {30: (0x113E, 0x17C1), 31: (0x255,), 34: (0x245, 0xD70), 35: (0x2499, 0x2BFE), 36: (0x128E, 0x1549),
                59: (0x20F5, 0x2207, 0x241C, 0x24F4, 0x2E24, 0x368A, 0x3718, 0x38E8)}
 INTRO_X, INTRO_Y, INTRO_WIDTH = (16, 120, 224), 204, 84  # up to three names side by side in the character introductions
 INTRO_RIGHT, FRAME = 308, 8  # where the right one ends; the frame around a window

@@ -1,7 +1,7 @@
 id	box	speaker	en	jp
-068:02b5	talk	麻生 鈴音		次の作戦のために準備をしますか？　
-068:02e7	choice	麻生 鈴音		武装の交換[n]機体の改造[n]何もしない
-068:033d	talk	麻生 鈴音		[clear]どの機体の武装を交換しますか？
-068:0370	unit_choice			キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
-068:050f	talk	麻生 鈴音		[clear]どの機体を改造しますか？
-068:053c	unit_choice			キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
+068:02b5	talk	麻生 鈴音	Shall we prepare for the next operation?[n]  [n]  	次の作戦のために準備をしますか？　
+068:02e7	choice	麻生 鈴音	Swap weapons[n]Upgrade a machine[n]Nothing	武装の交換[n]機体の改造[n]何もしない
+068:033d	talk	麻生 鈴音	[clear]Which machine's weapons will you swap?	[clear]どの機体の武装を交換しますか？
+068:0370	unit_choice		Kinglead[n]Tsugumi[n]Jeso[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
+068:050f	talk	麻生 鈴音	[clear]Which machine will you upgrade?	[clear]どの機体を改造しますか？
+068:053c	unit_choice		Kinglead[n]Tsugumi[n]Jeso[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス

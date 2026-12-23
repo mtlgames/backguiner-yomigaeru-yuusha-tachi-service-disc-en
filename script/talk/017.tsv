@@ -1,14 +1,14 @@
 id	box	speaker	en	jp
-017:086c	talk	ギジュウ		フン、この辺りにはまだまだバイオインセクターが[n]山のようにいるのだ。[n]この囲みを打ち破れるかな、人間ども！[wait]
-017:09e7	talk	湊 響子		ここで、いくら敵を倒しても無意味です。[n]この包囲網を突破して、あいつの後を追います！[wait]
-017:0ac9	talk	グローベックス		このワシを無視しおって…[n]我が最高傑作の１００％の力を見せてくれるわ！[n]イーッヒッヒッヒッヒ！[wait]
-017:0c3b	talk	鈴木 舞子		きゃー、また新しいのがでましたぁ！[wait]
-017:0c98	talk	矢代 要		ＯＨ、ＮＯ！[n]最後の叫びで仲間を呼んだのネ。[wait]
-017:0d01	talk	緑川 なつみ		もう、やだぁ！[n]だれか、なんとかしてぇ！[wait]
-017:0da1	talk	小太郎		鈴音さま～[n]小太郎がお助けに参上しましたぁ！[wait]
-017:0e42	win1			洞窟を抜けますか？　
-017:0e5d	choice			洞窟から脱出する[n]まだ、この場で戦う
-017:0f47	talk	ギジュウ		我らの領域に踏み込んで、生きて帰れると思うな。[n]人間どもよ！[wait]
-017:111f	win6			[half]ステージ [wide]
-017:1139	win6			[/wide]  ターン[wide]
-017:1159	win3			作戦目的：地底洞窟を抜けリゴルズ基地へ進め！[n]勝利条件：敵の全滅または全機が洞窟を突破する[n]敗北条件：特機隊の最後の一人が倒された場合
+017:086c	talk	ギジュウ	Hmph. Bio-Insectors beyond counting[n]still lurk in these caverns.[n]Can you break through this ring, humans!?[wait]	フン、この辺りにはまだまだバイオインセクターが[n]山のようにいるのだ。[n]この囲みを打ち破れるかな、人間ども！[wait]
+017:09e7	talk	湊 響子	It's pointless to go on destroying enemies here.[n]We'll break through this ring and go after him![wait]	ここで、いくら敵を倒しても無意味です。[n]この包囲網を突破して、あいつの後を追います！[wait]
+017:0ac9	talk	グローベックス	How dare you ignore me... I shall show you[n]my greatest masterpiece at one hundred[n]percent power! Eee-hee-hee-hee-hee![wait]	このワシを無視しおって…[n]我が最高傑作の１００％の力を見せてくれるわ！[n]イーッヒッヒッヒッヒ！[wait]
+017:0c3b	talk	鈴木 舞子	Eeek! More new ones came ouuut![wait]	きゃー、また新しいのがでましたぁ！[wait]
+017:0c98	talk	矢代 要	Oh, no! It called its friends with its dying scream.[wait]	ＯＨ、ＮＯ！[n]最後の叫びで仲間を呼んだのネ。[wait]
+017:0d01	talk	緑川 なつみ	I can't take any more! Somebody, do something![wait]	もう、やだぁ！[n]だれか、なんとかしてぇ！[wait]
+017:0da1	talk	小太郎	Suzune-samaaa! Kotaro is here to save you![wait]	鈴音さま～[n]小太郎がお助けに参上しましたぁ！[wait]
+017:0e42	win1		Go on through the cavern?[n]  	洞窟を抜けますか？　
+017:0e5d	choice		Go on through[n]Stay and fight here	洞窟から脱出する[n]まだ、この場で戦う
+017:0f47	talk	ギジュウ	Do not think you can set foot in our[n]domain and leave alive, humans![wait]	我らの領域に踏み込んで、生きて帰れると思うな。[n]人間どもよ！[wait]
+017:111f	win6		Stage	[half]ステージ [wide]
+017:1139	win6		  Turn	[/wide]  ターン[wide]
+017:1159	win3		Objective: Get through the cavern to the Rigolz base![n]Victory: All enemies destroyed, or we all get through[n]Defeat: The last of the Mobile Unit is defeated	作戦目的：地底洞窟を抜けリゴルズ基地へ進め！[n]勝利条件：敵の全滅または全機が洞窟を突破する[n]敗北条件：特機隊の最後の一人が倒された場合

@@ -1,0 +1,168 @@
+"""The English for the lettering inside the opening movie (movies/cards.tsv), G26 and G27 in docs/re/graphics.md.
+
+    python -X utf8 tools/movtext.py            -> graphics/en/movies/*.png and a preview on the original frames, work/gfx/movie_cards.png
+    python -X utf8 tools/movtext.py --measure  -> strength of the Japanese by frame, to check `first`, `last`, `in` and `out`
+
+The movie is not re-encoded: the engine is to change the decoded picture before it is shown, as in the prequel. Its cards
+stand on sky or black; these stand on moving pictures. So the Japanese is not covered by a band: only its strokes are
+filled, each row straight from the pixel left of a stroke to the pixel right of it, and the English goes over that.
+
+cards.tsv, frames counted from 0 (15 a second), measured on the whole decoded movie:
+  first, last  every frame with Japanese lettering on it, however faint
+  in, out      frames the lettering takes to fade in and out
+  boxes        where the Japanese is: x0-x1,y0-y1 ...
+  layout       per line of `en`: size, x, baseline, l(eft) m(iddle) r(ight); "logo" = the picture redraw.py draws
+
+Files, 320x240 each:
+  MOV036_cN.png      grey mask of the English (drawn white over its own mask grown by a pixel, in dark blue); the logo in
+                     colour, exactly black = see-through
+  MOV036_cN_jp.png   the strokes to fill, black and white
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT / "tools"))
+import movies  # noqa: E402
+import redraw  # noqa: E402
+
+OUT, WORK, MOV = ROOT / "graphics/en/movies", ROOT / "work/gfx", ROOT / "work/mov"
+W, H, UP = 320, 240, 4
+ANCHOR = {"l": "ls", "m": "ms", "r": "rs"}
+EDGE = (16, 16, 40)
+
+
+def table(name: str) -> list[dict[str, str]]:
+    head, *rows = [r.split("\t") for r in (ROOT / "movies" / name).read_text(encoding="utf-8").splitlines()]
+    if bad := [r for r in rows if len(r) != len(head)]:
+        raise ValueError(f"{name}: wrong column count in {bad[0]}")
+    return [dict(zip(head, r)) for r in rows]
+
+
+def cards() -> list[dict[str, str]]:
+    """cards.tsv, its frame numbers checked against each other."""
+    rows, before = table("cards.tsv"), -1
+    for r in rows:
+        first, last = int(r["first"]), int(r["last"])
+        if not before < first < last or int(r["in"]) + int(r["out"]) > last - first:
+            raise ValueError(f"{r['id']}: frames out of order")
+        if r["layout"] != "logo" and len(r["layout"].split(";")) != len(r["en"].split("[n]")):
+            raise ValueError(f"{r['id']}: a place for every line")
+        before = last
+    return rows
+
+
+def path(row: dict[str, str], more: str = "") -> Path:
+    return OUT / f"{row['id'].replace(':', '_')}{more}.png"
+
+
+def picture(row: dict[str, str]) -> Image.Image:
+    """The English of a card: a grey mask, or the logo in colour."""
+    if row["layout"] == "logo":
+        return redraw.logo(row["en"], [(121, (255, 214, 74)), (127, (255, 181, 49)), (134, (222, 90, 16))], (33, 8, 0))
+    big = Image.new("L", (W * UP, H * UP))
+    for text, place in zip(row["en"].split("[n]"), row["layout"].split(";")):
+        size, x, y, side = place.split()
+        face = ImageFont.truetype(str(ROOT / "fonts/LiberationSans-Bold.ttf"), int(size) * UP)
+        box = ImageDraw.Draw(big).textbbox((int(x) * UP, int(y) * UP), text, face, anchor=ANCHOR[side])
+        if box[0] < 12 * UP or box[2] > (W - 12) * UP:
+            raise ValueError(f"{row['id']}: {text} runs from {box[0] // UP} to {box[2] // UP}")
+        ImageDraw.Draw(big).text((int(x) * UP, int(y) * UP), text, 255, face, anchor=ANCHOR[side])
+    return big.resize((W, H), Image.LANCZOS)
+
+
+def strength(row: dict[str, str], n: int) -> float:
+    first, last = int(row["first"]), int(row["last"])
+    return max(0.0, min(1.0, (n - first + 1) / int(row["in"]), (last + 1 - n) / int(row["out"])))
+
+
+def decode(name: str) -> np.ndarray:
+    if not (MOV / f"{name}.str").exists():
+        movies.main()
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(MOV / f"{name}.str"), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True, check=True, stdin=subprocess.DEVNULL).stdout
+    return np.frombuffer(raw, "uint8").reshape(-1, H, W, 3)
+
+
+def inside(row: dict[str, str]) -> np.ndarray:
+    area = np.zeros((H, W), bool)
+    for box in row["boxes"].split():
+        (x0, x1), (y0, y1) = (map(int, part.split("-")) for part in box.split(","))
+        area[y0:y1 + 1, x0:x1 + 1] = True
+    return area
+
+
+def widen(m: np.ndarray) -> np.ndarray:
+    return np.asarray(Image.fromarray(m.astype("uint8") * 255).filter(ImageFilter.MaxFilter(3))) > 0
+
+
+def strokes(row: dict[str, str], film: np.ndarray) -> np.ndarray:
+    """What lasts while the card stands at full strength: white for the staff, any colour for the logo."""
+    stands = film[int(row["first"]) + int(row["in"]):int(row["last"]) + 1 - int(row["out"])]
+    if row["layout"] == "logo":
+        lasting = stands.astype(float).std(axis=0).max(axis=2) < 16
+    else:
+        lasting = np.percentile(stands.min(axis=3), 6, axis=0) > 128
+    return widen(lasting & inside(row)) & widen(inside(row))
+
+
+def filled(frame: np.ndarray, hidden: np.ndarray) -> np.ndarray:
+    out, x = frame.astype(float), np.arange(W)
+    for y in np.nonzero(hidden.any(axis=1))[0]:
+        ok = ~hidden[y]
+        for c in range(3):
+            out[y, ~ok, c] = np.interp(x[~ok], x[ok], out[y, ok, c])
+    return out
+
+
+def shown(row: dict[str, str], frame: np.ndarray, hidden: np.ndarray, n: int) -> Image.Image:
+    """A frame as the game is to show it."""
+    k, ink = strength(row, n), picture(row)
+    im = Image.fromarray((filled(frame, hidden) if k else frame).round().astype("uint8"))
+    if row["layout"] == "logo":
+        im.paste(ink, mask=Image.fromarray((np.asarray(ink).any(axis=2) * round(255 * k)).astype("uint8")))
+        return im
+    im.paste(EDGE, mask=ink.filter(ImageFilter.MaxFilter(3)).point(lambda v: round(v * k * 0.7)))
+    im.paste((255, 255, 255), mask=ink.point(lambda v: round(v * k)))
+    return im
+
+
+def measure(row: dict[str, str], film: np.ndarray) -> str:
+    m, out = strokes(row, film), []
+    hidden = widen(m)
+    first, last = int(row["first"]), int(row["last"])
+    for n in [*range(first - 4, first + int(row["in"]) + 3), *range(last - int(row["out"]) - 2, last + 5)]:
+        behind = filled(film[n], hidden)[m].mean(axis=1)
+        there, use = film[n][m].mean(axis=1), behind < 150
+        out.append(f"{n}:{100 * np.percentile((there[use] - behind[use]) / (240 - behind[use]), 80):.0f}" if use.sum() > 30 else f"{n}:?")
+    return f"{row['id']} " + " ".join(out)
+
+
+def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
+    WORK.mkdir(parents=True, exist_ok=True)
+    rows, film = cards(), decode("MOV036")
+    if "--measure" in sys.argv:
+        print("\n".join(measure(r, film) for r in rows))
+        return 0
+    sheet = Image.new("RGB", (6 * (W + 4), len(rows) * (H + 4)), (0, 90, 0))
+    for y, row in enumerate(rows):
+        hidden = strokes(row, film)
+        picture(row).save(path(row))
+        Image.fromarray(hidden).save(path(row, "_jp"))
+        first, last = int(row["first"]), int(row["last"])
+        step = (last - first) // 4
+        for x, n in enumerate((first + step, first + 6, first + step + 1, first + 2 * step, first + 3 * step, last - 6)):
+            im = Image.fromarray(film[n]) if x == 0 else shown(row, film[n], hidden, n)
+            sheet.paste(im, (x * (W + 4), y * (H + 4)))
+    sheet.save(WORK / "movie_cards.png")
+    print(f"{len(rows)} cards, work/gfx/movie_cards.png (first column: the original)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

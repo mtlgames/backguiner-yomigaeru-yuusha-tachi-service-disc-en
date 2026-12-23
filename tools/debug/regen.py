@@ -25,7 +25,7 @@ from skill import SCRIPTS  # noqa: E402
 
 PY = [sys.executable, "-X", "utf8"]
 PROOF = "0x8000C010"
-LOAD = "1100 -;6 start;500 -;6 start;300 -;6 circle;500 -;6 circle;100 -;6 circle;900 -"
+LOAD = "1300 -;6 start;500 -;6 start;300 -;6 circle;500 -;6 circle;100 -;6 circle;900 -"
 RUNNING, TURN = "80081902", "8007DA6E"  # a story script runs; the turn number (variable 83)
 CHAPTERS = range(1, 10)  # saves "between chapters": loading one plays the story of that stage
 

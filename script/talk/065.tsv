@@ -1,102 +1,102 @@
 id	box	speaker	en	jp
-065:0408	talk	湊 響子		ありがとう、鈴音さん。[n]敵の正体を知ることは、これからの行動決定の[n]参考になるわ。[wait]
-065:047b	talk	麻生 鈴音		わたくしも、お役にたてればうれしいです。[wait]
-065:04c4	talk	湊 響子		じゃあ、私は調べものがあるので、これで失礼するわ。[wait]
-065:0611	talk	麻生 鈴音		お二人とも、少し待って下さい。[wait]
-065:064f	talk	水樹 慎		なんだい、鈴音？[wait]
-065:06b7	talk	麻生 鈴音		感じるのです…リゴルズの復活の鼓動を…[n]やがて、死鬼龍もルシータも更なる覚醒によって[n]以前の力を取り戻すでしょう。[wait]
-065:0763	talk	麻生 鈴音		[clear]彼らに対抗できるのは、ガイナーしかいません。[n]ガイナーには、まだ多くの力が秘められています。[n]わたくし達も、その力を覚醒させなければ…[wait]
-065:080d	talk	緑川 なつみ		でも、いったいどうすれば…[wait]
-065:084a	talk	麻生 鈴音		残念ですが、真の覚醒を果たす方法はわかりません。[n]ですが、ガイナーの力は共鳴します。[wait]
-065:08a5	talk	麻生 鈴音		[clear]わたくし達、三人のガイナーがそろったことにより、[n]多少なりとも、その力は増しているはずです。[n]きっと、次の覚醒でそれを知ることになるでしょう。[wait]
-065:09f4	caption			２Ｆ
-065:0a45	talk	水樹 慎		ここは…、警備室か。[wait]
-065:0aca	talk	警備員		こら、ここに勝手に入ってきちゃいかん！[wait]
-065:0b6a	talk	水樹 慎		ここには、誰もいないな。[wait]
-065:0bea	talk	水樹 慎		待機任務中だから、外には出られないな。[wait]
-065:0c85	free			[half]神田 二佐
-065:0cae	talk	水樹 慎		神田二佐はいないみたいだ。[wait]
-065:0d11	talk	水樹 慎		ここには、誰もいないな。[wait]
-065:0d8b	talk	水樹 慎		特に部屋でやることもないし、[n]もう少し本部内を廻ってみよう。[wait]
-065:0df9	talk	水樹 慎		さてと、今日はもうすることはないかな？[n]　
-065:0e29	choice	水樹 慎		部屋で待機する[n]もう少し本部内を廻ってみる
-065:0efe	talk	水樹 慎		また、リゴルズか！[wait]
-065:0fa6	talk	緑川 なつみ		行きましょう、慎！[wait]
-065:0ffd	talk	麻生 鈴音		慎さま、ミズハの鼓動を感じて下さい。[n]ライゼツの力が増しているはずです。[wait]
-065:108e	talk	水樹 慎		わかった！[wait]
-065:10c4	talk	緑川 なつみ		ちょっと、さっきの説明ではゼルウィードも[n]一緒でしょ！[n]こんな時に、二人の世界をつくらないで！[wait]
-065:11ca	talk	緑川 なつみ		あっ、慎、なにか用？　
-065:11e7	choice	緑川 なつみ		話をする[n]やめておく
-065:1230	talk	緑川 なつみ		ねぇ慎、やっぱり鈴音さんてかわいいよね。[wait]
-065:1278	talk	水樹 慎		え…、いきなりなにを言い出すんだ。[n]まさか、なつみ…そういう趣味があるのか？[wait]
-065:12eb	talk	緑川 なつみ		な、な、なに言ってるのよ、バカ慎！[wait]
-065:131f	talk	緑川 なつみ		[clear]私は、鈴音さんみたいにおしとやかでやさしい[n]女の子の方が、男の子の好みなんだろうなって事が[n]言いたかったの。[wait]
-065:13ab	talk	水樹 慎		そんなの当たり前じゃん。[n]誰かさんみたいに、怒りっぽくて、大食いでガサツな[n]女の子よりもずーっと魅力的だし…[wait]
-065:1427	talk	水樹 慎		[clear]まあ、男の理想のタイプだね。[wait]
-065:1474	talk	緑川 なつみ		フーン……[wait]
-065:151a	talk	緑川 なつみ		慎なんか大っ嫌い！[wait]
-065:159f	talk	水樹 慎		なんだよ、自分で話をふっておいて…[wait]
-065:1623	free			[half]苗場 菜々美
-065:164e	talk	水樹 慎		菜々美さんは、いないみたいだな。[wait]
-065:16b6	free			[half]鈴木 舞子
-065:16df	talk	水樹 慎		舞子さんは、いないみたいだな。[wait]
-065:1767	talk	湊 響子		どうしたの、慎君？　
-065:1782	choice	湊 響子		話をする[n]やめておく
-065:17c7	talk	水樹 慎		そういえば、まだこの部屋に瀬川隊長の荷物、[n]残っているんですね。[wait]
-065:1827	talk	湊 響子		ええ、瀬川さんが帰ってきたら必要になるでしょう。[wait]
-065:1877	talk	水樹 慎		帰ってくるでしょうか、瀬川隊長…[wait]
-065:18bb	talk	湊 響子		慎君、どんなに絶望的な状況でも決して[n]あきらめないで、これはかつて瀬川さんが私に[n]言った言葉です。[wait]
-065:192e	talk	湊 響子		[clear]もし私達があきらめれば、残された１％の可能性が[n]０になります。[n]だから、私はあきらめない、決して絶望しない。[wait]
-065:19ba	talk	水樹 慎		あきらめない、決して絶望しない…[wait]
-065:1a52	free			[half]麻生 鈴音
-065:1a7b	talk	水樹 慎		鈴音は、いないみたいだな。[wait]
-065:1add	free			[half]草加 雫
-065:1b04	talk	水樹 慎		雫さんは、いないみたいだな。[wait]
-065:1b68	free			[half]宮下 絵里
-065:1b91	talk	水樹 慎		絵里さんは、いないみたいだな。[wait]
-065:1bf7	free			[half]矢代 要
-065:1c1e	talk	水樹 慎		要さんは、いないみたいだな。[wait]
-065:1c82	free			[half]相田 ひびき
-065:1cad	talk	水樹 慎		ひびきさんは、いないみたいだな。[wait]
-065:1dc2	talk	水樹 慎		何をしているんだ、鈴音？[wait]
-065:1dfd	talk	麻生 鈴音		いえ、きれいなお花がしおれかかっていたので[n]差し出がましいとは思ったのですが、お世話させて[n]いただいていたのです。[wait]
-065:1e8d	talk	水樹 慎		あぁそれ、なつみの担当だ。[n]あいつ、また忘れてるな。[wait]
-065:1ed2	talk	水樹 慎		[clear]ところで、その服は…[n]もしかして、なつみの？[wait]
-065:1f22	talk	麻生 鈴音		はい。なつみさんが片付けているのを見ていましたら[n]せっかくだからと貸してくださったのです。[n]…どうでしょうか？[wait]
-065:1fae	talk	水樹 慎		うん、よく似合っているよ。[n]こうしてみると、今の女子高生と何もかわらないな。[wait]
-065:201c	talk	麻生 鈴音		わたくしも、学校というところにいってみたいです。[n]きっと、すばらしい所なのでしょうね。[wait]
-065:2091	talk	水樹 慎		ははは、いや、そんなでもないかも…[wait]
-065:2163	talk	水樹 慎		ここには、誰もいないな。[wait]
-065:21b9	talk	水樹 慎		ここには、誰もいないな。[wait]
-065:220f	talk	水樹 慎		ここには、誰もいないな。[wait]
-065:2289	talk	水樹 慎		ここには、誰もいないな。[wait]
-065:22df	talk	水樹 慎		ここには、誰もいないな。[wait]
-065:2387	talk	水樹 慎		あれ、何をやっているんですか？[wait]
-065:23c6	talk	矢代 要		あら、慎くん。[n]今ちょうど、格闘の模擬戦をやっているのよ。[wait]
-065:2420	talk	草加 雫		敵もどんどん力をつけてきたしな。[n]俺たちも負けないようにがんばらないと…[wait]
-065:247a	talk	草加 雫		[clear]じゃあ、今度は俺が慎をプールで鍛えてやろうかな。[wait]
-065:24cc	talk	水樹 慎		えっ、それはちょっと…[wait]
-065:2505	talk	鈴木 舞子		ダメですよ、雫さん。[n]すぐに自分の嫌いな訓練はサボろうとするんだから。[n]それに、私が一本とるまでつき合う約束でしょ。[wait]
-065:2598	talk	草加 雫		だってさぁ、射撃訓練とか細かい目標ねらうのは[n]イライラするんだよ。[n]この模擬戦だって、もう飽きちまったよ。[wait]
-065:2613	talk	草加 雫		[clear]だいたい、舞子との対戦成績は俺の８連勝中だぜ。[n]いったい、いつになったら一本取り返せるの？[wait]
-065:2691	talk	鈴木 舞子		う…、それは…[n]あと５回…いや１０回かな…[wait]
-065:26db	talk	矢代 要		ま、がんばってちょうだいネ。[wait]
-065:27d3	caption			シェル格納庫
-065:27f5	talk	整備班長		よぉ、何をして欲しいんだ？　
-065:2821	choice	整備班長		武装の交換[n]機体の改造[n]何もしない
-065:2863	caption			シェル格納庫
-065:2885	talk	整備班長		[clear]どの機体の武装を交換する？
-065:28b4	unit_choice			キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
-065:2a1e	caption			シェル格納庫
-065:2a40	talk	整備班長		[clear]どの機体を改造する？
-065:2a69	unit_choice			キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
-065:2c53	talk	相田 ひびき		じゃあ、脳波同調照準システムの訓練を始めるわね。[n]二人とも準備はいい？[wait]
-065:2cb8	talk	水樹 慎		あれ、何をやっているんですか？[n]インナースーツなんか着て…[wait]
-065:2d14	talk	宮下 絵里		あら、慎くん。[n]これは、後方支援タイプのシェル搭乗者の[n]特別訓練なの。[wait]
-065:2d7d	talk	苗場 菜々美		脳波で直接、銃の照準をコントロールするのよ。[n]このシステムのおかげで、遠距離の移動目標にも[n]すばやく照準がつけられるわけ。[wait]
-065:2e15	talk	水樹 慎		へぇ、便利なものがあるんですねぇ。[n]でも、そんなものがあるなら射撃訓練なんて[n]必要ないんじゃないですか？[wait]
-065:2e9e	talk	宮下 絵里		そうでもないんだな、これが。[n]目標の行動予測や、瞬時の目標捕捉がしっかり[n]できないとなかなか当たらないものよ。[wait]
-065:2f2a	talk	水樹 慎		なるほど、絵里さんがいつも銃を撃ちまくって[n]いるのには意味があったんですね。[wait]
-065:2f98	talk	宮下 絵里		そうそう。[wait]
-065:2fc7	talk	相田 ひびき		う～ん、絵里の場合は訓練よりもストレス解消の[n]ために、撃ってるような気がするわね。[wait]
-065:3038	talk	水樹 慎		あ、やっぱり。[wait]
+065:0408	talk	湊 響子	Thank you, Suzune-san. Knowing what our enemy[n]really is will help us decide what to do next.[wait]	ありがとう、鈴音さん。[n]敵の正体を知ることは、これからの行動決定の[n]参考になるわ。[wait]
+065:047b	talk	麻生 鈴音	I am glad if I could be of help.[wait]	わたくしも、お役にたてればうれしいです。[wait]
+065:04c4	talk	湊 響子	Well, I have something to look into, so[n]if you'll excuse me.[wait]	じゃあ、私は調べものがあるので、これで失礼するわ。[wait]
+065:0611	talk	麻生 鈴音	Please wait a moment, both of you.[wait]	お二人とも、少し待って下さい。[wait]
+065:064f	talk	水樹 慎	What is it, Suzune?[wait]	なんだい、鈴音？[wait]
+065:06b7	talk	麻生 鈴音	I can feel it... the pulse of the Rigolz's revival...[n]In time, the Death Dragons and Lucita will awaken[n]further and regain their former power.[wait]	感じるのです…リゴルズの復活の鼓動を…[n]やがて、死鬼龍もルシータも更なる覚醒によって[n]以前の力を取り戻すでしょう。[wait]
+065:0763	talk	麻生 鈴音	[clear]Only the Guiners can stand against them.[n]There is still much power hidden within the[n]Guiners. We must awaken that power too...[wait]	[clear]彼らに対抗できるのは、ガイナーしかいません。[n]ガイナーには、まだ多くの力が秘められています。[n]わたくし達も、その力を覚醒させなければ…[wait]
+065:080d	talk	緑川 なつみ	But how are we supposed to do that...?[wait]	でも、いったいどうすれば…[wait]
+065:084a	talk	麻生 鈴音	I am sorry to say I do not know how to reach a true[n]awakening. But the power of the Guiners resonates.[wait]	残念ですが、真の覚醒を果たす方法はわかりません。[n]ですが、ガイナーの力は共鳴します。[wait]
+065:08a5	talk	麻生 鈴音	[clear]With the three of us Guiners together, that[n]power should have grown, if only a little. I am sure[n]you will see it the next time you awaken.[wait]	[clear]わたくし達、三人のガイナーがそろったことにより、[n]多少なりとも、その力は増しているはずです。[n]きっと、次の覚醒でそれを知ることになるでしょう。[wait]
+065:09f4	caption		2F	２Ｆ
+065:0a45	talk	水樹 慎	This is... the Security Room, I guess.[wait]	ここは…、警備室か。[wait]
+065:0aca	talk	警備員	Hey! You can't just come waltzing in here![wait]	こら、ここに勝手に入ってきちゃいかん！[wait]
+065:0b6a	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+065:0bea	talk	水樹 慎	I'm on standby duty, so I can't go outside.[wait]	待機任務中だから、外には出られないな。[wait]
+065:0c85	free		Colonel Kanda	[half]神田 二佐
+065:0cae	talk	水樹 慎	Looks like Colonel Kanda isn't in.[wait]	神田二佐はいないみたいだ。[wait]
+065:0d11	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+065:0d8b	talk	水樹 慎	There's nothing much to do in my room.[n]I'll look around headquarters some more.[wait]	特に部屋でやることもないし、[n]もう少し本部内を廻ってみよう。[wait]
+065:0df9	talk	水樹 慎	Well, I guess I'm done for today...[n]  	さてと、今日はもうすることはないかな？[n]　
+065:0e29	choice	水樹 慎	Wait in my room[n]Look around headquarters some more	部屋で待機する[n]もう少し本部内を廻ってみる
+065:0efe	talk	水樹 慎	Rigolz again!?[wait]	また、リゴルズか！[wait]
+065:0fa6	talk	緑川 なつみ	Let's go, Shin![wait]	行きましょう、慎！[wait]
+065:0ffd	talk	麻生 鈴音	Shin-sama, please feel the pulse of Mizuha's power.[n]Raizetsu's power should have grown too.[wait]	慎さま、ミズハの鼓動を感じて下さい。[n]ライゼツの力が増しているはずです。[wait]
+065:108e	talk	水樹 慎	Right![wait]	わかった！[wait]
+065:10c4	talk	緑川 なつみ	Hey, you said before that Zelwied was part[n]of this too! Don't go off into your own[n]little world at a time like this![wait]	ちょっと、さっきの説明ではゼルウィードも[n]一緒でしょ！[n]こんな時に、二人の世界をつくらないで！[wait]
+065:11ca	talk	緑川 なつみ	Oh, Shin. Did you want something?[n]  	あっ、慎、なにか用？　
+065:11e7	choice	緑川 なつみ	Talk[n]Never mind	話をする[n]やめておく
+065:1230	talk	緑川 なつみ	Hey, Shin, Suzune-san really is cute, isn't she?[wait]	ねぇ慎、やっぱり鈴音さんてかわいいよね。[wait]
+065:1278	talk	水樹 慎	Huh...? Where did that come from?[n]Don't tell me you... swing that way, Natsumi?[wait]	え…、いきなりなにを言い出すんだ。[n]まさか、なつみ…そういう趣味があるのか？[wait]
+065:12eb	talk	緑川 なつみ	Wh-wh-what are you saying!? Shin, you dummy![wait]	な、な、なに言ってるのよ、バカ慎！[wait]
+065:131f	talk	緑川 なつみ	[clear]I just meant, I bet boys like gentle, ladylike[n]girls like Suzune-san better.[wait]	[clear]私は、鈴音さんみたいにおしとやかでやさしい[n]女の子の方が、男の子の好みなんだろうなって事が[n]言いたかったの。[wait]
+065:13ab	talk	水樹 慎	Well, duh. She's waaay more attractive than a[n]certain somebody who's short-tempered, eats[n]like a horse, and has no manners...[wait]	そんなの当たり前じゃん。[n]誰かさんみたいに、怒りっぽくて、大食いでガサツな[n]女の子よりもずーっと魅力的だし…[wait]
+065:1427	talk	水樹 慎	[clear]I guess she's every guy's ideal.[wait]	[clear]まあ、男の理想のタイプだね。[wait]
+065:1474	talk	緑川 なつみ	Hmmph...[wait]	フーン……[wait]
+065:151a	talk	緑川 なつみ	I hate you, Shin![wait]	慎なんか大っ嫌い！[wait]
+065:159f	talk	水樹 慎	What was that about?[n]She's the one who brought it up...[wait]	なんだよ、自分で話をふっておいて…[wait]
+065:1623	free		Nanami Naeba	[half]苗場 菜々美
+065:164e	talk	水樹 慎	Looks like Nanami-san isn't in.[wait]	菜々美さんは、いないみたいだな。[wait]
+065:16b6	free		Maiko Suzuki	[half]鈴木 舞子
+065:16df	talk	水樹 慎	Looks like Maiko-san isn't in.[wait]	舞子さんは、いないみたいだな。[wait]
+065:1767	talk	湊 響子	What is it, Shin-kun?[n]  	どうしたの、慎君？　
+065:1782	choice	湊 響子	Talk[n]Never mind	話をする[n]やめておく
+065:17c7	talk	水樹 慎	Come to think of it, Captain Segawa's[n]things are still in this room, huh.[wait]	そういえば、まだこの部屋に瀬川隊長の荷物、[n]残っているんですね。[wait]
+065:1827	talk	湊 響子	Yes. Segawa-san will need them when[n]she comes back.[wait]	ええ、瀬川さんが帰ってきたら必要になるでしょう。[wait]
+065:1877	talk	水樹 慎	Do you think she'll come back? Captain Segawa...[wait]	帰ってくるでしょうか、瀬川隊長…[wait]
+065:18bb	talk	湊 響子	Shin-kun, "Never give up, no matter how hopeless[n]things look." That's what Segawa-san once told me.[wait]	慎君、どんなに絶望的な状況でも決して[n]あきらめないで、これはかつて瀬川さんが私に[n]言った言葉です。[wait]
+065:192e	talk	湊 響子	[clear]If we give up, the one percent chance we have left[n]becomes zero. So I won't give up. I will never despair.[wait]	[clear]もし私達があきらめれば、残された１％の可能性が[n]０になります。[n]だから、私はあきらめない、決して絶望しない。[wait]
+065:19ba	talk	水樹 慎	Never give up, never despair...[wait]	あきらめない、決して絶望しない…[wait]
+065:1a52	free		Suzune Aso	[half]麻生 鈴音
+065:1a7b	talk	水樹 慎	Looks like Suzune isn't in.[wait]	鈴音は、いないみたいだな。[wait]
+065:1add	free		Shizuku Kusaka	[half]草加 雫
+065:1b04	talk	水樹 慎	Looks like Shizuku-san isn't in.[wait]	雫さんは、いないみたいだな。[wait]
+065:1b68	free		Eri Miyashita	[half]宮下 絵里
+065:1b91	talk	水樹 慎	Looks like Eri-san isn't in.[wait]	絵里さんは、いないみたいだな。[wait]
+065:1bf7	free		Kaname Yashiro	[half]矢代 要
+065:1c1e	talk	水樹 慎	Looks like Kaname-san isn't in.[wait]	要さんは、いないみたいだな。[wait]
+065:1c82	free		Hibiki Aida	[half]相田 ひびき
+065:1cad	talk	水樹 慎	Looks like Hibiki-san isn't in.[wait]	ひびきさんは、いないみたいだな。[wait]
+065:1dc2	talk	水樹 慎	What are you doing, Suzune?[wait]	何をしているんだ、鈴音？[wait]
+065:1dfd	talk	麻生 鈴音	Oh, these pretty flowers were beginning[n]to wilt. I know it was forward of me, but[n]I was tending to them.[wait]	いえ、きれいなお花がしおれかかっていたので[n]差し出がましいとは思ったのですが、お世話させて[n]いただいていたのです。[wait]
+065:1e8d	talk	水樹 慎	Oh, those. That's Natsumi's job. She forgot again.[wait]	あぁそれ、なつみの担当だ。[n]あいつ、また忘れてるな。[wait]
+065:1ed2	talk	水樹 慎	[clear]By the way, those clothes... Are they Natsumi's?[wait]	[clear]ところで、その服は…[n]もしかして、なつみの？[wait]
+065:1f22	talk	麻生 鈴音	Yes. I was watching Natsumi-san tidy up, and she[n]was kind enough to lend them to me. ...How do I look?[wait]	はい。なつみさんが片付けているのを見ていましたら[n]せっかくだからと貸してくださったのです。[n]…どうでしょうか？[wait]
+065:1fae	talk	水樹 慎	Yeah, they really suit you. Like this, you're no[n]different from any high school girl today.[wait]	うん、よく似合っているよ。[n]こうしてみると、今の女子高生と何もかわらないな。[wait]
+065:201c	talk	麻生 鈴音	I would like to go to this place called school[n]too. It must be a wonderful place.[wait]	わたくしも、学校というところにいってみたいです。[n]きっと、すばらしい所なのでしょうね。[wait]
+065:2091	talk	水樹 慎	Ha ha ha, well, it's not all that great...[wait]	ははは、いや、そんなでもないかも…[wait]
+065:2163	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+065:21b9	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+065:220f	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+065:2289	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+065:22df	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+065:2387	talk	水樹 慎	Huh? What are you all doing?[wait]	あれ、何をやっているんですか？[wait]
+065:23c6	talk	矢代 要	Oh, Shin-kun! We're just having a sparring match.[wait]	あら、慎くん。[n]今ちょうど、格闘の模擬戦をやっているのよ。[wait]
+065:2420	talk	草加 雫	The enemy keeps gettin' stronger.[n]We've gotta work hard so we don't fall behind...[wait]	敵もどんどん力をつけてきたしな。[n]俺たちも負けないようにがんばらないと…[wait]
+065:247a	talk	草加 雫	[clear]Maybe I'll toughen Shin up in the pool next.[wait]	[clear]じゃあ、今度は俺が慎をプールで鍛えてやろうかな。[wait]
+065:24cc	talk	水樹 慎	Uh, I'm not so sure about that...[wait]	えっ、それはちょっと…[wait]
+065:2505	talk	鈴木 舞子	Oh, no, you don't, Shizuku-san. You're always trying[n]to skip the training you don't like. Besides, you[n]promised to keep going until I win a match.[wait]	ダメですよ、雫さん。[n]すぐに自分の嫌いな訓練はサボろうとするんだから。[n]それに、私が一本とるまでつき合う約束でしょ。[wait]
+065:2598	talk	草加 雫	But firin' practice and aimin' at tiny targets[n]just gets on my nerves.[n]And I'm already sick of this sparrin' too.[wait]	だってさぁ、射撃訓練とか細かい目標ねらうのは[n]イライラするんだよ。[n]この模擬戦だって、もう飽きちまったよ。[wait]
+065:2613	talk	草加 雫	[clear]Besides, I'm on an eight-match winnin' streak against[n]you, Maiko. When are ya ever gonna win one back?[wait]	[clear]だいたい、舞子との対戦成績は俺の８連勝中だぜ。[n]いったい、いつになったら一本取り返せるの？[wait]
+065:2691	talk	鈴木 舞子	Urk... Well... Five more matches... No, maybe ten...[wait]	う…、それは…[n]あと５回…いや１０回かな…[wait]
+065:26db	talk	矢代 要	Well, do your best, hon.[wait]	ま、がんばってちょうだいネ。[wait]
+065:27d3	caption		Shell Hangar	シェル格納庫
+065:27f5	talk	整備班長	Yo, what do you need?  	よぉ、何をして欲しいんだ？　
+065:2821	choice	整備班長	Swap weapons[n]Upgrade a machine[n]Nothing	武装の交換[n]機体の改造[n]何もしない
+065:2863	caption		Shell Hangar	シェル格納庫
+065:2885	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
+065:28b4	unit_choice		Kinglead[n]Tsugumi[n]Jeso[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
+065:2a1e	caption		Shell Hangar	シェル格納庫
+065:2a40	talk	整備班長	[clear]Which machine do you want to upgrade?	[clear]どの機体を改造する？
+065:2a69	unit_choice		Kinglead[n]Tsugumi[n]Jeso[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
+065:2c53	talk	相田 ひびき	All right, let's start training on the brain-wave[n]synchro aiming system. Are you both ready?[wait]	じゃあ、脳波同調照準システムの訓練を始めるわね。[n]二人とも準備はいい？[wait]
+065:2cb8	talk	水樹 慎	Huh? What are you doing?[n]Dressed in those inner suits...[wait]	あれ、何をやっているんですか？[n]インナースーツなんか着て…[wait]
+065:2d14	talk	宮下 絵里	Oh, Shin-kun! This is special training for[n]pilots of rear support Shells.[wait]	あら、慎くん。[n]これは、後方支援タイプのシェル搭乗者の[n]特別訓練なの。[wait]
+065:2d7d	talk	苗場 菜々美	We control our guns' aim directly with our[n]brain waves. With this system, you can lock on[n]fast even to distant moving targets.[wait]	脳波で直接、銃の照準をコントロールするのよ。[n]このシステムのおかげで、遠距離の移動目標にも[n]すばやく照準がつけられるわけ。[wait]
+065:2e15	talk	水樹 慎	Wow, there's some handy stuff out there.[n]But if you've got something like that, do[n]you even need firing practice?[wait]	へぇ、便利なものがあるんですねぇ。[n]でも、そんなものがあるなら射撃訓練なんて[n]必要ないんじゃないですか？[wait]
+065:2e9e	talk	宮下 絵里	That's where you're wrong. Unless you can[n]predict what the target will do and catch it[n]in an instant, you won't hit much.[wait]	そうでもないんだな、これが。[n]目標の行動予測や、瞬時の目標捕捉がしっかり[n]できないとなかなか当たらないものよ。[wait]
+065:2f2a	talk	水樹 慎	I see. So there was a point to you always[n]blasting away, Eri-san.[wait]	なるほど、絵里さんがいつも銃を撃ちまくって[n]いるのには意味があったんですね。[wait]
+065:2f98	talk	宮下 絵里	Exactly.[wait]	そうそう。[wait]
+065:2fc7	talk	相田 ひびき	Hmm... In Eri's case, I get the feeling she's shooting[n]for stress relief more than for training.[wait]	う～ん、絵里の場合は訓練よりもストレス解消の[n]ために、撃ってるような気がするわね。[wait]
+065:3038	talk	水樹 慎	Oh, I knew it.[wait]	あ、やっぱり。[wait]

@@ -70,8 +70,11 @@ store_image equ 0x8004DBD0
     li    a0, 140
 .org 0x8003C0B0                 ; and of the bar behind them (was 184)
     li    a2, 196
-.org 0x8003C9F4                 ; pilot page: width of the three fighting skills' names (was 36), up to their numbers
+.org 0x8003C9F0                 ; pilot page: x and width of the three fighting skills' names (were 128, 36), for "Shooting"
+    li    a2, 124
     li    v0, 48
+.org 0x8003CA98                 ; and x of their numbers (was 164): the empty first digit clears what is under it
+    li    a2, 172
 .org 0x8003CCCC                 ; pilot's profile: four lines of 12 px instead of three of 16
     li    v0, 12                ; line height
 .org 0x8003CCD4

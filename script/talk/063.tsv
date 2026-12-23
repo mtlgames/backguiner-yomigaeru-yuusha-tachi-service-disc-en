@@ -1,107 +1,107 @@
 id	box	speaker	en	jp
-063:02d9	caption			執務室
-063:037d	talk	湊 響子		………[wait]
-063:03a3	talk	水樹 慎		………[wait]
-063:03cd	talk	緑川 なつみ		………[wait]
-063:03f8	talk	相田 ひびき		………[wait]
-063:041f	talk	矢代 要		………[wait]
-063:0448	talk	宮下 絵里		………[wait]
-063:046f	talk	草加 雫		………[wait]
-063:049a	talk	苗場 菜々美		………（空気がおもいな）[wait]
-063:04d5	talk	鈴木 舞子		………[wait]
-063:04fe	talk	鈴木 舞子		あ、あの皆さん、お茶でも入れてきましょうか？[wait]
-063:054b	talk	草加 雫		だぁぁぁ、もうこんな状態我慢できるか！[n]いったい、俺達はどうすればいいんだ！[n]瀬川隊長は敵なのか？[wait]
-063:05ce	talk	宮下 絵里		雫…[wait]
-063:05f3	talk	矢代 要		雫、気持ちはみんな同じネ…[wait]
-063:0632	talk	相田 ひびき		響子さん、やはり我々は戦わなくては[n]ならないのですね。[n]ルシータ、いえ瀬川隊長を敵として…[wait]
-063:06ab	talk	湊 響子		みんな、私は瀬川隊長の後任として特機隊に[n]やってきました。[n]リゴルズと戦うために…[wait]
-063:071c	talk	草加 雫		だから、瀬川隊長と戦うことに迷いはないってか！[wait]
-063:076b	talk	湊 響子		そう、リゴルズと戦うことにためらいはありません。[n]リゴルズによって傷つけられる人々を救うには[n]他に方法はありませんから…[wait]
-063:07e9	talk	湊 響子		[clear]私達が戦っているのはそのためでしょう。[n]人々を、仲間を守るため…そして、守られるべき[n]仲間の中には瀬川隊長も含まれています。[wait]
-063:0878	talk	湊 響子		[clear]戦っているのは我々だけではありません。[n]前回の戦いの中でわかりました。[n]ルシータの中で瀬川隊長も戦っています。きっと…[wait]
-063:08f6	talk	湊 響子		[clear]だから絶対に、私達で瀬川隊長を救出します！[wait]
-063:0a19	caption	湊 響子		１Ｆ
-063:0b4a	talk	小太郎		あっ、悪いね、慎。[n]おっかないのに追いかけられているんだ。[wait]
-063:0c25	talk	水樹 慎		なに、あわてているんだ？[n]小太郎のやつ…[wait]
-063:0d06	talk	草加 雫		慎、小太郎のやつ、来なかったか？[n]あいつ、更衣室をのぞきやがったんだ！[wait]
-063:0d6b	talk	水樹 慎		小太郎なら外に逃げていきましたけど…[wait]
-063:0db0	talk	草加 雫		そうか、よーし！[n]あの野郎、絶対逃がさないぞ！[wait]
-063:0e6f	talk	水樹 慎		水着姿でどこまで追いかけるつもりだろう…[wait]
-063:0ee2	talk	水樹 慎		ここは…、警備室か。[wait]
-063:0f67	talk	警備員		こら、ここに勝手に入ってきちゃいかん！[wait]
-063:1007	talk	水樹 慎		ここには、誰もいないな。[wait]
-063:1087	talk	水樹 慎		待機任務中だから、外には出られないな。[wait]
-063:1146	talk	神田 二佐		やあ、水樹君。昨日はご苦労。[n]裏切り者の襲撃を見事、撃退したそうじゃないか。[wait]
-063:11b1	talk	水樹 慎		裏切り者って…、瀬川隊長の事ですか…[wait]
-063:11f8	talk	神田 二佐		瀬川…、そんな名前だったかな、例の前隊長は。[n]しかし、リゴルズの仲間になった以上、人類の[n]敵でしかない。[wait]
-063:1271	talk	神田 二佐		[clear]我々の情報を握っているのが、やっかいだな。[n]できるだけ早く、始末をつけてくれたまえ。[n]ハッハッハッハ。[wait]
-063:12f7	talk	水樹 慎		クッ…失礼します！[wait]
-063:1352	talk	水樹 慎		ここには、誰もいないな。[wait]
-063:13cc	talk	水樹 慎		特に部屋でやることもないし、[n]もう少し本部内を廻ってみよう。[wait]
-063:143a	talk	水樹 慎		さてと、今日はもうすることはないかな？[n]　
-063:146a	choice	水樹 慎		部屋でなつみが来るのを待つ[n]もう少し本部内を廻ってみる
-063:155d	talk	緑川 なつみ		慎、外出許可が出たわ。[n]行きましょ。[wait]
-063:15a0	talk	水樹 慎		わかった。[wait]
-063:1639	free			[half]緑川 なつみ
-063:1664	talk	水樹 慎		なつみは、外出許可をもらいに行ったみたいだな。[wait]
-063:170f	talk	緑川 なつみ		ねぇ、慎。[n]瀬川隊長は、もう元に戻らないのかな…[wait]
-063:175e	talk	水樹 慎		そんなの…、俺にだってわからないさ。[wait]
-063:17a6	talk	緑川 なつみ		でも、ルシータっていう敵になっちゃったし…[n]神田二佐は倒してしまえみたいな事を言ってたよね。[wait]
-063:1821	talk	水樹 慎		響子さんは、救出するって言ってたんだ。[n]だから、俺たちできっと助け出す。[n]「前向きな考え」そう言ってたろ…なつみ。[wait]
-063:18b5	talk	緑川 なつみ		うん……そうだよね。[wait]
-063:1921	talk	緑川 なつみ		そうだ、慎、ちょっとつき合ってくれない。[n]家まで服を取りに行きたいのよ。[n]外出許可は二人分とっておくから…ね。[wait]
-063:19ad	talk	水樹 慎		わかった、つき合うよ。[wait]
-063:19e7	talk	緑川 なつみ		じゃあ、後で部屋に呼びに行くから。[wait]
-063:1ae4	free			[half]苗場 菜々美
-063:1b0f	talk	水樹 慎		菜々美さんは、いないみたいだな。[wait]
-063:1b77	free			[half]鈴木 舞子
-063:1ba0	talk	水樹 慎		舞子さんは、いないみたいだな。[wait]
-063:1c06	free			[half]湊 響子
-063:1c2d	talk	水樹 慎		瀬川隊長の部屋は、響子さんの部屋になったのか…[n]でも、瀬川隊長の名札も残っているし、荷物も[n]とっておいてあるみたいだ。[wait]
-063:1cea	talk	水樹 慎		ここは空き部屋だな。[wait]
-063:1d3b	free			[half]草加 雫
-063:1d62	talk	水樹 慎		雫さんは、いないみたいだな。[wait]
-063:1dc6	free			[half]宮下 絵里
-063:1def	talk	水樹 慎		絵里さんは、いないみたいだな。[wait]
-063:1e55	free			[half]矢代 要
-063:1e7c	talk	水樹 慎		要さんは、いないみたいだな。[wait]
-063:1ee0	free			[half]相田 ひびき
-063:1f0b	talk	水樹 慎		ひびきさんは、いないみたいだな。[wait]
-063:1f98	talk	水樹 慎		ここには、誰もいないな。[wait]
-063:1fee	talk	水樹 慎		ここには、誰もいないな。[wait]
-063:2044	talk	水樹 慎		ここには、誰もいないな。[wait]
-063:20e1	talk	宮下 絵里		あら、慎君、銃を撃ちに来たの？　
-063:2108	choice	宮下 絵里		話をする[n]やめておく
-063:2149	talk	宮下 絵里		ねぇ、慎君。[n]雫を見なかった。[wait]
-063:2186	talk	水樹 慎		そういえば、さっき小太郎を追いかけて[n]外に出ていきましたけど…[wait]
-063:21e6	talk	宮下 絵里		やっぱり…[n]見たい映画があるって騒いでいたからなぁ。[wait]
-063:2239	talk	水樹 慎		そんな…まさか、水着姿で[n]街に出ていけるわけないじゃないですか。[wait]
-063:229b	talk	宮下 絵里		甘いわね、慎君。[n]雫にそんな常識が通用すると思う？[wait]
-063:22ec	talk	水樹 慎		確かに…、雫さんならやるかも…[wait]
-063:2354	talk	水樹 慎		ここには、誰もいないな。[wait]
-063:23aa	talk	水樹 慎		ここには、誰もいないな。[wait]
-063:2475	caption			シェル格納庫
-063:2497	talk	整備班長		よぉ、何をして欲しいんだ？　
-063:24c3	choice	整備班長		武装の交換[n]機体の改造[n]何もしない
-063:2505	caption			シェル格納庫
-063:2527	talk	整備班長		[clear]どの機体の武装を交換する？
-063:2556	unit_choice			キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
-063:26a6	caption			シェル格納庫
-063:26c8	talk	整備班長		[clear]どの機体を改造する？
-063:26f1	unit_choice			キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
-063:289e	talk	相田 ひびき		現在、シンクロレベル７で安定しています。[wait]
-063:28e7	talk	湊 響子		わかりました。[n]次はＢＣＳをアグレッシブモードで再起動して[n]テストします。いったん、ＢＣＳを止めて。[wait]
-063:2998	talk	相田 ひびき		ハッチオープン。[wait]
-063:2b68	talk	湊 響子		あら、慎君、あなたも訓練に来たの？[wait]
-063:2bab	talk	矢代 要		そう、じゃあ、アタシが代わってアゲル。[n]アタシの使ってたシミュレーターに乗ってネ。[wait]
-063:2c21	talk	相田 ひびき		だめよ。[n]要はシミュレーター訓練をサボってばかりなんだから。[wait]
-063:2c7d	talk	矢代 要		だって、あの中って体を動かせないから[n]退屈なんだもん。[wait]
-063:2cd5	talk	鈴木 舞子		要さん、ひとりでサボるのはいけないと思います。[wait]
-063:2d26	talk	鈴木 舞子		だから、みんなでお茶にしませんか？[n]私、おいしい紅茶のパック持ってきてるんです。[wait]
-063:2d96	talk	湊 響子		しょうがないですね。[n]じゃあ、次のテストが終わったら休憩にしましょう。[wait]
-063:2dfe	talk	鈴木 舞子		エヘヘ、やったね。[wait]
-063:2e31	talk	矢代 要		慎くん、せっかくだから二人乗りでもやってみる？[n]アタシは慎くんの上でもいいわ。[wait]
-063:2e9e	talk	水樹 慎		え、いや、そんな…[wait]
-063:2ed5	talk	苗場 菜々美		ダメですよ、要さん。[n]年下の子をからかっちゃ。[wait]
-063:2ffd	talk	相田 ひびき		ハッチ閉鎖、安全装置確認。[wait]
-063:3038	talk	湊 響子		ＢＣＳをアグレッシブモードで再起動。[wait]
+063:02d9	caption		Office	執務室
+063:037d	talk	湊 響子	...[wait]	………[wait]
+063:03a3	talk	水樹 慎	...[wait]	………[wait]
+063:03cd	talk	緑川 なつみ	...[wait]	………[wait]
+063:03f8	talk	相田 ひびき	...[wait]	………[wait]
+063:041f	talk	矢代 要	...[wait]	………[wait]
+063:0448	talk	宮下 絵里	...[wait]	………[wait]
+063:046f	talk	草加 雫	...[wait]	………[wait]
+063:049a	talk	苗場 菜々美	...(It's so gloomy in here.)[wait]	………（空気がおもいな）[wait]
+063:04d5	talk	鈴木 舞子	...[wait]	………[wait]
+063:04fe	talk	鈴木 舞子	U-um, everybody, shall I go make some tea?[wait]	あ、あの皆さん、お茶でも入れてきましょうか？[wait]
+063:054b	talk	草加 雫	Aaargh, I can't take this anymore! What the hell are[n]we supposed to do!? Is Captain Segawa our enemy!?[wait]	だぁぁぁ、もうこんな状態我慢できるか！[n]いったい、俺達はどうすればいいんだ！[n]瀬川隊長は敵なのか？[wait]
+063:05ce	talk	宮下 絵里	Shizuku...[wait]	雫…[wait]
+063:05f3	talk	矢代 要	Shizuku, we all feel the same way, hon...[wait]	雫、気持ちはみんな同じネ…[wait]
+063:0632	talk	相田 ひびき	Kyoko-san, so we do have to fight after all. Against[n]Lucita... No, against Captain Segawa, as our enemy...[wait]	響子さん、やはり我々は戦わなくては[n]ならないのですね。[n]ルシータ、いえ瀬川隊長を敵として…[wait]
+063:06ab	talk	湊 響子	Everyone, I came to the Mobile Unit to succeed[n]Captain Segawa. To fight the Rigolz...[wait]	みんな、私は瀬川隊長の後任として特機隊に[n]やってきました。[n]リゴルズと戦うために…[wait]
+063:071c	talk	草加 雫	So you've got no doubts about fightin'[n]Captain Segawa, huh!?[wait]	だから、瀬川隊長と戦うことに迷いはないってか！[wait]
+063:076b	talk	湊 響子	That's right, I have no hesitation about[n]fighting the Rigolz. There is no other way[n]to save the people they hurt...[wait]	そう、リゴルズと戦うことにためらいはありません。[n]リゴルズによって傷つけられる人々を救うには[n]他に方法はありませんから…[wait]
+063:07e9	talk	湊 響子	[clear]Isn't that what we're all fighting for? To protect[n]people, and our comrades... And one of the comrades[n]we have to protect is Captain Segawa.[wait]	[clear]私達が戦っているのはそのためでしょう。[n]人々を、仲間を守るため…そして、守られるべき[n]仲間の中には瀬川隊長も含まれています。[wait]
+063:0878	talk	湊 響子	[clear]We're not the only ones fighting.[n]I realized that in the last battle. Inside Lucita,[n]Captain Segawa is fighting too. I'm sure of it...[wait]	[clear]戦っているのは我々だけではありません。[n]前回の戦いの中でわかりました。[n]ルシータの中で瀬川隊長も戦っています。きっと…[wait]
+063:08f6	talk	湊 響子	[clear]That's why we are going to rescue Captain[n]Segawa, no matter what![wait]	[clear]だから絶対に、私達で瀬川隊長を救出します！[wait]
+063:0a19	caption	湊 響子	1F	１Ｆ
+063:0b4a	talk	小太郎	Oh, sorry, Shin! Somebody scary's after me![wait]	あっ、悪いね、慎。[n]おっかないのに追いかけられているんだ。[wait]
+063:0c25	talk	水樹 慎	What's he in such a hurry for? That Kotaro...[wait]	なに、あわてているんだ？[n]小太郎のやつ…[wait]
+063:0d06	talk	草加 雫	Shin, did Kotaro come this way? That little[n]creep was peepin' in the locker room![wait]	慎、小太郎のやつ、来なかったか？[n]あいつ、更衣室をのぞきやがったんだ！[wait]
+063:0d6b	talk	水樹 慎	If you mean Kotaro, he ran outside...[wait]	小太郎なら外に逃げていきましたけど…[wait]
+063:0db0	talk	草加 雫	He did, huh? Okay![n]That little punk ain't gettin' away from me![wait]	そうか、よーし！[n]あの野郎、絶対逃がさないぞ！[wait]
+063:0e6f	talk	水樹 慎	How far is she planning to chase him in a swimsuit...?[wait]	水着姿でどこまで追いかけるつもりだろう…[wait]
+063:0ee2	talk	水樹 慎	This is... the Security Room, I guess.[wait]	ここは…、警備室か。[wait]
+063:0f67	talk	警備員	Hey! You can't just come waltzing in here![wait]	こら、ここに勝手に入ってきちゃいかん！[wait]
+063:1007	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+063:1087	talk	水樹 慎	I'm on standby duty, so I can't go outside.[wait]	待機任務中だから、外には出られないな。[wait]
+063:1146	talk	神田 二佐	Hello there, Mizuki-kun. Good work yesterday. I hear[n]you did a fine job of driving off the traitor's attack.[wait]	やあ、水樹君。昨日はご苦労。[n]裏切り者の襲撃を見事、撃退したそうじゃないか。[wait]
+063:11b1	talk	水樹 慎	Traitor...? You mean Captain Segawa...?[wait]	裏切り者って…、瀬川隊長の事ですか…[wait]
+063:11f8	talk	神田 二佐	Segawa... Was that her name, that former[n]captain? Well, now that she's joined the Rigolz,[n]she's nothing but an enemy of mankind.[wait]	瀬川…、そんな名前だったかな、例の前隊長は。[n]しかし、リゴルズの仲間になった以上、人類の[n]敵でしかない。[wait]
+063:1271	talk	神田 二佐	[clear]It's a nuisance that she knows so much about us.[n]Do get rid of her as soon as you can. Ha ha ha ha.[wait]	[clear]我々の情報を握っているのが、やっかいだな。[n]できるだけ早く、始末をつけてくれたまえ。[n]ハッハッハッハ。[wait]
+063:12f7	talk	水樹 慎	Ngh... If you'll excuse me![wait]	クッ…失礼します！[wait]
+063:1352	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+063:13cc	talk	水樹 慎	There's nothing much to do in my room.[n]I'll look around headquarters some more.[wait]	特に部屋でやることもないし、[n]もう少し本部内を廻ってみよう。[wait]
+063:143a	talk	水樹 慎	Well, I guess I'm done for today...[n]  	さてと、今日はもうすることはないかな？[n]　
+063:146a	choice	水樹 慎	Wait for Natsumi in my room[n]Look around headquarters some more	部屋でなつみが来るのを待つ[n]もう少し本部内を廻ってみる
+063:155d	talk	緑川 なつみ	Shin, we've got permission to go out. Let's go.[wait]	慎、外出許可が出たわ。[n]行きましょ。[wait]
+063:15a0	talk	水樹 慎	Okay.[wait]	わかった。[wait]
+063:1639	free		Natsumi Midorikawa	[half]緑川 なつみ
+063:1664	talk	水樹 慎	Looks like Natsumi went to get our passes.[wait]	なつみは、外出許可をもらいに行ったみたいだな。[wait]
+063:170f	talk	緑川 なつみ	Hey, Shin. Do you think Captain Segawa will[n]never go back to how she was...?[wait]	ねぇ、慎。[n]瀬川隊長は、もう元に戻らないのかな…[wait]
+063:175e	talk	水樹 慎	How should I know...?[wait]	そんなの…、俺にだってわからないさ。[wait]
+063:17a6	talk	緑川 なつみ	But she's turned into our enemy, Lucita... And[n]Colonel Kanda talked like we should just destroy her.[wait]	でも、ルシータっていう敵になっちゃったし…[n]神田二佐は倒してしまえみたいな事を言ってたよね。[wait]
+063:1821	talk	水樹 慎	Kyoko-san said she's going to rescue her.[n]So we'll get her back, for sure. "Think positive."[n]That's what you said, Natsumi, right?[wait]	響子さんは、救出するって言ってたんだ。[n]だから、俺たちできっと助け出す。[n]「前向きな考え」そう言ってたろ…なつみ。[wait]
+063:18b5	talk	緑川 なつみ	Yeah... You're right.[wait]	うん……そうだよね。[wait]
+063:1921	talk	緑川 なつみ	Oh, right, Shin, would you come with me for a bit?[n]I want to go home and get some clothes.[n]I'll get passes for the two of us, so... okay?[wait]	そうだ、慎、ちょっとつき合ってくれない。[n]家まで服を取りに行きたいのよ。[n]外出許可は二人分とっておくから…ね。[wait]
+063:19ad	talk	水樹 慎	Okay, I'll come along.[wait]	わかった、つき合うよ。[wait]
+063:19e7	talk	緑川 なつみ	Then I'll come by your room later to get you.[wait]	じゃあ、後で部屋に呼びに行くから。[wait]
+063:1ae4	free		Nanami Naeba	[half]苗場 菜々美
+063:1b0f	talk	水樹 慎	Looks like Nanami-san isn't in.[wait]	菜々美さんは、いないみたいだな。[wait]
+063:1b77	free		Maiko Suzuki	[half]鈴木 舞子
+063:1ba0	talk	水樹 慎	Looks like Maiko-san isn't in.[wait]	舞子さんは、いないみたいだな。[wait]
+063:1c06	free		Kyoko Minato	[half]湊 響子
+063:1c2d	talk	水樹 慎	So Captain Segawa's room is Kyoko-san's now...[n]But Captain Segawa's nameplate is still here, and[n]it looks like her things have been kept too.[wait]	瀬川隊長の部屋は、響子さんの部屋になったのか…[n]でも、瀬川隊長の名札も残っているし、荷物も[n]とっておいてあるみたいだ。[wait]
+063:1cea	talk	水樹 慎	This is an empty room.[wait]	ここは空き部屋だな。[wait]
+063:1d3b	free		Shizuku Kusaka	[half]草加 雫
+063:1d62	talk	水樹 慎	Looks like Shizuku-san isn't in.[wait]	雫さんは、いないみたいだな。[wait]
+063:1dc6	free		Eri Miyashita	[half]宮下 絵里
+063:1def	talk	水樹 慎	Looks like Eri-san isn't in.[wait]	絵里さんは、いないみたいだな。[wait]
+063:1e55	free		Kaname Yashiro	[half]矢代 要
+063:1e7c	talk	水樹 慎	Looks like Kaname-san isn't in.[wait]	要さんは、いないみたいだな。[wait]
+063:1ee0	free		Hibiki Aida	[half]相田 ひびき
+063:1f0b	talk	水樹 慎	Looks like Hibiki-san isn't in.[wait]	ひびきさんは、いないみたいだな。[wait]
+063:1f98	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+063:1fee	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+063:2044	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+063:20e1	talk	宮下 絵里	Oh, Shin-kun! Here to do some shooting?[n]  	あら、慎君、銃を撃ちに来たの？　
+063:2108	choice	宮下 絵里	Talk[n]Never mind	話をする[n]やめておく
+063:2149	talk	宮下 絵里	Hey, Shin-kun. Have you seen Shizuku?[wait]	ねぇ、慎君。[n]雫を見なかった。[wait]
+063:2186	talk	水樹 慎	Come to think of it, she went outside[n]just now, chasing Kotaro...[wait]	そういえば、さっき小太郎を追いかけて[n]外に出ていきましたけど…[wait]
+063:21e6	talk	宮下 絵里	I knew it... She was going on about some[n]movie she wanted to see.[wait]	やっぱり…[n]見たい映画があるって騒いでいたからなぁ。[wait]
+063:2239	talk	水樹 慎	No way... She can't go into town in a swimsuit.[wait]	そんな…まさか、水着姿で[n]街に出ていけるわけないじゃないですか。[wait]
+063:229b	talk	宮下 絵里	You're naive, Shin-kun. You think common[n]sense like that applies to Shizuku?[wait]	甘いわね、慎君。[n]雫にそんな常識が通用すると思う？[wait]
+063:22ec	talk	水樹 慎	You're right... Shizuku-san just might...[wait]	確かに…、雫さんならやるかも…[wait]
+063:2354	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+063:23aa	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+063:2475	caption		Shell Hangar	シェル格納庫
+063:2497	talk	整備班長	Yo, what do you need?  	よぉ、何をして欲しいんだ？　
+063:24c3	choice	整備班長	Swap weapons[n]Upgrade a machine[n]Nothing	武装の交換[n]機体の改造[n]何もしない
+063:2505	caption		Shell Hangar	シェル格納庫
+063:2527	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
+063:2556	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
+063:26a6	caption		Shell Hangar	シェル格納庫
+063:26c8	talk	整備班長	[clear]Which machine do you want to upgrade?	[clear]どの機体を改造する？
+063:26f1	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
+063:289e	talk	相田 ひびき	Currently stable at Synchro Level 7.[wait]	現在、シンクロレベル７で安定しています。[wait]
+063:28e7	talk	湊 響子	Understood. Next, we'll restart the BCS in[n]aggressive mode and test it. Stop the BCS for now.[wait]	わかりました。[n]次はＢＣＳをアグレッシブモードで再起動して[n]テストします。いったん、ＢＣＳを止めて。[wait]
+063:2998	talk	相田 ひびき	Hatch open.[wait]	ハッチオープン。[wait]
+063:2b68	talk	湊 響子	Oh, Shin-kun, are you here to train too?[wait]	あら、慎君、あなたも訓練に来たの？[wait]
+063:2bab	talk	矢代 要	Really? Then I'll trade with you.[n]Hop into the simulator I was using, hon.[wait]	そう、じゃあ、アタシが代わってアゲル。[n]アタシの使ってたシミュレーターに乗ってネ。[wait]
+063:2c21	talk	相田 ひびき	Oh, no, you don't. You're always skipping out[n]on simulator training, Kaname.[wait]	だめよ。[n]要はシミュレーター訓練をサボってばかりなんだから。[wait]
+063:2c7d	talk	矢代 要	But you can't move around in there. It's sooo boring.[wait]	だって、あの中って体を動かせないから[n]退屈なんだもん。[wait]
+063:2cd5	talk	鈴木 舞子	Kaname-san, I don't think it's right to[n]goof off all by yourself.[wait]	要さん、ひとりでサボるのはいけないと思います。[wait]
+063:2d26	talk	鈴木 舞子	So why don't we all have tea?[n]I brought some really good tea bags.[wait]	だから、みんなでお茶にしませんか？[n]私、おいしい紅茶のパック持ってきてるんです。[wait]
+063:2d96	talk	湊 響子	What am I going to do with you? All right, we'll[n]take a break after the next test.[wait]	しょうがないですね。[n]じゃあ、次のテストが終わったら休憩にしましょう。[wait]
+063:2dfe	talk	鈴木 舞子	Tee-hee, yay![wait]	エヘヘ、やったね。[wait]
+063:2e31	talk	矢代 要	Shin-kun, since you're here, how about we try[n]riding double? I don't mind being on top.[wait]	慎くん、せっかくだから二人乗りでもやってみる？[n]アタシは慎くんの上でもいいわ。[wait]
+063:2e9e	talk	水樹 慎	Uh, no, I mean...[wait]	え、いや、そんな…[wait]
+063:2ed5	talk	苗場 菜々美	Stop that, Kaname-san. Don't tease younger boys.[wait]	ダメですよ、要さん。[n]年下の子をからかっちゃ。[wait]
+063:2ffd	talk	相田 ひびき	Hatch closed. Safety devices confirmed.[wait]	ハッチ閉鎖、安全装置確認。[wait]
+063:3038	talk	湊 響子	Restarting the BCS in aggressive mode.[wait]	ＢＣＳをアグレッシブモードで再起動。[wait]

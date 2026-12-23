@@ -1,321 +1,321 @@
 id	box	speaker	en	jp
-sta0:001	unit			ライゼツ
-sta0:002	unit			ライゼツ
-sta0:003	unit			ライゼツ
-sta0:004	unit			ゲーベンタイガー
-sta0:005	unit			ゼルウィード
-sta0:006	unit			ゼルウィード
-sta0:007	unit			ミズハ
-sta0:008	unit			ミズハ
-sta0:009	unit			ネル
-sta0:010	unit			ネル
-sta0:011	unit			キングリード
-sta0:012	unit			ツグミ
-sta0:013	unit			ジェソ
-sta0:014	unit			バイッシュ
-sta0:015	unit			バスクス
-sta0:016	unit			スイラン
-sta0:017	unit			シグナス
-sta0:018	unit			ガルバン
-sta0:019	unit			ミカガミ
-sta0:020	unit			ジェバイス
-sta0:021	unit			バイッシュ改
-sta0:022	unit			小太郎
-sta0:023	unit			小太郎
-sta0:024	unit			リブラル
-sta0:025	unit			ゼフロス
-sta0:026	unit			ダバイル
-sta0:027	unit			ゼノン
-sta0:028	unit			センガク
-sta0:029	unit			センガク
-sta0:030	unit			マナヅサ
-sta0:031	unit			マナヅサ
-sta0:032	unit			ネーヴ
-sta0:033	unit			ネーヴ
-sta0:034	unit			ネーヴ
-sta0:035	unit			エンズイ
-sta0:036	unit			ツナドリ
-sta0:037	unit			作業用ゼフロス
-sta0:038	unit			リブラル
-sta0:039	unit			ライゼツ
-sta0:040	unit			瀬川 巴
-sta0:041	unit			矢代 要
-sta0:042	unit			草加 雫
-sta0:043	unit			補給キット
-sta0:044	unit			浮遊地雷
-sta0:045	unit			フロートボム
-sta0:046	unit			Ｐモジュール
-sta0:047	unit			ゼフロス改
-sta0:048	unit			ダバイル改
-sta0:050	unit			マサミツ
-sta0:051	unit			ベラルディー
-sta0:052	unit			ヤタ
-sta0:053	unit			ドラングル
-sta0:054	unit			グローベックス
-sta0:055	unit			ランビル最終型
-sta0:056	unit			ジュリ
-sta0:057	unit			マーカス
-sta0:058	unit			ギジュウ
-sta0:059	unit			フロブロス
-sta0:060	unit			モリマサ
-sta0:061	unit			モリマサ
-sta0:062	unit			シュバース
-sta0:063	unit			ルシータ
-sta0:064	unit			ゼルバーシュ
-sta0:065	unit			ゼルバーシュ
-sta0:066	unit			デルトース
-sta0:067	unit			ゴブラリス
-sta0:068	unit			カランボン
-sta0:069	unit			ジュドル
-sta0:070	unit			ドローラン
-sta0:071	unit			サボン
-sta0:072	unit			シャイン
-sta0:073	unit			ゲルバイガ
-sta0:074	unit			ゲランビート
-sta0:075	unit			セントール
-sta0:076	unit			ビーシャルク
-sta0:077	unit			ツヴァイグ
-sta0:078	unit			ゲルミード
-sta0:079	unit			ダンビル
-sta0:080	unit			バッカス
-sta0:081	unit			ジブリード
-sta0:082	unit			ベルーカス
-sta0:083	unit			ヌーベルク
-sta0:084	unit			ルレベラ
-sta0:085	unit			クエーガー
-sta0:086	unit			スパイドル
-sta0:087	unit			エルファンガス
-sta0:088	unit			グレイロック
-sta0:089	unit			ゲルトカノーネ
-sta0:090	unit			イル・クライ
-sta0:091	unit			ヘルコ
-sta0:092	unit			ボンズーウ
-sta0:093	unit			ビブロー
-sta0:094	unit			ベッケルス
-sta0:095	unit			サヤ
-sta0:096	unit			カランボン
-sta0:097	unit			デルトースβ
-sta0:098	unit			カランボンβ
-sta0:099	unit			デルトースγ
-sta0:100	unit			転送ゲート
-sta0:101	unit			モリマサ
-sta0:102	unit			ジブリードβ
-sta0:103	unit			ベルーカスβ
-sta0:104	unit			ランビル１号機
-sta0:105	unit			ランビル２号機
-sta0:106	unit			ランビル３号機
-sta0:107	unit			ランビル４号機
-sta0:108	unit			ランビル５号機
-sta0:109	unit			ランビル６号機
-sta0:110	unit			ルシータ
-sta1:001	pilot			水樹 慎
-sta1:002	pilot			緑川 なつみ
-sta1:003	pilot			麻生 鈴音
-sta1:004	pilot			麻生 朱鷺丸
-sta1:005	pilot			瀬川 巴
-sta1:006	pilot			相田 ひびき
-sta1:007	pilot			矢代 要
-sta1:008	pilot			草加 雫
-sta1:009	pilot			宮下 絵里
-sta1:010	pilot			苗場 菜々美
-sta1:011	pilot			鈴木 舞子
-sta1:012	pilot			湊 響子
-sta1:013	pilot			柏原 涼
-sta1:014	pilot			勝屋 綾
-sta1:015	pilot			小太郎
-sta1:016	pilot			マサミツ
-sta1:017	pilot			ヤタ
-sta1:018	pilot			グローベックス
-sta1:019	pilot			ギジュウ
-sta1:020	pilot			ジュリ
-sta1:021	pilot			モリマサ
-sta1:022	pilot			ルシータ
-sta1:023	pilot			アズダブ
-sta1:024	pilot			サヤ
-sta1:025	pilot			ゲーベンタイガー
-sta1:026	pilot			須田
-sta1:027	pilot			神田
-sta1:028	pilot			長老
-sta1:029	pilot			特警隊員
-sta1:030	pilot			陸自隊員
-sta1:031	pilot			機甲兵搭乗員
-sta1:032	pilot			空自隊員
-sta1:033	pilot			水樹 慎
-sta1:034	pilot			水樹 慎
-sta1:035	pilot			マサミツ
-sta1:036	pilot			無人
-sta1:037	pilot			瀬川 巴
-sta1:038	pilot			矢代 要
-sta1:039	pilot			草加 雫
-sta1:040	pilot			小太郎
-sta1:049	pilot			リゴルズ
-sta1:050	pilot			リゴルズ
-sta1:051	pilot			リゴルズ
-sta1:052	pilot			リゴルズ
-sta1:053	pilot			リゴルズ
-sta1:054	pilot			リゴルズ
-sta1:055	pilot			リゴルズ
-sta1:056	pilot			リゴルズ
-sta1:057	pilot			リゴルズ
-sta1:058	pilot			リゴルズ
-sta1:059	pilot			リゴルズ
-sta1:060	pilot			リゴルズ
-sta1:061	pilot			リゴルズ
-sta2:001	weapon			ﾘﾍﾟｱｷｯﾄ
-sta2:002	weapon			ｸﾞﾚﾈｰﾄﾞ
-sta2:003	weapon			拡散ｸﾞﾚﾈｰﾄﾞ
-sta2:004	weapon			ﾌﾗｯｼｭｸﾞﾚﾈｰﾄﾞ
-sta2:005	weapon			HI･ﾘﾍﾟｱ
-sta2:006	weapon			弾薬ﾊﾟｯｸ
-sta2:007	weapon			ﾌﾙ･ﾘﾍﾟｱ
-sta2:010	weapon			ﾌﾛｰﾄﾎﾞﾑ
-sta2:011	weapon			ｸﾞﾚｲﾌﾞﾅｯｸﾙ
-sta2:012	weapon			ﾋﾞｰﾄｸﾗｯｼｭ
-sta2:013	weapon			ｿｳﾙ･ﾎﾞﾙｹｲﾄ
-sta2:014	weapon			ﾃﾞｯﾄﾞﾘｰ･ｸﾗｽﾀｰ
-sta2:015	weapon			ﾋｰﾙ･ｼｬｲﾝ
-sta2:016	weapon			ﾋｰﾙ･ﾊﾚｰｼｮﾝ
-sta2:017	weapon			ﾚｲﾝｷﾞｰｼｭｰﾄ
-sta2:018	weapon			ｴｱﾘｱﾙｴｯｼﾞ
-sta2:019	weapon			地精・還命流
-sta2:020	weapon			破魔・槍天撃
-sta2:021	weapon			霊球・滅砕弾
-sta2:022	weapon			地爆・結界震
-sta2:023	weapon			連打・虚空拳
-sta2:024	weapon			烈破・牙穿撃
-sta2:025	weapon			氷河・不動斬
-sta2:026	weapon			飛天・流星弾
-sta2:028	weapon			ｽｶｯﾄﾞｴｯｼﾞ
-sta2:029	weapon			ﾃﾞﾘｯﾄﾞﾌｧｲﾔｰ
-sta2:031	weapon			ﾚｰｻﾞｰﾅｲﾌ
-sta2:032	weapon			ﾚｰｻﾞｰｿｰﾄﾞ
-sta2:033	weapon			ﾃｯﾄﾞﾘｰﾅｲﾌ
-sta2:034	weapon			ﾌﾞﾘｰｽﾞﾌﾞﾛｰ
-sta2:035	weapon			ｽﾀﾝﾅｯｸﾙ
-sta2:036	weapon			ﾚｲﾙﾄﾝﾌｧｰ
-sta2:037	weapon			ﾅｯｸﾄﾝﾌｧｰ
-sta2:039	weapon			20ﾐﾘ機関砲
-sta2:040	weapon			ｻｲｺｳｪｰﾌﾞ
-sta2:041	weapon			ｾｯﾄﾎｯﾊﾟｰ
-sta2:042	weapon			ﾊｲﾝｹﾙ11
-sta2:043	weapon			G･ﾌﾞﾗｽﾃｨｰ
-sta2:044	weapon			ｻｲﾌﾟﾚｽ7
-sta2:045	weapon			ﾏｰﾍﾞﾘｯｸﾗｲﾌﾙ
-sta2:046	weapon			ﾌﾞﾗｯﾄﾞｲｰｸﾞﾙ
-sta2:047	weapon			G･ﾏｯｸｽ
-sta2:049	weapon			ﾀﾞﾙｼｭｶﾉﾝ
-sta2:050	weapon			ﾚｷﾞｵﾝ21
-sta2:051	weapon			ﾚｯﾄﾞｱｲ
-sta2:052	weapon			ﾄﾞﾗｸﾞｰﾝ
-sta2:053	weapon			ﾀﾞﾙｼｭｶﾉﾝ改
-sta2:054	weapon			ﾃﾙﾐｯﾄﾊﾞｰﾅｰ
-sta2:055	weapon			ｼﾞｬｯｸﾄﾗｽﾀｰ
-sta2:056	weapon			ﾏｲｸﾛﾐｻｲﾙ
-sta2:057	weapon			ｱｰﾑﾐｻｲﾙﾗﾝﾁｬｰ
-sta2:058	weapon			ﾄﾞﾗｺﾞﾝﾍｯﾄﾞ
-sta2:059	weapon			4連装ﾐｻｲﾙ
-sta2:060	weapon			ﾅﾊﾟｰﾑﾛｹｯﾄ
-sta2:061	weapon			ｿﾆｯｸﾊﾞｽﾀｰ
-sta2:062	weapon			ｸﾞﾚﾈｰﾄﾞ
-sta2:063	weapon			ﾘﾍﾟｱﾓｼﾞｭｰﾙ
-sta2:064	weapon			地雷敷設
-sta2:065	weapon			自爆装置
-sta2:067	weapon			ｽﾀﾝﾅｯｸﾙ
-sta2:068	weapon			ｽﾀﾝﾅｯｸﾙ
-sta2:069	weapon			ﾃｯﾄﾞﾘｰﾅｲﾌ
-sta2:070	weapon			ﾚｰｻﾞｰｿｰﾄﾞ
-sta2:071	weapon			ﾅｯｸﾙｼｭｰﾄ
-sta2:072	weapon			ﾚｰｻﾞｰﾅｲﾌ
-sta2:073	weapon			ﾏｲｸﾛﾐｻｲﾙ
-sta2:075	weapon			ｻｲｺｳｪｰﾌﾞ
-sta2:076	weapon			ﾌﾞﾗｯﾄﾞｲｰｸﾞﾙ
-sta2:077	weapon			ﾃﾞｭｱﾙﾏｲｸﾛﾐｻｲﾙ
-sta2:078	weapon			20ﾐﾘ機関砲
-sta2:081	weapon			ﾌｧｲﾔｰﾊﾞｰﾄﾞ
-sta2:082	weapon			ﾚｰｻﾞｰｿｰﾄﾞ
-sta2:083	weapon			ﾋﾞｰﾑｻｰﾍﾞﾙ
-sta2:084	weapon			ﾚｰｻﾞｰｳｨｯﾌﾟ
-sta2:086	weapon			ｿﾆｯｸﾌﾞｰﾒﾗﾝ
-sta2:087	weapon			ｴﾚｸﾄﾘｯｸｿｰｻｰ
-sta2:088	weapon			ﾋﾞｰﾑﾊﾞﾙｶﾝﾎﾟｯﾄﾞ
-sta2:090	weapon			ﾋﾞｯﾄ
-sta2:091	weapon			ﾎﾟｼﾞﾄﾛﾝｷｬﾉﾝ
-sta2:092	weapon			ﾒｶﾞｸﾞﾗﾋﾞﾄﾝ
-sta2:094	weapon			ﾏｲｸﾛﾌﾞﾗｯｸﾎｰﾙ
-sta2:096	weapon			ｵｰﾗﾌﾞﾚｰﾄﾞ
-sta2:097	weapon			ﾃｲﾙｼｭｰﾄ
-sta2:098	weapon			ﾋﾞｰﾑ
-sta2:101	weapon			ﾌｨｯｸｲｰ
-sta2:102	weapon			ﾄﾚｯｷｲ
-sta2:103	weapon			ﾃﾞﾝｽｰﾎﾞﾑ
-sta2:104	weapon			ﾈｲﾙｽﾗｯｼｭ
-sta2:105	weapon			ﾄﾞｩｰﾑﾋﾞｰﾑ
-sta2:106	weapon			ｹﾞｰﾄﾊﾞﾙｶﾝ
-sta2:107	weapon			ﾒﾙｽｸﾗｯﾁ
-sta2:108	weapon			ﾒﾙｽｱｸﾄ
-sta2:109	weapon			ﾒﾙｽｱｸﾄ
-sta2:110	weapon			ﾌﾚｰﾑｱﾀｯｸ
-sta2:111	weapon			ｷｭﾍﾞﾐｻｲﾙ
-sta2:112	weapon			ﾋﾞｰｽﾄﾌｧｲﾔｰ
-sta2:113	weapon			ﾋﾞｰｽﾄﾌｧｲﾔｰ
-sta2:114	weapon			ﾃﾞｨﾌﾞﾚｲｸ
-sta2:115	weapon			ｼﾀｰﾙｼｮｯﾄ
-sta2:116	weapon			ｼｰﾄﾞﾐｻｲﾙ
-sta2:117	weapon			ﾁｭｰﾌﾞﾃﾞﾝｶﾞｰ
-sta2:118	weapon			ﾒﾙｽｸﾗｯﾁ
-sta2:119	weapon			ﾈｲﾙｽﾗｯｼｭ
-sta2:120	weapon			ｹﾞｽﾃﾙﾐｻｲﾙ
-sta2:121	weapon			ｽﾗｽﾀｰﾋﾞｰﾑ
-sta2:122	weapon			ﾒﾘｰｳﾞｨｯﾌﾟ
-sta2:123	weapon			ﾄﾞﾗﾙﾃﾞｵﾝ
-sta2:124	weapon			ｼﾞｪﾈﾃｨｯｸｶﾞｲｽﾄ
-sta2:125	weapon			ﾃｲﾙｼｮｯﾄ
-sta2:126	weapon			ｼﾞｪﾝﾄﾞｽﾗｲﾊﾞｰ
-sta2:127	weapon			ﾀﾞｸｽﾎﾞﾏｰ
-sta2:128	weapon			ﾌﾟﾚｻﾞﾋﾞｰﾝ
-sta2:129	weapon			ﾋﾞﾙｸﾞﾗｯｼｬｰ
-sta2:130	weapon			ﾊﾞﾄﾞﾊﾞﾝｼｮｯﾌﾟ
-sta2:131	weapon			ｱｰﾍﾞﾝｼｭﾘｯﾄ
-sta2:132	weapon			ﾊﾞﾈｽｸﾞｵｰﾊﾞｰ
-sta2:133	weapon			ﾄﾞﾗﾝﾌﾞｰｼﾞｰ
-sta2:134	weapon			ﾚｳﾞｪﾘｰﾎﾞｰﾝ
-sta2:135	weapon			ﾊﾞﾙｸﾄﾞｩｰｹﾞﾝ
-sta2:136	weapon			ﾌｫｯｸﾞｶﾞｰﾃﾞｨｵｰ
-sta2:137	weapon			ｼｭﾚｶﾞﾚｲﾀﾞｰ
-sta2:138	weapon			ﾋﾞｰﾑﾃﾞｨﾍﾞﾙ
-sta2:139	weapon			ﾌﾞﾛｰﾄﾞﾊﾞｰｽﾞ
-sta2:140	weapon			ﾐｻｲﾙｵｰﾊﾞｽﾀｰ
-sta2:141	weapon			ﾚｰｻﾞｰﾒｽ
-sta2:142	weapon			ﾊﾞﾄﾞﾘｰﾙｶﾞﾝ
-sta2:143	weapon			ﾊﾞｽﾃﾗｲﾄﾞｷｬﾉﾝ
-sta2:144	weapon			爪[half]ｸｴｰｶﾞｰ[/half]
-sta2:145	weapon			ﾌﾞｰﾒﾗﾝ[half]ｽﾊﾟｲﾄﾞﾙ[/half]
-sta2:146	weapon			火炎放射[half]ｴﾙﾌｧﾝｶﾞ
-sta2:147	weapon			ﾊﾟﾝﾁ[half]ｸﾞﾚｲﾛｯｸ[/half]
-sta2:148	weapon			生体ﾐｻｲﾙ[half]ｹﾞﾙﾄｶﾉｰ
-sta2:149	weapon			叫び[half]ｲﾙ･ｸﾗｲ[/half]
-sta2:150	weapon			ﾐｻｲﾙ[half]ｲﾙ･ｸﾗｲ[/half]
-sta2:151	weapon			拡散ﾋﾞｰﾑ[half]ﾍﾙｺ[/half]
-sta2:152	weapon			電撃[half]ﾍﾙｺ[/half]
-sta2:153	weapon			ﾋﾞｰﾑ[half]ﾎﾞﾝｽﾞｰｳ[/half]
-sta2:154	weapon			切りつけ[half]ﾋﾞﾌﾞﾛｰ[/half]
-sta2:155	weapon			ｱｲﾄﾞﾉﾝﾒｯｻｰ
-sta2:156	weapon			ﾃﾞｨｯﾄﾞｳｧｰﾑｽﾞ
-sta2:157	weapon			ﾏｸﾞｽﾊﾟｰﾝ
-sta2:158	weapon			ｼﾞｪﾈﾃｨｯｸｶﾞｲｽﾄ
-sta2:159	weapon			ﾃｲﾙｼｮｯﾄ
-sta2:162	weapon			ﾊﾙﾊﾞｰﾄﾞ[half]ﾏｰｶｽ[/half]
-sta2:163	weapon			ﾋﾞｰﾑｳｨｯﾌﾟ[half]ﾏｰｶｽ[/half]
-sta2:164	weapon			ｱｰｽｽﾗｯｼｭ[half]ﾏｰｶｽ[/half]
-sta2:165	weapon			ﾋﾞｰﾑ[half]ﾌﾛﾌﾞﾛｽ[/half]
-sta2:166	weapon			ﾐｻｲﾙ[half]ﾌﾛﾌﾞﾛｽ[/half]
-sta2:167	weapon			No.1[half]ｼｭﾊﾞｰｽ[/half]
-sta2:168	weapon			No.2[half]ｼｭﾊﾞｰｽ[/half]
-sta2:169	weapon			No.3[half]ｼｭﾊﾞｰｽ[/half]
-sta2:170	weapon			No.1[half]ｾﾞﾙﾊﾞｰｼｭ[/half]
-sta2:171	weapon			No.2[half]ｾﾞﾙﾊﾞｰｼｭ[/half]
-sta2:172	weapon			No.1[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
-sta2:173	weapon			No.2[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
-sta2:174	weapon			No.3[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
-sta2:175	weapon			？？？1[half]ｻﾔ[/half]
-sta2:176	weapon			？？？2[half]ｻﾔ[/half]
+sta0:001	unit		Raizetsu	ライゼツ
+sta0:002	unit		Raizetsu	ライゼツ
+sta0:003	unit		Raizetsu	ライゼツ
+sta0:004	unit		Geben Tiger	ゲーベンタイガー
+sta0:005	unit		Zelwied	ゼルウィード
+sta0:006	unit		Zelwied	ゼルウィード
+sta0:007	unit		Mizuha	ミズハ
+sta0:008	unit		Mizuha	ミズハ
+sta0:009	unit		Nel	ネル
+sta0:010	unit		Nel	ネル
+sta0:011	unit		Kinglead	キングリード
+sta0:012	unit		Tsugumi	ツグミ
+sta0:013	unit		Jeso	ジェソ
+sta0:014	unit		Baisch	バイッシュ
+sta0:015	unit		Vascus	バスクス
+sta0:016	unit		Suiran	スイラン
+sta0:017	unit		Cygnus	シグナス
+sta0:018	unit		Galvan	ガルバン
+sta0:019	unit		Mikagami	ミカガミ
+sta0:020	unit		Gervais	ジェバイス
+sta0:021	unit		Baisch Kai	バイッシュ改
+sta0:022	unit		Kotaro	小太郎
+sta0:023	unit		Kotaro	小太郎
+sta0:024	unit		Libral	リブラル
+sta0:025	unit		Zephros	ゼフロス
+sta0:026	unit		Dabail	ダバイル
+sta0:027	unit		Xenon	ゼノン
+sta0:028	unit		Sengaku	センガク
+sta0:029	unit		Sengaku	センガク
+sta0:030	unit		Manazusa	マナヅサ
+sta0:031	unit		Manazusa	マナヅサ
+sta0:032	unit		Neve	ネーヴ
+sta0:033	unit		Neve	ネーヴ
+sta0:034	unit		Neve	ネーヴ
+sta0:035	unit		Enzui	エンズイ
+sta0:036	unit		Tsunadori	ツナドリ
+sta0:037	unit		Work Zephros	作業用ゼフロス
+sta0:038	unit		Libral	リブラル
+sta0:039	unit		Raizetsu	ライゼツ
+sta0:040	unit		Tomoe	瀬川 巴
+sta0:041	unit		Kaname	矢代 要
+sta0:042	unit		Shizuku	草加 雫
+sta0:043	unit		Supply Kit	補給キット
+sta0:044	unit		Floating Mine	浮遊地雷
+sta0:045	unit		Float Bomb	フロートボム
+sta0:046	unit		P-Module	Ｐモジュール
+sta0:047	unit		Zephros Kai	ゼフロス改
+sta0:048	unit		Dabail Kai	ダバイル改
+sta0:050	unit		Masamitsu	マサミツ
+sta0:051	unit		Belardy	ベラルディー
+sta0:052	unit		Yata	ヤタ
+sta0:053	unit		Drangle	ドラングル
+sta0:054	unit		Grobex	グローベックス
+sta0:055	unit		Final Ranbil	ランビル最終型
+sta0:056	unit		Juri	ジュリ
+sta0:057	unit		Marcus	マーカス
+sta0:058	unit		Giju	ギジュウ
+sta0:059	unit		Flobros	フロブロス
+sta0:060	unit		Morimasa	モリマサ
+sta0:061	unit		Morimasa	モリマサ
+sta0:062	unit		Schvers	シュバース
+sta0:063	unit		Lucita	ルシータ
+sta0:064	unit		Zelbarsh	ゼルバーシュ
+sta0:065	unit		Zelbarsh	ゼルバーシュ
+sta0:066	unit		Deltos	デルトース
+sta0:067	unit		Goblaris	ゴブラリス
+sta0:068	unit		Carambon	カランボン
+sta0:069	unit		Judol	ジュドル
+sta0:070	unit		Dolorun	ドローラン
+sta0:071	unit		Savon	サボン
+sta0:072	unit		Shine	シャイン
+sta0:073	unit		Gelbaiga	ゲルバイガ
+sta0:074	unit		Geranbeat	ゲランビート
+sta0:075	unit		Centaur	セントール
+sta0:076	unit		Beeshark	ビーシャルク
+sta0:077	unit		Zweig	ツヴァイグ
+sta0:078	unit		Gelmead	ゲルミード
+sta0:079	unit		Danbil	ダンビル
+sta0:080	unit		Bacchus	バッカス
+sta0:081	unit		Jibreed	ジブリード
+sta0:082	unit		Belucas	ベルーカス
+sta0:083	unit		Neuberg	ヌーベルク
+sta0:084	unit		Lurebella	ルレベラ
+sta0:085	unit		Quaeger	クエーガー
+sta0:086	unit		Spidol	スパイドル
+sta0:087	unit		Elfungus	エルファンガス
+sta0:088	unit		Greylock	グレイロック
+sta0:089	unit		Gertkanone	ゲルトカノーネ
+sta0:090	unit		Il Kry	イル・クライ
+sta0:091	unit		Helco	ヘルコ
+sta0:092	unit		Bonzuu	ボンズーウ
+sta0:093	unit		Bibrow	ビブロー
+sta0:094	unit		Beckers	ベッケルス
+sta0:095	unit		Saya	サヤ
+sta0:096	unit		Carambon	カランボン
+sta0:097	unit		Deltosβ	デルトースβ
+sta0:098	unit		Carambonβ	カランボンβ
+sta0:099	unit		Deltosγ	デルトースγ
+sta0:100	unit		Transfer Gate	転送ゲート
+sta0:101	unit		Morimasa	モリマサ
+sta0:102	unit		Jibreedβ	ジブリードβ
+sta0:103	unit		Belucasβ	ベルーカスβ
+sta0:104	unit		Ranbil No. 1	ランビル１号機
+sta0:105	unit		Ranbil No. 2	ランビル２号機
+sta0:106	unit		Ranbil No. 3	ランビル３号機
+sta0:107	unit		Ranbil No. 4	ランビル４号機
+sta0:108	unit		Ranbil No. 5	ランビル５号機
+sta0:109	unit		Ranbil No. 6	ランビル６号機
+sta0:110	unit		Lucita	ルシータ
+sta1:001	pilot		Shin Mizuki	水樹 慎
+sta1:002	pilot		Natsumi Midorikawa	緑川 なつみ
+sta1:003	pilot		Suzune Aso	麻生 鈴音
+sta1:004	pilot		Tokimaru Aso	麻生 朱鷺丸
+sta1:005	pilot		Tomoe Segawa	瀬川 巴
+sta1:006	pilot		Hibiki Aida	相田 ひびき
+sta1:007	pilot		Kaname Yashiro	矢代 要
+sta1:008	pilot		Shizuku Kusaka	草加 雫
+sta1:009	pilot		Eri Miyashita	宮下 絵里
+sta1:010	pilot		Nanami Naeba	苗場 菜々美
+sta1:011	pilot		Maiko Suzuki	鈴木 舞子
+sta1:012	pilot		Kyoko Minato	湊 響子
+sta1:013	pilot		Ryo Kashiwabara	柏原 涼
+sta1:014	pilot		Aya Katsuya	勝屋 綾
+sta1:015	pilot		Kotaro	小太郎
+sta1:016	pilot		Masamitsu	マサミツ
+sta1:017	pilot		Yata	ヤタ
+sta1:018	pilot		Grobex	グローベックス
+sta1:019	pilot		Giju	ギジュウ
+sta1:020	pilot		Juri	ジュリ
+sta1:021	pilot		Morimasa	モリマサ
+sta1:022	pilot		Lucita	ルシータ
+sta1:023	pilot		Azdab	アズダブ
+sta1:024	pilot		Saya	サヤ
+sta1:025	pilot		Geben Tiger	ゲーベンタイガー
+sta1:026	pilot		Suda	須田
+sta1:027	pilot		Kanda	神田
+sta1:028	pilot		Elder	長老
+sta1:029	pilot		Police Officer	特警隊員
+sta1:030	pilot		Ground Soldier	陸自隊員
+sta1:031	pilot		Trooper Pilot	機甲兵搭乗員
+sta1:032	pilot		Air Force Soldier	空自隊員
+sta1:033	pilot		Shin Mizuki	水樹 慎
+sta1:034	pilot		Shin Mizuki	水樹 慎
+sta1:035	pilot		Masamitsu	マサミツ
+sta1:036	pilot		Unmanned	無人
+sta1:037	pilot		Tomoe Segawa	瀬川 巴
+sta1:038	pilot		Kaname Yashiro	矢代 要
+sta1:039	pilot		Shizuku Kusaka	草加 雫
+sta1:040	pilot		Kotaro	小太郎
+sta1:049	pilot		Rigolz	リゴルズ
+sta1:050	pilot		Rigolz	リゴルズ
+sta1:051	pilot		Rigolz	リゴルズ
+sta1:052	pilot		Rigolz	リゴルズ
+sta1:053	pilot		Rigolz	リゴルズ
+sta1:054	pilot		Rigolz	リゴルズ
+sta1:055	pilot		Rigolz	リゴルズ
+sta1:056	pilot		Rigolz	リゴルズ
+sta1:057	pilot		Rigolz	リゴルズ
+sta1:058	pilot		Rigolz	リゴルズ
+sta1:059	pilot		Rigolz	リゴルズ
+sta1:060	pilot		Rigolz	リゴルズ
+sta1:061	pilot		Rigolz	リゴルズ
+sta2:001	weapon		Repair Kit	ﾘﾍﾟｱｷｯﾄ
+sta2:002	weapon		Grenade	ｸﾞﾚﾈｰﾄﾞ
+sta2:003	weapon		Scatter Grenade	拡散ｸﾞﾚﾈｰﾄﾞ
+sta2:004	weapon		Flash Grenade	ﾌﾗｯｼｭｸﾞﾚﾈｰﾄﾞ
+sta2:005	weapon		Hi-Repair	HI･ﾘﾍﾟｱ
+sta2:006	weapon		Ammo Pack	弾薬ﾊﾟｯｸ
+sta2:007	weapon		Full Repair	ﾌﾙ･ﾘﾍﾟｱ
+sta2:010	weapon		Float Bomb	ﾌﾛｰﾄﾎﾞﾑ
+sta2:011	weapon		Grave Knuckle	ｸﾞﾚｲﾌﾞﾅｯｸﾙ
+sta2:012	weapon		Beat Crash	ﾋﾞｰﾄｸﾗｯｼｭ
+sta2:013	weapon		Soul Volcate	ｿｳﾙ･ﾎﾞﾙｹｲﾄ
+sta2:014	weapon		Deadly Cluster	ﾃﾞｯﾄﾞﾘｰ･ｸﾗｽﾀｰ
+sta2:015	weapon		Heal Shine	ﾋｰﾙ･ｼｬｲﾝ
+sta2:016	weapon		Heal Halation	ﾋｰﾙ･ﾊﾚｰｼｮﾝ
+sta2:017	weapon		Raingy Shoot	ﾚｲﾝｷﾞｰｼｭｰﾄ
+sta2:018	weapon		Aerial Edge	ｴｱﾘｱﾙｴｯｼﾞ
+sta2:019	weapon		Stream of Life	地精・還命流
+sta2:020	weapon		Demonbane Lance	破魔・槍天撃
+sta2:021	weapon		Spirit Shatter	霊球・滅砕弾
+sta2:022	weapon		Barrier Quake	地爆・結界震
+sta2:023	weapon		Void Barrage	連打・虚空拳
+sta2:024	weapon		Rending Fang	烈破・牙穿撃
+sta2:025	weapon		Glacial Slash	氷河・不動斬
+sta2:026	weapon		Soaring Meteor	飛天・流星弾
+sta2:028	weapon		Scud Edge	ｽｶｯﾄﾞｴｯｼﾞ
+sta2:029	weapon		Derid Fire	ﾃﾞﾘｯﾄﾞﾌｧｲﾔｰ
+sta2:031	weapon		Laser Knife	ﾚｰｻﾞｰﾅｲﾌ
+sta2:032	weapon		Laser Sword	ﾚｰｻﾞｰｿｰﾄﾞ
+sta2:033	weapon		Deadly Knife	ﾃｯﾄﾞﾘｰﾅｲﾌ
+sta2:034	weapon		Breeze Blow	ﾌﾞﾘｰｽﾞﾌﾞﾛｰ
+sta2:035	weapon		Stun Knuckle	ｽﾀﾝﾅｯｸﾙ
+sta2:036	weapon		Rail Tonfa	ﾚｲﾙﾄﾝﾌｧｰ
+sta2:037	weapon		Knuckle Tonfa	ﾅｯｸﾄﾝﾌｧｰ
+sta2:039	weapon		20mm Autocannon	20ﾐﾘ機関砲
+sta2:040	weapon		Psychowave	ｻｲｺｳｪｰﾌﾞ
+sta2:041	weapon		Set Hopper	ｾｯﾄﾎｯﾊﾟｰ
+sta2:042	weapon		Heinkel 11	ﾊｲﾝｹﾙ11
+sta2:043	weapon		G-Blasty	G･ﾌﾞﾗｽﾃｨｰ
+sta2:044	weapon		Cypress 7	ｻｲﾌﾟﾚｽ7
+sta2:045	weapon		Maverick Rifle	ﾏｰﾍﾞﾘｯｸﾗｲﾌﾙ
+sta2:046	weapon		Blood Eagle	ﾌﾞﾗｯﾄﾞｲｰｸﾞﾙ
+sta2:047	weapon		G-Max	G･ﾏｯｸｽ
+sta2:049	weapon		Darsh Cannon	ﾀﾞﾙｼｭｶﾉﾝ
+sta2:050	weapon		Legion 21	ﾚｷﾞｵﾝ21
+sta2:051	weapon		Red Eye	ﾚｯﾄﾞｱｲ
+sta2:052	weapon		Dragoon	ﾄﾞﾗｸﾞｰﾝ
+sta2:053	weapon		Darsh Cannon Kai	ﾀﾞﾙｼｭｶﾉﾝ改
+sta2:054	weapon		Thermite Burner	ﾃﾙﾐｯﾄﾊﾞｰﾅｰ
+sta2:055	weapon		Jack Thruster	ｼﾞｬｯｸﾄﾗｽﾀｰ
+sta2:056	weapon		Micro Missile	ﾏｲｸﾛﾐｻｲﾙ
+sta2:057	weapon		Arm Missiles	ｱｰﾑﾐｻｲﾙﾗﾝﾁｬｰ
+sta2:058	weapon		Dragon Head	ﾄﾞﾗｺﾞﾝﾍｯﾄﾞ
+sta2:059	weapon		Quad Missile	4連装ﾐｻｲﾙ
+sta2:060	weapon		Napalm Rocket	ﾅﾊﾟｰﾑﾛｹｯﾄ
+sta2:061	weapon		Sonic Buster	ｿﾆｯｸﾊﾞｽﾀｰ
+sta2:062	weapon		Grenade	ｸﾞﾚﾈｰﾄﾞ
+sta2:063	weapon		Repair Module	ﾘﾍﾟｱﾓｼﾞｭｰﾙ
+sta2:064	weapon		Lay Mines	地雷敷設
+sta2:065	weapon		Self-Destruct	自爆装置
+sta2:067	weapon		Stun Knuckle	ｽﾀﾝﾅｯｸﾙ
+sta2:068	weapon		Stun Knuckle	ｽﾀﾝﾅｯｸﾙ
+sta2:069	weapon		Deadly Knife	ﾃｯﾄﾞﾘｰﾅｲﾌ
+sta2:070	weapon		Laser Sword	ﾚｰｻﾞｰｿｰﾄﾞ
+sta2:071	weapon		Knuckle Shoot	ﾅｯｸﾙｼｭｰﾄ
+sta2:072	weapon		Laser Knife	ﾚｰｻﾞｰﾅｲﾌ
+sta2:073	weapon		Micro Missile	ﾏｲｸﾛﾐｻｲﾙ
+sta2:075	weapon		Psychowave	ｻｲｺｳｪｰﾌﾞ
+sta2:076	weapon		Blood Eagle	ﾌﾞﾗｯﾄﾞｲｰｸﾞﾙ
+sta2:077	weapon		Dual Micro Missile	ﾃﾞｭｱﾙﾏｲｸﾛﾐｻｲﾙ
+sta2:078	weapon		20mm Autocannon	20ﾐﾘ機関砲
+sta2:081	weapon		Fire Bird	ﾌｧｲﾔｰﾊﾞｰﾄﾞ
+sta2:082	weapon		Laser Sword	ﾚｰｻﾞｰｿｰﾄﾞ
+sta2:083	weapon		Beam Saber	ﾋﾞｰﾑｻｰﾍﾞﾙ
+sta2:084	weapon		Laser Whip	ﾚｰｻﾞｰｳｨｯﾌﾟ
+sta2:086	weapon		Sonic Boomerang	ｿﾆｯｸﾌﾞｰﾒﾗﾝ
+sta2:087	weapon		Electric Saucer	ｴﾚｸﾄﾘｯｸｿｰｻｰ
+sta2:088	weapon		Beam Vulcan Pod	ﾋﾞｰﾑﾊﾞﾙｶﾝﾎﾟｯﾄﾞ
+sta2:090	weapon		Bit	ﾋﾞｯﾄ
+sta2:091	weapon		Positron Cannon	ﾎﾟｼﾞﾄﾛﾝｷｬﾉﾝ
+sta2:092	weapon		Mega Graviton	ﾒｶﾞｸﾞﾗﾋﾞﾄﾝ
+sta2:094	weapon		Micro Black Hole	ﾏｲｸﾛﾌﾞﾗｯｸﾎｰﾙ
+sta2:096	weapon		Aura Blade	ｵｰﾗﾌﾞﾚｰﾄﾞ
+sta2:097	weapon		Tail Shoot	ﾃｲﾙｼｭｰﾄ
+sta2:098	weapon		Beam	ﾋﾞｰﾑ
+sta2:101	weapon		Fikkey	ﾌｨｯｸｲｰ
+sta2:102	weapon		Trekkey	ﾄﾚｯｷｲ
+sta2:103	weapon		Dense Bomb	ﾃﾞﾝｽｰﾎﾞﾑ
+sta2:104	weapon		Nail Slash	ﾈｲﾙｽﾗｯｼｭ
+sta2:105	weapon		Doom Beam	ﾄﾞｩｰﾑﾋﾞｰﾑ
+sta2:106	weapon		Gate Vulcan	ｹﾞｰﾄﾊﾞﾙｶﾝ
+sta2:107	weapon		Mels Clutch	ﾒﾙｽｸﾗｯﾁ
+sta2:108	weapon		Mels Act	ﾒﾙｽｱｸﾄ
+sta2:109	weapon		Mels Act	ﾒﾙｽｱｸﾄ
+sta2:110	weapon		Flame Attack	ﾌﾚｰﾑｱﾀｯｸ
+sta2:111	weapon		Cube Missile	ｷｭﾍﾞﾐｻｲﾙ
+sta2:112	weapon		Beast Fire	ﾋﾞｰｽﾄﾌｧｲﾔｰ
+sta2:113	weapon		Beast Fire	ﾋﾞｰｽﾄﾌｧｲﾔｰ
+sta2:114	weapon		Daybreak	ﾃﾞｨﾌﾞﾚｲｸ
+sta2:115	weapon		Sitar Shot	ｼﾀｰﾙｼｮｯﾄ
+sta2:116	weapon		Seed Missile	ｼｰﾄﾞﾐｻｲﾙ
+sta2:117	weapon		Tube Danger	ﾁｭｰﾌﾞﾃﾞﾝｶﾞｰ
+sta2:118	weapon		Mels Clutch	ﾒﾙｽｸﾗｯﾁ
+sta2:119	weapon		Nail Slash	ﾈｲﾙｽﾗｯｼｭ
+sta2:120	weapon		Gestell Missile	ｹﾞｽﾃﾙﾐｻｲﾙ
+sta2:121	weapon		Thruster Beam	ｽﾗｽﾀｰﾋﾞｰﾑ
+sta2:122	weapon		Merry Whip	ﾒﾘｰｳﾞｨｯﾌﾟ
+sta2:123	weapon		Draldeon	ﾄﾞﾗﾙﾃﾞｵﾝ
+sta2:124	weapon		Genetic Geist	ｼﾞｪﾈﾃｨｯｸｶﾞｲｽﾄ
+sta2:125	weapon		Tail Shot	ﾃｲﾙｼｮｯﾄ
+sta2:126	weapon		Gend Sliver	ｼﾞｪﾝﾄﾞｽﾗｲﾊﾞｰ
+sta2:127	weapon		Dux Bomber	ﾀﾞｸｽﾎﾞﾏｰ
+sta2:128	weapon		Preza Bean	ﾌﾟﾚｻﾞﾋﾞｰﾝ
+sta2:129	weapon		Bil Grasher	ﾋﾞﾙｸﾞﾗｯｼｬｰ
+sta2:130	weapon		Bad Bang Chop	ﾊﾞﾄﾞﾊﾞﾝｼｮｯﾌﾟ
+sta2:131	weapon		Abend Schritt	ｱｰﾍﾞﾝｼｭﾘｯﾄ
+sta2:132	weapon		Vanesg Over	ﾊﾞﾈｽｸﾞｵｰﾊﾞｰ
+sta2:133	weapon		Dran Boogie	ﾄﾞﾗﾝﾌﾞｰｼﾞｰ
+sta2:134	weapon		Reverie Bone	ﾚｳﾞｪﾘｰﾎﾞｰﾝ
+sta2:135	weapon		Bulk Dugen	ﾊﾞﾙｸﾄﾞｩｰｹﾞﾝ
+sta2:136	weapon		Fog Guardio	ﾌｫｯｸﾞｶﾞｰﾃﾞｨｵｰ
+sta2:137	weapon		Shrega Raider	ｼｭﾚｶﾞﾚｲﾀﾞｰ
+sta2:138	weapon		Beam Dibel	ﾋﾞｰﾑﾃﾞｨﾍﾞﾙ
+sta2:139	weapon		Broad Birds	ﾌﾞﾛｰﾄﾞﾊﾞｰｽﾞ
+sta2:140	weapon		Missile Overstar	ﾐｻｲﾙｵｰﾊﾞｽﾀｰ
+sta2:141	weapon		Laser Scalpel	ﾚｰｻﾞｰﾒｽ
+sta2:142	weapon		Badreel Gun	ﾊﾞﾄﾞﾘｰﾙｶﾞﾝ
+sta2:143	weapon		Bastride Cannon	ﾊﾞｽﾃﾗｲﾄﾞｷｬﾉﾝ
+sta2:144	weapon		Claw Quaeger	爪[half]ｸｴｰｶﾞｰ[/half]
+sta2:145	weapon		Boomerang Spidol	ﾌﾞｰﾒﾗﾝ[half]ｽﾊﾟｲﾄﾞﾙ[/half]
+sta2:146	weapon		Flame Elfungus	火炎放射[half]ｴﾙﾌｧﾝｶﾞ
+sta2:147	weapon		Punch Greylock	ﾊﾟﾝﾁ[half]ｸﾞﾚｲﾛｯｸ[/half]
+sta2:148	weapon		Bio-Missile	生体ﾐｻｲﾙ[half]ｹﾞﾙﾄｶﾉｰ
+sta2:149	weapon		Scream Il Kry	叫び[half]ｲﾙ･ｸﾗｲ[/half]
+sta2:150	weapon		Missile Il Kry	ﾐｻｲﾙ[half]ｲﾙ･ｸﾗｲ[/half]
+sta2:151	weapon		Scatter Beam	拡散ﾋﾞｰﾑ[half]ﾍﾙｺ[/half]
+sta2:152	weapon		Shock Helco	電撃[half]ﾍﾙｺ[/half]
+sta2:153	weapon		Beam Bonzuu	ﾋﾞｰﾑ[half]ﾎﾞﾝｽﾞｰｳ[/half]
+sta2:154	weapon		Slash Bibrow	切りつけ[half]ﾋﾞﾌﾞﾛｰ[/half]
+sta2:155	weapon		Eidnon Messer	ｱｲﾄﾞﾉﾝﾒｯｻｰ
+sta2:156	weapon		Did Worms	ﾃﾞｨｯﾄﾞｳｧｰﾑｽﾞ
+sta2:157	weapon		Mag Spurn	ﾏｸﾞｽﾊﾟｰﾝ
+sta2:158	weapon		Genetic Geist	ｼﾞｪﾈﾃｨｯｸｶﾞｲｽﾄ
+sta2:159	weapon		Tail Shot	ﾃｲﾙｼｮｯﾄ
+sta2:162	weapon		Halberd Marcus	ﾊﾙﾊﾞｰﾄﾞ[half]ﾏｰｶｽ[/half]
+sta2:163	weapon		Beam Whip	ﾋﾞｰﾑｳｨｯﾌﾟ[half]ﾏｰｶｽ[/half]
+sta2:164	weapon		Earth Slash	ｱｰｽｽﾗｯｼｭ[half]ﾏｰｶｽ[/half]
+sta2:165	weapon		Beam Flobros	ﾋﾞｰﾑ[half]ﾌﾛﾌﾞﾛｽ[/half]
+sta2:166	weapon		Missile Flobros	ﾐｻｲﾙ[half]ﾌﾛﾌﾞﾛｽ[/half]
+sta2:167	weapon		No. 1 Schvers	No.1[half]ｼｭﾊﾞｰｽ[/half]
+sta2:168	weapon		No. 2 Schvers	No.2[half]ｼｭﾊﾞｰｽ[/half]
+sta2:169	weapon		No. 3 Schvers	No.3[half]ｼｭﾊﾞｰｽ[/half]
+sta2:170	weapon		No. 1 Zelbarsh	No.1[half]ｾﾞﾙﾊﾞｰｼｭ[/half]
+sta2:171	weapon		No. 2 Zelbarsh	No.2[half]ｾﾞﾙﾊﾞｰｼｭ[/half]
+sta2:172	weapon		No. 1 Zelbarsh 2	No.1[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
+sta2:173	weapon		No. 2 Zelbarsh 2	No.2[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
+sta2:174	weapon		No. 3 Zelbarsh 2	No.3[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
+sta2:175	weapon		???1 Saya	？？？1[half]ｻﾔ[/half]
+sta2:176	weapon		???2 Saya	？？？2[half]ｻﾔ[/half]

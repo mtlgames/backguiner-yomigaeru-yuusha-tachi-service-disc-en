@@ -1,6 +1,6 @@
 id	box	speaker	en	jp
-010:06fb	talk	モリマサ		いでよ、リゴルズの精鋭達！[wait]
-010:07b8	talk	モリマサ		クッ、今日の所はおとなしく引き下がろう。[n]だが、あの御方の目覚めたときこそ…[n]ライゼツ、キサマの最後と心得よ！[wait]
-010:0875	win6			[half]ステージ [wide]
-010:088f	win6			[/wide]  ターン[wide]
-010:08af	win3			作戦目的：空自基地に出現した敵を撃退せよ！[n]勝利条件：死鬼龍モリマサを倒す[n]敗北条件：味方の全滅
+010:06fb	talk	モリマサ	Come forth, elite of the Rigolz![wait]	いでよ、リゴルズの精鋭達！[wait]
+010:07b8	talk	モリマサ	Grr. For today, I'll withdraw quietly.[n]But when that great one awakens...[n]Raizetsu, know that it will be your end![wait]	クッ、今日の所はおとなしく引き下がろう。[n]だが、あの御方の目覚めたときこそ…[n]ライゼツ、キサマの最後と心得よ！[wait]
+010:0875	win6		Stage	[half]ステージ [wide]
+010:088f	win6		  Turn	[/wide]  ターン[wide]
+010:08af	win3		Objective: Drive off the enemy at the Air Force base![n]Victory: Death Dragon Morimasa is defeated[n]Defeat: All allies destroyed	作戦目的：空自基地に出現した敵を撃退せよ！[n]勝利条件：死鬼龍モリマサを倒す[n]敗北条件：味方の全滅

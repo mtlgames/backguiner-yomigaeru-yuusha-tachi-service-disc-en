@@ -1,114 +1,114 @@
 id	box	speaker	en	jp
-061:02d1	caption			執務室
-061:0461	talk	須田 警視		じゃあ、宮下君と鈴木君。[n]すまんが空港まで、新しい隊長を迎えに行ってくれ。[wait]
-061:04d9	talk	絵里＆舞子		……はい。[wait]
-061:050a	talk	須田 警視		それでは、解散。[wait]
-061:0605	caption	須田 警視		１Ｆ
-061:0656	talk	水樹 慎		ここは…、警備室か。[wait]
-061:06db	talk	警備員		こら、ここに勝手に入ってきちゃいかん！[wait]
-061:077a	talk	水樹 慎		ここには、誰もいないな。[wait]
-061:07fa	talk	水樹 慎		待機任務中だから、外には出られないな。[wait]
-061:08b9	talk	須田 警視		おや、水樹君。[n]よく来てくれたな。[wait]
-061:08fa	talk	水樹 慎		あの…、僕なんかが言うのは生意気かも[n]しれませんが、新隊長の件は急ぎ過ぎでは[n]ないですか？[wait]
-061:095a	talk	水樹 慎		[clear]瀬川隊長が帰ってこないと決まったわけでは[n]ないでしょう。[wait]
-061:09b6	talk	須田 警視		……、君たちの気持ちもわからなくはないが[n]いつまでも隊長不在など、組織として許されんのだ。[wait]
-061:0a2f	talk	水樹 慎		………[wait]
-061:0a58	talk	須田 警視		そんな顔をしてくれるな。[n]私だって、不本意なのだ。[n]それに、瀬川君の救出をあきらめたわけではない。[wait]
-061:0acb	talk	須田 警視		[clear]いや…むしろ、瀬川君のためになる[n]そういう人材を選んだつもりだよ。[n]私のここの責任者としての最後の仕事だ。[wait]
-061:0b55	talk	水樹 慎		はぁ？[wait]
-061:0ba4	talk	水樹 慎		ここには、誰もいないな。[wait]
-061:0c20	talk	水樹 慎		特に部屋でやることもないし、[n]もう少し本部内を廻ってみよう。[wait]
-061:0c8e	talk	水樹 慎		さてと、今日はもうすることはないかな？[n]　
-061:0cbe	choice	水樹 慎		部屋で待機する[n]もう少し本部内を廻ってみる
-061:0d70	talk	水樹 慎		また、リゴルズか！[wait]
-061:0e18	talk	緑川 なつみ		行きましょう、慎！[wait]
-061:0e4a	talk	水樹 慎		わかった！[wait]
-061:0f0e	talk	緑川 なつみ		あ、慎、何か用？　
-061:0f27	choice	緑川 なつみ		話をする[n]やめておく
-061:0f95	talk	緑川 なつみ		ねぇ、慎。[n]瀬川隊長、今頃どうしているのかな…[wait]
-061:0fe2	talk	水樹 慎		そんなの…、俺にだってわからないさ。[wait]
-061:102a	talk	緑川 なつみ		もう、この世にいない…なんてこと…ないよね。[wait]
-061:1076	talk	水樹 慎		何ばかなこと言ってんだよ！[n]そんなことある訳ないじゃんか。[wait]
-061:10cf	talk	水樹 慎		敵のモリマサだって、隊長のことを「大事な体」とか[n]言ってたんだ…[n]きっと、無事に決まってるさ……[wait]
-061:1151	talk	緑川 なつみ		うん……そうだよね。[wait]
-061:11d1	free			[half]苗場 菜々美
-061:11fc	talk	水樹 慎		菜々美さんは、いないみたいだな。[wait]
-061:1264	free			[half]鈴木 舞子
-061:128d	talk	水樹 慎		舞子さんは、いないみたいだな。[wait]
-061:12f3	free			[half]瀬川 巴
-061:131a	talk	水樹 慎		瀬川隊長……、きっと帰ってきますよね。[wait]
-061:1389	talk	水樹 慎		ここは空き部屋だな。[wait]
-061:13da	free			[half]草加 雫
-061:1401	talk	水樹 慎		雫さんは、いないみたいだな。[wait]
-061:1465	free			[half]宮下 絵里
-061:148e	talk	水樹 慎		絵里さんは、いないみたいだな。[wait]
-061:14f4	free			[half]矢代 要
-061:151b	talk	水樹 慎		要さんは、いないみたいだな。[wait]
-061:157f	free			[half]相田 ひびき
-061:15aa	talk	水樹 慎		ひびきさんは、いないみたいだな。[wait]
-061:1637	talk	水樹 慎		ここには、誰もいないな。[wait]
-061:16ae	talk	草加 雫		よお、慎、何か用か？　
-061:16cb	choice	草加 雫		話をする[n]やめておく
-061:170a	talk	草加 雫		ったく、あの神田ってヤローいけすかない奴だな。[n]だいたい、須田警視もどうかしてるぜ。[n]あんなにあっさり俺達を引き渡すなんてよ。[wait]
-061:178e	talk	草加 雫		[clear]しかも、さっさと新隊長だって…[n]そんなの認められるかよ！[n]慎、お前もそう思うだろ。[wait]
-061:1800	talk	水樹 慎		ええ、まぁ…[wait]
-061:182d	talk	草加 雫		とにかく、俺は新しい隊長なんて認めないんだ！[n]なつみにも、新隊長なんて相手にすんなって[n]伝えといてくれよ。[wait]
-061:18df	talk	水樹 慎		ここには、誰もいないな。[wait]
-061:1959	talk	水樹 慎		ここには、誰もいないな。[wait]
-061:19de	talk	苗場 菜々美		あ…慎君、どうしたの？　
-061:19fd	choice	苗場 菜々美		話をする[n]やめておく
-061:1a35	talk	苗場 菜々美		ねえ、慎君どう思う。[n]やっぱり、新隊長って必要なのかな？[wait]
-061:1a8c	talk	水樹 慎		僕は、ひびきさんが当分代理でもいいと[n]思うんですけど。[wait]
-061:1adf	talk	苗場 菜々美		あたしも、最初はそう思っていたんだけど…[n]最近のひびきさん、少し疲れているみたいだから。[wait]
-061:1b56	talk	水樹 慎		隊長代理って、そんなに忙しいんですか。[wait]
-061:1b9a	talk	苗場 菜々美		ううん、そういう事じゃなくて…精神的なもの。[n]やっぱり、特機隊をまとめてリゴルズと戦うのって[n]精神的な負担が大きいんじゃないかなって思うの。[wait]
-061:1c2c	talk	苗場 菜々美		[clear]今までは、その負担を瀬川隊長とひびきさんで[n]分担してきたんじゃないかな…[wait]
-061:1c95	talk	水樹 慎		なるほど…[wait]
-061:1d48	talk	水樹 慎		あれ、小太郎じゃないか。[n]こんなところで、何してるんだ？[wait]
-061:1d9f	talk	小太郎		いやぁ、建物の中をうろついていたら、[n]このオバサンにつかまっちゃってさぁ。[n]調べたいことがあるって言うんで協力してるのさ。[wait]
-061:1e3f	talk	相田 ひびき		小太郎君の体を調査することで、リゴルズの謎が[n]少しでも解きあかされれば…と思ってね。[wait]
-061:1e9a	talk	相田 ひびき		[clear]でも、小太郎君。[n]オバサンじゃなくて、お姉さんよ。[n]大事なことだから間違えないで！[wait]
-061:1f0c	talk	小太郎		はいはい、お・ね・え・さ・ん。[wait]
-061:1f4f	talk	苗場 菜々美		では、身長と体重は計測したので、[n]次はいよいよ、解剖…じゃなくて、精密検査ですね。[wait]
-061:1fc5	talk	相田 ひびき		そうね、じゃあ小太郎君。[n]服を脱いでね。[wait]
-061:20a4	talk	小太郎		ウヒャッヒャヒャヒャッ！[n]くすぐったい、かんべんしてくれよ～[wait]
-061:2152	talk	小太郎		じゃあね、オバサン。[wait]
-061:21b9	talk	相田 ひびき		あっ、ちょっと！[n]オバサンじゃないって言ったでしょ！[n]待ちなさ～い！[wait]
-061:22a5	talk	矢代 要		あっ、いいところに来た！[n]慎君、ちょっとつきあって。[wait]
-061:22f8	talk	水樹 慎		えっ！[wait]
-061:240b	talk	矢代 要		ハッ！[wait]
-061:24ce	talk	矢代 要		うーん、やっぱりダメ…[wait]
-061:2552	talk	水樹 慎		なんなんですか、いきなり！[wait]
-061:258d	talk	矢代 要		ウーン…アノネ…[n]最近、イヤな事が続いているでしょ…[wait]
-061:25e0	talk	水樹 慎		そりゃ、例の神田二佐の件とか、いろいろ…[wait]
-061:2629	talk	矢代 要		だからぁ、慎君を投げ飛ばしたら[n]スカッとするんじゃないかと思って…[wait]
-061:268a	talk	水樹 慎		そんな、しょーもない理由で[n]人を投げ飛ばさないでください！[wait]
-061:276f	talk	整備班長		よぉ、お前が噂の高校生パイロットか。[n]俺達は、今度から特機隊に配属になった[n]腕利きの整備チームだ。[wait]
-061:27d7	talk	整備班長		[clear]シェルの事は俺達に任せてくれ。[n]上の偉いさん達には内緒で改造もしてやるぜ。[wait]
-061:282a	talk	整備班長		[clear]ただし、改造には[c:E]Ｐモジュール[c:F]っていう[n]改造用パーツが必要なんだ。[n]出動したら忘れずに拾ってきてくれよ。[wait]
-061:289c	talk	整備班長		[clear]それと、あいさつ代わりに[c:E]リペアキット[c:F]と[n][c:E]補給キット[c:F]を改造しておいてやったぜ。[n]あとで確認してくれよ。[wait]
-061:2910	talk	整備班長		[clear]それにもう一つ、[c:E]フル・リペア[c:F]っていうパーツが[n]交換武装に追加されている。[wait]
-061:2965	talk	整備班長		[clear]これは通常の修理以外にも、自機が破壊されたときに[n]自動的に修理してくれるスグレモンだ。[n]赤丸付きのおすすめ品だな。[wait]
-061:2a0f	caption			シェル格納庫
-061:2a31	talk	整備班長		よぉ、何をして欲しいんだ？　
-061:2a5d	choice	整備班長		武装の交換[n]機体の改造[n]何もしない
-061:2a9f	caption			シェル格納庫
-061:2ac1	talk	整備班長		[clear]どの機体の武装を交換する？
-061:2af0	unit_choice			キングリード[n]ツグミ[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
-061:2c20	caption			シェル格納庫
-061:2c42	talk	整備班長		[clear]どの機体を改造する？
-061:2c6b	unit_choice			キングリード[n]ツグミ[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
-061:2dc4	talk	水樹 慎		ここには、誰もいないな。[wait]
-061:2e35	talk	整備班長		ほぉ、前回の出動ではＰモジュールを全部[n]回収したのか。[wait]
-061:2e72	talk	整備班長		[clear]えらい！[n]それでこそ俺達も仕事のやりがいがあるってもんだ。[wait]
-061:2eb5	talk	整備班長		[clear]よーし、ごほうびにこのディスクをやろう。[n]えっ中身？中身は警察の広報ポスター用の[n]画像データだ。[wait]
-061:2f35	talk	水樹 慎		そんなのいりませんよ。[n]警察の広報ポスターなんて…[wait]
-061:2f81	talk	整備班長		まあ、これを見てみろ。[n]ディスクの中身をプリントアウトしたもんだ。[wait]
-061:3014	talk	水樹 慎		ええっ！これはいったい…[wait]
-061:3047	talk	整備班長		担当者がなかなか気の利いたやつでな…けど一部に[n]過激なカットがあったもんで、没になっちまった。[n]結局、担当者は網走の派出所にとばされたそうだ。[wait]
-061:30db	talk	整備班長		[clear]だから、これはプレミアもんなんだぜ。[n]それから、ディスクは警備員のおっさんの所に[n]持っていけばモニターに映してくれるぜ。[wait]
-061:319a	talk	整備班長		ほぉ、前回の出動ではＰモジュールを全部[n]回収したのか。[n]よーし、今度はこのディスクをやろう。[wait]
-061:323d	talk	整備班長		[clear]ディスクは警備員のおっさんの所に持っていけば[n]モニターに映してくれるぜ。[wait]
-061:32da	talk	警備員		おや、面白そうなディスクを持っているじゃないか。[n]どれ、モニターに映してやろう。[wait]
-061:3341	poster_head			どれが見たいんだ？[n]　
-061:335d	poster_menu			要のポスター[n]絵里のポスター[n]舞子のポスター[n]雫＆絵里のポスター[n]なつみのポスター[n]響子のポスター[n]やめる
+061:02d1	caption		Office	執務室
+061:0461	talk	須田 警視	Very well. Miyashita-kun, Suzuki-kun, I am sorry, but[n]please go to the airport and meet the new captain.[wait]	じゃあ、宮下君と鈴木君。[n]すまんが空港まで、新しい隊長を迎えに行ってくれ。[wait]
+061:04d9	talk	絵里＆舞子	...Yes, sir.[wait]	……はい。[wait]
+061:050a	talk	須田 警視	That is all. Dismissed.[wait]	それでは、解散。[wait]
+061:0605	caption	須田 警視	1F	１Ｆ
+061:0656	talk	水樹 慎	This is... the Security Room, I guess.[wait]	ここは…、警備室か。[wait]
+061:06db	talk	警備員	Hey! You can't just come waltzing in here![wait]	こら、ここに勝手に入ってきちゃいかん！[wait]
+061:077a	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+061:07fa	talk	水樹 慎	I'm on standby duty, so I can't go outside.[wait]	待機任務中だから、外には出られないな。[wait]
+061:08b9	talk	須田 警視	Ah, Mizuki-kun. I am glad you have come.[wait]	おや、水樹君。[n]よく来てくれたな。[wait]
+061:08fa	talk	水樹 慎	Um... Maybe it's not my place to say this, but aren't[n]you rushing things with the new captain?[wait]	あの…、僕なんかが言うのは生意気かも[n]しれませんが、新隊長の件は急ぎ過ぎでは[n]ないですか？[wait]
+061:095a	talk	水樹 慎	[clear]It's not like we know for sure that Captain[n]Segawa isn't coming back.[wait]	[clear]瀬川隊長が帰ってこないと決まったわけでは[n]ないでしょう。[wait]
+061:09b6	talk	須田 警視	...It is not that I do not understand how you[n]all feel, but an organization cannot be allowed[n]to go without a captain forever.[wait]	……、君たちの気持ちもわからなくはないが[n]いつまでも隊長不在など、組織として許されんのだ。[wait]
+061:0a2f	talk	水樹 慎	...[wait]	………[wait]
+061:0a58	talk	須田 警視	Do not make that face.[n]This is not what I wanted, either. And I have[n]not given up on rescuing Segawa-kun.[wait]	そんな顔をしてくれるな。[n]私だって、不本意なのだ。[n]それに、瀬川君の救出をあきらめたわけではない。[wait]
+061:0acb	talk	須田 警視	[clear]No... In fact, I believe I chose someone who[n]will be of help to Segawa-kun. It is my last[n]task as the person in charge here.[wait]	[clear]いや…むしろ、瀬川君のためになる[n]そういう人材を選んだつもりだよ。[n]私のここの責任者としての最後の仕事だ。[wait]
+061:0b55	talk	水樹 慎	Huh?[wait]	はぁ？[wait]
+061:0ba4	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+061:0c20	talk	水樹 慎	There's nothing much to do in my room.[n]I'll look around headquarters some more.[wait]	特に部屋でやることもないし、[n]もう少し本部内を廻ってみよう。[wait]
+061:0c8e	talk	水樹 慎	Well, I guess I'm done for today...[n]  	さてと、今日はもうすることはないかな？[n]　
+061:0cbe	choice	水樹 慎	Wait in my room[n]Look around headquarters some more	部屋で待機する[n]もう少し本部内を廻ってみる
+061:0d70	talk	水樹 慎	Rigolz again!?[wait]	また、リゴルズか！[wait]
+061:0e18	talk	緑川 なつみ	Let's go, Shin![wait]	行きましょう、慎！[wait]
+061:0e4a	talk	水樹 慎	Right![wait]	わかった！[wait]
+061:0f0e	talk	緑川 なつみ	Oh, Shin. Did you want something?[n]  	あ、慎、何か用？　
+061:0f27	choice	緑川 なつみ	Talk[n]Never mind	話をする[n]やめておく
+061:0f95	talk	緑川 なつみ	Hey, Shin. I wonder what Captain[n]Segawa's doing right now...[wait]	ねぇ、慎。[n]瀬川隊長、今頃どうしているのかな…[wait]
+061:0fe2	talk	水樹 慎	How should I know...?[wait]	そんなの…、俺にだってわからないさ。[wait]
+061:102a	talk	緑川 なつみ	She couldn't be... dead... could she?[wait]	もう、この世にいない…なんてこと…ないよね。[wait]
+061:1076	talk	水樹 慎	Don't talk crazy! Of course she's not![wait]	何ばかなこと言ってんだよ！[n]そんなことある訳ないじゃんか。[wait]
+061:10cf	talk	水樹 慎	Even Morimasa called her body "precious"...[n]She's got to be safe...[wait]	敵のモリマサだって、隊長のことを「大事な体」とか[n]言ってたんだ…[n]きっと、無事に決まってるさ……[wait]
+061:1151	talk	緑川 なつみ	Yeah... You're right.[wait]	うん……そうだよね。[wait]
+061:11d1	free		Nanami Naeba	[half]苗場 菜々美
+061:11fc	talk	水樹 慎	Looks like Nanami-san isn't in.[wait]	菜々美さんは、いないみたいだな。[wait]
+061:1264	free		Maiko Suzuki	[half]鈴木 舞子
+061:128d	talk	水樹 慎	Looks like Maiko-san isn't in.[wait]	舞子さんは、いないみたいだな。[wait]
+061:12f3	free		Tomoe Segawa	[half]瀬川 巴
+061:131a	talk	水樹 慎	Captain Segawa... You are coming back, aren't you?[wait]	瀬川隊長……、きっと帰ってきますよね。[wait]
+061:1389	talk	水樹 慎	This is an empty room.[wait]	ここは空き部屋だな。[wait]
+061:13da	free		Shizuku Kusaka	[half]草加 雫
+061:1401	talk	水樹 慎	Looks like Shizuku-san isn't in.[wait]	雫さんは、いないみたいだな。[wait]
+061:1465	free		Eri Miyashita	[half]宮下 絵里
+061:148e	talk	水樹 慎	Looks like Eri-san isn't in.[wait]	絵里さんは、いないみたいだな。[wait]
+061:14f4	free		Kaname Yashiro	[half]矢代 要
+061:151b	talk	水樹 慎	Looks like Kaname-san isn't in.[wait]	要さんは、いないみたいだな。[wait]
+061:157f	free		Hibiki Aida	[half]相田 ひびき
+061:15aa	talk	水樹 慎	Looks like Hibiki-san isn't in.[wait]	ひびきさんは、いないみたいだな。[wait]
+061:1637	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+061:16ae	talk	草加 雫	Yo, Shin! Need somethin'?[n]  	よお、慎、何か用か？　
+061:16cb	choice	草加 雫	Talk[n]Never mind	話をする[n]やめておく
+061:170a	talk	草加 雫	Man, that Kanda guy gets on my nerves.[n]And what's the matter with Superintendent Suda,[n]anyway? Handin' us over just like that.[wait]	ったく、あの神田ってヤローいけすかない奴だな。[n]だいたい、須田警視もどうかしてるぜ。[n]あんなにあっさり俺達を引き渡すなんてよ。[wait]
+061:178e	talk	草加 雫	[clear]And now they're already stickin' us with a new[n]captain... Like I'm gonna accept that![n]You think so too, don'tcha, Shin?[wait]	[clear]しかも、さっさと新隊長だって…[n]そんなの認められるかよ！[n]慎、お前もそう思うだろ。[wait]
+061:1800	talk	水樹 慎	Yeah, I guess...[wait]	ええ、まぁ…[wait]
+061:182d	talk	草加 雫	Anyway, I ain't acceptin' any new captain![n]Tell Natsumi not to give 'em the time[n]of day, either, okay?[wait]	とにかく、俺は新しい隊長なんて認めないんだ！[n]なつみにも、新隊長なんて相手にすんなって[n]伝えといてくれよ。[wait]
+061:18df	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+061:1959	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+061:19de	talk	苗場 菜々美	Oh... Shin-kun, what's up?[n]  	あ…慎君、どうしたの？　
+061:19fd	choice	苗場 菜々美	Talk[n]Never mind	話をする[n]やめておく
+061:1a35	talk	苗場 菜々美	Say, Shin-kun, what do you think?[n]Do we really need a new captain?[wait]	ねえ、慎君どう思う。[n]やっぱり、新隊長って必要なのかな？[wait]
+061:1a8c	talk	水樹 慎	I think Hibiki-san could just keep filling in for a while.[wait]	僕は、ひびきさんが当分代理でもいいと[n]思うんですけど。[wait]
+061:1adf	talk	苗場 菜々美	I thought so too, at first...[n]But Hibiki-san's seemed a little tired lately.[wait]	あたしも、最初はそう思っていたんだけど…[n]最近のひびきさん、少し疲れているみたいだから。[wait]
+061:1b56	talk	水樹 慎	Is being acting captain that much work?[wait]	隊長代理って、そんなに忙しいんですか。[wait]
+061:1b9a	talk	苗場 菜々美	No, it's not that... It's more the mental side.[n]Leading the Mobile Unit against the Rigolz[n]must be a heavy burden, I think.[wait]	ううん、そういう事じゃなくて…精神的なもの。[n]やっぱり、特機隊をまとめてリゴルズと戦うのって[n]精神的な負担が大きいんじゃないかなって思うの。[wait]
+061:1c2c	talk	苗場 菜々美	[clear]Maybe Captain Segawa and Hibiki-san had[n]been sharing that burden until now...[wait]	[clear]今までは、その負担を瀬川隊長とひびきさんで[n]分担してきたんじゃないかな…[wait]
+061:1c95	talk	水樹 慎	I see...[wait]	なるほど…[wait]
+061:1d48	talk	水樹 慎	Huh? Kotaro, is that you?[n]What are you doing in a place like this?[wait]	あれ、小太郎じゃないか。[n]こんなところで、何してるんだ？[wait]
+061:1d9f	talk	小太郎	Aw, I was just pokin' around the building when[n]this old lady nabbed me. Says there's somethin'[n]she wants to look into, so I'm helpin' her out.[wait]	いやぁ、建物の中をうろついていたら、[n]このオバサンにつかまっちゃってさぁ。[n]調べたいことがあるって言うんで協力してるのさ。[wait]
+061:1e3f	talk	相田 ひびき	I thought that by examining Kotaro-kun's body, we[n]might solve a bit of the mystery of the Rigolz.[wait]	小太郎君の体を調査することで、リゴルズの謎が[n]少しでも解きあかされれば…と思ってね。[wait]
+061:1e9a	talk	相田 ひびき	[clear]But, Kotaro-kun, it's not "old lady." It's "young[n]lady." That's important, so don't get it wrong![wait]	[clear]でも、小太郎君。[n]オバサンじゃなくて、お姉さんよ。[n]大事なことだから間違えないで！[wait]
+061:1f0c	talk	小太郎	Yeah, yeah, y-o-u-n-g l-a-d-y.[wait]	はいはい、お・ね・え・さ・ん。[wait]
+061:1f4f	talk	苗場 菜々美	Well, we've measured his height and weight, so next[n]is the dissection... I mean, the thorough examination.[wait]	では、身長と体重は計測したので、[n]次はいよいよ、解剖…じゃなくて、精密検査ですね。[wait]
+061:1fc5	talk	相田 ひびき	That's right.[n]Now, Kotaro-kun, take off your clothes.[wait]	そうね、じゃあ小太郎君。[n]服を脱いでね。[wait]
+061:20a4	talk	小太郎	Hya ha ha ha ha! That tickles! Cut it out![wait]	ウヒャッヒャヒャヒャッ！[n]くすぐったい、かんべんしてくれよ～[wait]
+061:2152	talk	小太郎	See ya, old lady![wait]	じゃあね、オバサン。[wait]
+061:21b9	talk	相田 ひびき	Hey! I told you, I'm not an old lady! Come back heeere![wait]	あっ、ちょっと！[n]オバサンじゃないって言ったでしょ！[n]待ちなさ～い！[wait]
+061:22a5	talk	矢代 要	Oh, perfect timing![n]Shin-kun, come keep me company for a sec.[wait]	あっ、いいところに来た！[n]慎君、ちょっとつきあって。[wait]
+061:22f8	talk	水樹 慎	Huh!?[wait]	えっ！[wait]
+061:240b	talk	矢代 要	Hah![wait]	ハッ！[wait]
+061:24ce	talk	矢代 要	Hmm... No, it's no good...[wait]	うーん、やっぱりダメ…[wait]
+061:2552	talk	水樹 慎	What was that for, all of a sudden!?[wait]	なんなんですか、いきなり！[wait]
+061:258d	talk	矢代 要	Hmm... Well, y'see... So many nasty things[n]have been happening lately...[wait]	ウーン…アノネ…[n]最近、イヤな事が続いているでしょ…[wait]
+061:25e0	talk	水樹 慎	Well, sure, there's that business with[n]Colonel Kanda and all...[wait]	そりゃ、例の神田二佐の件とか、いろいろ…[wait]
+061:2629	talk	矢代 要	So I thought, if I threw you across the room,[n]Shin-kun, maybe I'd feel better...[wait]	だからぁ、慎君を投げ飛ばしたら[n]スカッとするんじゃないかと思って…[wait]
+061:268a	talk	水樹 慎	Please don't throw people around for a[n]dumb reason like that![wait]	そんな、しょーもない理由で[n]人を投げ飛ばさないでください！[wait]
+061:276f	talk	整備班長	Yo, so you're the high school pilot everybody's[n]talkin' about. We're the crack maintenance team[n]that just got assigned to the Mobile Unit.[wait]	よぉ、お前が噂の高校生パイロットか。[n]俺達は、今度から特機隊に配属になった[n]腕利きの整備チームだ。[wait]
+061:27d7	talk	整備班長	[clear]Leave the Shells to us. We'll even upgrade 'em for[n]you, on the quiet from the big shots upstairs.[wait]	[clear]シェルの事は俺達に任せてくれ。[n]上の偉いさん達には内緒で改造もしてやるぜ。[wait]
+061:282a	talk	整備班長	[clear]But upgrades take special parts called[n][c:E]P-Modules[c:F]. When you move out, don't[n]forget to pick 'em up for us.[wait]	[clear]ただし、改造には[c:E]Ｐモジュール[c:F]っていう[n]改造用パーツが必要なんだ。[n]出動したら忘れずに拾ってきてくれよ。[wait]
+061:289c	talk	整備班長	[clear]And by way of sayin' hello, we've souped up your[n][c:E]Repair Kit[c:F] and [c:E]Supply Kit[c:F]. Check 'em out later.[wait]	[clear]それと、あいさつ代わりに[c:E]リペアキット[c:F]と[n][c:E]補給キット[c:F]を改造しておいてやったぜ。[n]あとで確認してくれよ。[wait]
+061:2910	talk	整備班長	[clear]One more thing. A part called [c:E]Full Repair[c:F] has[n]been added to your swappable gear.[wait]	[clear]それにもう一つ、[c:E]フル・リペア[c:F]っていうパーツが[n]交換武装に追加されている。[wait]
+061:2965	talk	整備班長	[clear]Besides normal repairs, this beauty fixes[n]your machine automatically when it gets[n]destroyed. I highly recommend it.[wait]	[clear]これは通常の修理以外にも、自機が破壊されたときに[n]自動的に修理してくれるスグレモンだ。[n]赤丸付きのおすすめ品だな。[wait]
+061:2a0f	caption		Shell Hangar	シェル格納庫
+061:2a31	talk	整備班長	Yo, what do you need?  	よぉ、何をして欲しいんだ？　
+061:2a5d	choice	整備班長	Swap weapons[n]Upgrade a machine[n]Nothing	武装の交換[n]機体の改造[n]何もしない
+061:2a9f	caption		Shell Hangar	シェル格納庫
+061:2ac1	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
+061:2af0	unit_choice		Kinglead[n]Tsugumi[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
+061:2c20	caption		Shell Hangar	シェル格納庫
+061:2c42	talk	整備班長	[clear]Which machine do you want to upgrade?	[clear]どの機体を改造する？
+061:2c6b	unit_choice		Kinglead[n]Tsugumi[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
+061:2dc4	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
+061:2e35	talk	整備班長	Well, well! You picked up every last[n]P-Module on that last run?[wait]	ほぉ、前回の出動ではＰモジュールを全部[n]回収したのか。[wait]
+061:2e72	talk	整備班長	[clear]Attaboy! That's what makes our job worth doin'.[wait]	[clear]えらい！[n]それでこそ俺達も仕事のやりがいがあるってもんだ。[wait]
+061:2eb5	talk	整備班長	[clear]Okay, here's your reward: this disk. Huh? What's[n]on it? Image data for police publicity posters.[wait]	[clear]よーし、ごほうびにこのディスクをやろう。[n]えっ中身？中身は警察の広報ポスター用の[n]画像データだ。[wait]
+061:2f35	talk	水樹 慎	I don't need that.[n]Who wants police publicity posters...?[wait]	そんなのいりませんよ。[n]警察の広報ポスターなんて…[wait]
+061:2f81	talk	整備班長	Now, now, take a look at this.[n]It's a printout of what's on the disk.[wait]	まあ、これを見てみろ。[n]ディスクの中身をプリントアウトしたもんだ。[wait]
+061:3014	talk	水樹 慎	Whoa! What the heck is this...?[wait]	ええっ！これはいったい…[wait]
+061:3047	talk	整備班長	The guy in charge had real good taste, see...[n]But some of the shots were a bit too racy,[n]so the whole thing got scrapped.[wait][clear]I hear he got shipped off to a police box[n]way up north in Abashiri.[wait]	担当者がなかなか気の利いたやつでな…けど一部に[n]過激なカットがあったもんで、没になっちまった。[n]結局、担当者は網走の派出所にとばされたそうだ。[wait]
+061:30db	talk	整備班長	[clear]So these are collector's items.[n]Oh, and take the disk to the old guy at security,[n]and he'll put 'em up on his monitor for you.[wait]	[clear]だから、これはプレミアもんなんだぜ。[n]それから、ディスクは警備員のおっさんの所に[n]持っていけばモニターに映してくれるぜ。[wait]
+061:319a	talk	整備班長	Well, well! You picked up every last P-Module on that[n]last run? Okay, this time I'll give you this disk.[wait]	ほぉ、前回の出動ではＰモジュールを全部[n]回収したのか。[n]よーし、今度はこのディスクをやろう。[wait]
+061:323d	talk	整備班長	[clear]Take it to the old guy at security, and he'll[n]put it up on his monitor for you.[wait]	[clear]ディスクは警備員のおっさんの所に持っていけば[n]モニターに映してくれるぜ。[wait]
+061:32da	talk	警備員	Oho, that's an interesting disk you've got there.[n]Let's see, I'll put it up on the monitor.[wait]	おや、面白そうなディスクを持っているじゃないか。[n]どれ、モニターに映してやろう。[wait]
+061:3341	poster_head		Which one'll it be?[n]  	どれが見たいんだ？[n]　
+061:335d	poster_menu		Kaname[n]Eri[n]Maiko[n]Shizuku & Eri[n]Natsumi[n]Kyoko[n]Never mind	要のポスター[n]絵里のポスター[n]舞子のポスター[n]雫＆絵里のポスター[n]なつみのポスター[n]響子のポスター[n]やめる
