@@ -1,8 +1,10 @@
-"""Unpack the original disc with dumpsxiso into work/disc/ (tree/ and layout.xml), once.
+"""Unpack the original disc with dumpsxiso into work/disc/ (tree/ and layout.xml), once; pack() rebuilds an image.
 
     python -X utf8 tools/disc.py
 """
 import subprocess
+import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +38,37 @@ def tree() -> Path:
             raise RuntimeError(f"dumpsxiso failed:\n{r.stdout[-1500:]}{r.stderr[-500:]}")
         (ROOT / part).replace(done)
     return out / "tree"
+
+
+def pack(files: dict[str, bytes], image: Path) -> None:
+    """Write image (.bin) and its .cue: the original disc with `files` ({"DATA/TALK.BPE": bytes}) replaced.
+
+    The unpacked tree is never touched: replaced files go to a temporary folder that the layout names one by one.
+    """
+    source = tree()
+    image.parent.mkdir(parents=True, exist_ok=True)
+    layout = ET.parse(source.parent / "layout.xml")
+    root = layout.getroot().find("track/directory_tree")
+    with tempfile.TemporaryDirectory(prefix="pack_", dir=ROOT / "work") as tmp:
+        root.set("source", "../disc/tree")
+        layout.getroot().find("track/license").set("file", "../disc/tree/license_data.dat")
+        for n, (path, data) in enumerate(files.items()):
+            *dirs, name = path.split("/")
+            node = root
+            for d in dirs:
+                node = node.find(f"dir[@name='{d}']") if node is not None else None
+            node = node.find(f"file[@name='{name}']") if node is not None else None
+            if node is None:
+                raise KeyError(f"the disc has no file {path}")
+            new = Path(tmp) / f"{n:03d}.bin"
+            new.write_bytes(data)
+            node.set("source", new.as_posix())
+        xml = Path(tmp) / "layout.xml"
+        layout.write(xml, encoding="utf-8")
+        r = subprocess.run([str(tool("mkpsxiso")), "-y", "-o", str(image), "-c", str(image.with_suffix(".cue")), str(xml)],
+                           cwd=ROOT, capture_output=True, text=True, errors="replace")
+        if r.returncode:
+            raise RuntimeError(f"mkpsxiso failed:\n{r.stdout[-1500:]}{r.stderr[-500:]}")
 
 
 if __name__ == "__main__":

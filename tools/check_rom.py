@@ -9,6 +9,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def sha1(path: Path) -> str:
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha1").hexdigest()
+
+
 def check(listing=ROOT / "rom.sha1"):
     for line in listing.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
@@ -17,8 +22,7 @@ def check(listing=ROOT / "rom.sha1"):
         path = ROOT / name.strip().lstrip("*")
         if not path.is_file():
             sys.exit(f"missing {name.strip()}: copy your dump there (see README)")
-        with open(path, "rb") as f:
-            got = hashlib.file_digest(f, "sha1").hexdigest()
+        got = sha1(path)
         if got != want.lower():
             sys.exit(f"{name.strip()}: SHA-1 {got}, expected {want}. Wrong revision, a header, or already patched?")
 

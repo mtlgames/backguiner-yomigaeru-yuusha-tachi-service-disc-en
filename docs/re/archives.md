@@ -14,7 +14,15 @@ repo. `tools/portmap.py` finds where any prequel address lies here.
   the English executable has to work with the `DATA/` of the other patched discs and the other way round: buffer
   sizes, text codes, archive layout (D11). Tables of the disc check: `debug.md`.
 - `tools/disc.py` unpacks the disc to `work/disc/tree`.
-- No padding file here: whether files can grow is phase 3's matter (on the prequel's discs they can, tested there).
+- No padding file here, and none is needed: files may grow (next section).
+
+## Rebuilding the disc - verified (`tests/test_identity_disc.py`)
+`disc.pack()` runs `mkpsxiso` on the unpacked tree; with no edits the image equals the dump. **Files may grow and move:** the
+game opens every file by name. `tools/debug/grown.py` writes a disc whose executable is 0x4000 bytes longer, so that all other
+files sit at new sectors, with every entry of `TALK.BPE` and `EV_ACT1/` at a new offset. 16 scenes on it (2026-12-23: title,
+opening, digest, introductions, story, battle, `mov36`) all started and showed the original's pictures; the title and the
+battles differ only by the moment of the shot. Voice and battle-movie reads followed too: the start sectors the game keeps
+(`CV` files at 8006F430 + 4 * number, `BTL.STR` at 800818B4) were the new ones. Sound itself was not listened to.
 
 | File | Holds |
 |---|---|
@@ -31,8 +39,9 @@ No other file has text: every entry of `DATA/` was unpacked and searched for kan
 
 ## Archive and compression - verified
 As in the prequel: `u32 count, u32 file size, count * (u32 offset, u32 size)`; `FACE.BPE` with an id in front; `WALL1`
-entries 0-58 are archives themselves. `BPEver@` byte-pair blocks: all blocks expand to the size in their header, and
-`bpe.compress()` gives back every one byte for byte (run over all archives, 2026-12-23; the test comes with phase 3).
+entries 0-58 are archives themselves. Entries start at multiples of 0x800, or of 4 in `EV_ACT1/` and eight files of `DATA/`
+(`SMALL` in `tests/test_identity.py`). `BPEver@` byte-pair blocks: all 1398 expand to the size in their header, and
+`bpe.compress()` gives back every one byte for byte, as `bpe.pack()` does the 54 archives (`tests/test_identity.py`).
 `TALK.BPE` has 127 entries, the most its table read can hold.
 
 ## Memory - verified by reading the code

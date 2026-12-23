@@ -7,6 +7,7 @@ compress() and pack() give back the original files byte for byte (tests/test_ide
 """
 import struct
 import sys
+from collections import Counter
 from pathlib import Path
 
 MAGIC = b"BPEver"
@@ -58,15 +59,14 @@ def decompress(data: bytes) -> bytes:
                 c += 1
         size = data[p] | data[p + 1] << 8
         p += 2
-        for b in data[p:p + size]:
-            stack = [b]
-            while stack:
-                x = stack.pop()
-                if left[x] == x:
-                    out.append(x)
-                else:
-                    stack.append(right[x])
-                    stack.append(left[x])
+        whole = {}  # what each byte value stands for
+
+        def expand(x):
+            if x not in whole:
+                whole[x] = bytes((x,)) if left[x] == x else expand(left[x]) + expand(right[x])
+            return whole[x]
+
+        out += b"".join(map(expand, data[p:p + size]))
         p += size
     if len(out) != usize:
         raise ValueError(f"expanded to {len(out)}, header says {usize}")
@@ -107,38 +107,45 @@ def _pair_table(left: list[int], right: list[int]) -> bytes:
 
 
 def _pack_block(src: bytes) -> bytes:
-    first, second, count = [0] * HASH, [0] * HASH, [0] * HASH
+    # Gage probes his hash table on every access. A count never falls back to 0, so a pair keeps the slot it took first:
+    # a dict remembers it.
+    count = bytearray(HASH)
+    slots: dict[tuple[int, int], int] = {}
+    pairs: dict[int, tuple[int, int]] = {}
+    top = 0  # no count is higher
 
-    def slot(a, b):
-        i = (a ^ (b << 5)) & (HASH - 1)
-        while count[i] and (first[i] != a or second[i] != b):
-            i = (i + 1) & (HASH - 1)
-        first[i], second[i] = a, b
-        return i
-
-    def more(a, b):
-        i = slot(a, b)
-        if count[i] < 255:
-            count[i] += 1
+    def more(a, b, n=1):
+        nonlocal top
+        i = slots.get((a, b))
+        if i is None:
+            i = (a ^ (b << 5)) & (HASH - 1)
+            while count[i]:
+                i = (i + 1) & (HASH - 1)
+            slots[a, b] = i
+            pairs[i] = a, b
+        count[i] = now = min(255, count[i] + n)
+        if now > top:
+            top = now
 
     def fewer(a, b):
-        i = slot(a, b)
-        if count[i] > 1:
+        i = slots.get((a, b))
+        if i is not None and count[i] > 1:
             count[i] -= 1
 
-    for a, b in zip(src, src[1:]):
-        more(a, b)
+    for (a, b), n in Counter(zip(src, src[1:])).items():  # in the order of first appearance, which decides the slots
+        more(a, b, n)
     used = set(src)
     left, right = list(range(256)), [0] * 256
     buf = src
     for code in range(255, -1, -1):
         if code in used:
             continue
-        best = max(count)
-        if best < THRESHOLD:
+        while top >= THRESHOLD and top not in count:
+            top -= 1
+        if top < THRESHOLD:
             break
-        i = count.index(best)
-        a, b = first[i], second[i]
+        i = count.index(top)
+        a, b = pairs[i]
         pair = bytes((a, b))
         out = bytearray()
         r, hit = 0, buf.find(pair)
@@ -155,7 +162,7 @@ def _pack_block(src: bytes) -> bytes:
             hit = buf.find(pair, r)
         buf = bytes(out + buf[r:])
         left[code], right[code] = a, b
-        count[slot(a, b)] = 1
+        count[i] = 1
     return _pair_table(left, right) + struct.pack("<H", len(buf)) + buf
 
 
