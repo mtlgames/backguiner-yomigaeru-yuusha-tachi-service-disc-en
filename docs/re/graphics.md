@@ -34,8 +34,15 @@ the disc is phase 7 (`tools/pictures.py` is still the prequel's). The cards of `
 measured on the decoded movie. They stand on moving pictures, so only the strokes of the Japanese are filled, row by row from the
 pixels beside them (`_jp.png` = strokes). The logo's strokes are the outline of `WALL1` 95, which stands on the same pixels; its
 English has an alpha channel. `tools/phase6.py` fails when orange of the Japanese logo lasts outside strokes and English. The staff
-cards have no such test (white can also be the drawing); they were looked at on the preview `work/gfx/movie_cards.png`. The engine
-must fill and blend the same way as `movtext.shown()`.
+cards have no such test (white can also be the drawing); they were looked at on the preview `work/gfx/movie_cards.png`.
+
+The logo's fades (frames 221-250 and 304-339, straight lines; `movtext.py --measure` prints measured/used strength): the logo is too
+large to fill while the English is faint, the ship behind it would be torn into streaks. There it is taken out of the mixture:
+`(frame - k * logo) / (1 - k)` on the pixels of `WALL1` 95, k = strength. `logo` is the logo **as the movie shows it**, the mean of
+the frames at full strength (`movtext.look()`; 11665 pixels): `WALL1` 95 itself has other levels and leaves coloured outlines.
+From k = 0.35 to 0.65 this blends over to the fill (`UNMIX`), as noise grows with 1 / (1 - k). `phase6.py` tests every frame of
+the fades for torn picture and Japanese left. The staff's thin lettering is filled in its fades too. The engine must do the same
+as `movtext.shown()`, with `behind()` for the picture under the English; `look()` is made when the build runs, never committed.
 
 Already English in the digest pictures: POLICE, WILD WIND, the HUD print of the cockpits. A framed picture on the wall of `EV01A` 4 has
 scribbles for a signature: scenery, not text.

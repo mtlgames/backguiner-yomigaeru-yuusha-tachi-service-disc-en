@@ -195,6 +195,18 @@ The tables start from the Kakusei-hen repo's `glossary.md` (D10), so all discs r
 | ガルバン様 | mighty Galvan | | Shizuku boasting | |
 | ミカガミ | Mikagami | | Nanami's Shell | |
 | カランボン | Carambon | | demon of stage 5 | |
+| クエーガー / ｸｴｰｶﾞｰ | Quaeger | | | |
+| スパイドル / ｽﾊﾟｲﾄﾞﾙ | Spidol | | | |
+| エルファンガス / ｴﾙﾌｧﾝｶﾞ | Elfungus | | the weapon list cuts the Japanese off | |
+| グレイロック / ｸﾞﾚｲﾛｯｸ | Greylock | | | |
+| イル・クライ / ｲﾙ･ｸﾗｲ | Il Kry | | | |
+| ヘルコ / ﾍﾙｺ | Helco | | | |
+| ボンズーウ / ﾎﾞﾝｽﾞｰｳ | Bonzuu | | | |
+| ビブロー / ﾋﾞﾌﾞﾛｰ | Bibrow | | | |
+| マーカス / ﾏｰｶｽ | Marcus | | "Beam Whip" and "Earth Slash" leave it out | |
+| フロブロス / ﾌﾛﾌﾞﾛｽ | Flobros | | | |
+| シュバース / ｼｭﾊﾞｰｽ | Schvers | | | |
+| ゼルバーシュ / ｾﾞﾙﾊﾞｰｼｭ | Zelbarsh | | | |
 | サイコウェーブ / ｻｲｺｳｪｰﾌﾞ | Psychowave | | | |
 | リペアモジュール / ﾘﾍﾟｱﾓｼﾞｭｰﾙ | Repair Module | | | |
 | リペアキット / ﾘﾍﾟｱｷｯﾄ | Repair Kit | | | |
@@ -227,5 +239,5 @@ Only in this disc's opening (`MOV036`), in Japanese; the readings are guesses: �
 国井稔 Minoru Kunii.
 
 ## Weapons named after the machine that carries them (`script/status.tsv`, `sta2:140`-`169`)
-The owner's name stays (Scream Il Kry, Beam Flobros) unless it would read as the object of a verb or as a person, or the box is
-too narrow: then the weapon stands alone (Shock, Slash, Halberd, Scatter Beam, Beam Whip, Earth Slash, Bio-Missile).
+The owner goes first (Il Kry Scream, Flobros Beam, Schvers No. 1), so its name never reads as the object of a verb. If the box is too
+narrow for both, the weapon stands alone (Beam Whip, Earth Slash, Bio-Missile). Same wording as in the Hishou-hen repo (D11).

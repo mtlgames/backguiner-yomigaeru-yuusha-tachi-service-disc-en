@@ -9,7 +9,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
   disc yet**: titles, logos, chapter cards and staff cards still show Japanese in the build. Reviews: 7 batches and 20 chapters, nothing Critical
   or Important open; Minors in `docs/polish.md`. A chapter whose text changes needs `python -X utf8 tools/story_review.py` again
   (`phase6.py` names it). The review of the phase found the opening's logo card faulty (Japanese left, black fringe): fixed
-  2026-12-23, with a test in `phase6.py`; its Minors are applied or in `docs/polish.md`.
+  2026-12-23, with a test in `phase6.py`; its Minors are applied or in `docs/polish.md`. The second review found the ship behind that logo
+  torn in the fades: fixed 2026-12-23 (the fades were longer than noted; the faint logo is now taken out, not filled over), tested on every
+  frame of the fades; its three Minors are applied.
 - **Phase 5:** the prequel's engine runs here (`docs/re/engine.md`). On the marker disc every scene and string was toured: 5526 of 5526
   strings show their id, no Japanese is drawn, every box is measured (`docs/boxes.tsv`). Windows widened: list in `engine.md`.
   A trial with the prequel's English on the 2432 strings with the same Japanese built and looked right in 32 scenes (not kept).
@@ -26,11 +28,13 @@ Updated at the end of every session. Keep it to what the next session needs; his
   1. Pictures: adapt `tools/pictures.py` (still the prequel's, not called by `build.py`) to this disc: `WALL1` 89, 94, 95, `WALL2` 0-28, `WALL3` 0 and 59,
      `EV12A` 1. The composed ones (publisher, upgrades, Galderant: `COMPOSED` in `tools/redraw.py`) keep the disc's palette.
   2. Subtitles over the full-screen stills of the digest and the introductions, timed by the frame counter 800818A8 (`docs/re/voices.md`).
-  3. The opening `MOV036`: 12 cards (`movies/cards.tsv`, drawn by `tools/movtext.py`), filled into the moving picture (D18) as `movtext.shown()` does; the logo card has an alpha channel. The prequel's
+  3. The opening `MOV036`: 12 cards (`movies/cards.tsv`, drawn by `tools/movtext.py`), filled into the moving picture (D18) as `movtext.shown()` does; the logo card has an alpha channel, and in its fades the Japanese is taken out
+     instead (`movtext.behind()`, needs a third picture, `look()`: `docs/re/graphics.md`). The prequel's
      `movies.asm` and `tools/moviedata.py` have its movie engine; they are not copied here.
   4. A one-command check that also looks for writes outside the allowed ranges (`romdiff.py`), set as phase 7's `check`.
   Briefs for phase 8 (`visual-qa-brief.md`, `playtester-brief.md`): take the prequel's and adapt them.
-- **For the Hishou-hen repo:** its pilot page still cuts the "g" of "Shooting"; `engine.asm` 8003CA98 here has the fix. Names of part two are in our
+- **For the Hishou-hen repo:** take over our English of `exe:012368`, `exe:014740` and `exe:014824` (same Japanese, reviewed here); the weapon names
+  `sta2:144`-`176` are that repo's wording since 2026-12-23, so compare them again if it changes them (D11). Its pilot page still cuts the "g" of "Shooting"; `engine.asm` 8003CA98 here has the fix. Names of part two are in our
   `glossary.md` (D16).
 - **Keep in every build:** the instructions `warp.lua` patches, and its RAM left alone (`docs/re/debug.md`).
 - **Limits of the survey:** the `DATA/` pictures were looked at in Hishou-hen's repo, not again here (same files). Very small lettering

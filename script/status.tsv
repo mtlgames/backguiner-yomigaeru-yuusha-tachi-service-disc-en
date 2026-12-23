@@ -288,34 +288,34 @@ sta2:140	weapon		Missile Overstar	ﾐｻｲﾙｵｰﾊﾞｽﾀｰ
 sta2:141	weapon		Laser Scalpel	ﾚｰｻﾞｰﾒｽ
 sta2:142	weapon		Badreel Gun	ﾊﾞﾄﾞﾘｰﾙｶﾞﾝ
 sta2:143	weapon		Bastride Cannon	ﾊﾞｽﾃﾗｲﾄﾞｷｬﾉﾝ
-sta2:144	weapon		Claw Quaeger	爪[half]ｸｴｰｶﾞｰ[/half]
-sta2:145	weapon		Boomerang Spidol	ﾌﾞｰﾒﾗﾝ[half]ｽﾊﾟｲﾄﾞﾙ[/half]
-sta2:146	weapon		Flame Elfungus	火炎放射[half]ｴﾙﾌｧﾝｶﾞ
-sta2:147	weapon		Punch Greylock	ﾊﾟﾝﾁ[half]ｸﾞﾚｲﾛｯｸ[/half]
+sta2:144	weapon		Quaeger Claw	爪[half]ｸｴｰｶﾞｰ[/half]
+sta2:145	weapon		Spidol Boomerang	ﾌﾞｰﾒﾗﾝ[half]ｽﾊﾟｲﾄﾞﾙ[/half]
+sta2:146	weapon		Elfungus Flame	火炎放射[half]ｴﾙﾌｧﾝｶﾞ
+sta2:147	weapon		Greylock Punch	ﾊﾟﾝﾁ[half]ｸﾞﾚｲﾛｯｸ[/half]
 sta2:148	weapon		Bio-Missile	生体ﾐｻｲﾙ[half]ｹﾞﾙﾄｶﾉｰ
-sta2:149	weapon		Scream Il Kry	叫び[half]ｲﾙ･ｸﾗｲ[/half]
-sta2:150	weapon		Missile Il Kry	ﾐｻｲﾙ[half]ｲﾙ･ｸﾗｲ[/half]
-sta2:151	weapon		Scatter Beam	拡散ﾋﾞｰﾑ[half]ﾍﾙｺ[/half]
-sta2:152	weapon		Shock	電撃[half]ﾍﾙｺ[/half]
-sta2:153	weapon		Beam Bonzuu	ﾋﾞｰﾑ[half]ﾎﾞﾝｽﾞｰｳ[/half]
-sta2:154	weapon		Slash	切りつけ[half]ﾋﾞﾌﾞﾛｰ[/half]
-sta2:155	weapon		Eidnon Messer	ｱｲﾄﾞﾉﾝﾒｯｻｰ
+sta2:149	weapon		Il Kry Scream	叫び[half]ｲﾙ･ｸﾗｲ[/half]
+sta2:150	weapon		Il Kry Missile	ﾐｻｲﾙ[half]ｲﾙ･ｸﾗｲ[/half]
+sta2:151	weapon		Helco Beam Spray	拡散ﾋﾞｰﾑ[half]ﾍﾙｺ[/half]
+sta2:152	weapon		Helco Shock	電撃[half]ﾍﾙｺ[/half]
+sta2:153	weapon		Bonzuu Beam	ﾋﾞｰﾑ[half]ﾎﾞﾝｽﾞｰｳ[/half]
+sta2:154	weapon		Bibrow Slash	切りつけ[half]ﾋﾞﾌﾞﾛｰ[/half]
+sta2:155	weapon		Idnon Messer	ｱｲﾄﾞﾉﾝﾒｯｻｰ
 sta2:156	weapon		Did Worms	ﾃﾞｨｯﾄﾞｳｧｰﾑｽﾞ
-sta2:157	weapon		Mag Spurn	ﾏｸﾞｽﾊﾟｰﾝ
+sta2:157	weapon		Mag Spawn	ﾏｸﾞｽﾊﾟｰﾝ
 sta2:158	weapon		Genetic Geist	ｼﾞｪﾈﾃｨｯｸｶﾞｲｽﾄ
 sta2:159	weapon		Tail Shot	ﾃｲﾙｼｮｯﾄ
-sta2:162	weapon		Halberd	ﾊﾙﾊﾞｰﾄﾞ[half]ﾏｰｶｽ[/half]
+sta2:162	weapon		Marcus Halberd	ﾊﾙﾊﾞｰﾄﾞ[half]ﾏｰｶｽ[/half]
 sta2:163	weapon		Beam Whip	ﾋﾞｰﾑｳｨｯﾌﾟ[half]ﾏｰｶｽ[/half]
 sta2:164	weapon		Earth Slash	ｱｰｽｽﾗｯｼｭ[half]ﾏｰｶｽ[/half]
-sta2:165	weapon		Beam Flobros	ﾋﾞｰﾑ[half]ﾌﾛﾌﾞﾛｽ[/half]
-sta2:166	weapon		Missile Flobros	ﾐｻｲﾙ[half]ﾌﾛﾌﾞﾛｽ[/half]
-sta2:167	weapon		No. 1 Schvers	No.1[half]ｼｭﾊﾞｰｽ[/half]
-sta2:168	weapon		No. 2 Schvers	No.2[half]ｼｭﾊﾞｰｽ[/half]
-sta2:169	weapon		No. 3 Schvers	No.3[half]ｼｭﾊﾞｰｽ[/half]
-sta2:170	weapon		No. 1 Zelbarsh	No.1[half]ｾﾞﾙﾊﾞｰｼｭ[/half]
-sta2:171	weapon		No. 2 Zelbarsh	No.2[half]ｾﾞﾙﾊﾞｰｼｭ[/half]
-sta2:172	weapon		No. 1 Zelbarsh 2	No.1[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
-sta2:173	weapon		No. 2 Zelbarsh 2	No.2[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
-sta2:174	weapon		No. 3 Zelbarsh 2	No.3[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
-sta2:175	weapon		???1 Saya	？？？1[half]ｻﾔ[/half]
-sta2:176	weapon		???2 Saya	？？？2[half]ｻﾔ[/half]
+sta2:165	weapon		Flobros Beam	ﾋﾞｰﾑ[half]ﾌﾛﾌﾞﾛｽ[/half]
+sta2:166	weapon		Flobros Missile	ﾐｻｲﾙ[half]ﾌﾛﾌﾞﾛｽ[/half]
+sta2:167	weapon		Schvers No. 1	No.1[half]ｼｭﾊﾞｰｽ[/half]
+sta2:168	weapon		Schvers No. 2	No.2[half]ｼｭﾊﾞｰｽ[/half]
+sta2:169	weapon		Schvers No. 3	No.3[half]ｼｭﾊﾞｰｽ[/half]
+sta2:170	weapon		Zelbarsh No. 1	No.1[half]ｾﾞﾙﾊﾞｰｼｭ[/half]
+sta2:171	weapon		Zelbarsh No. 2	No.2[half]ｾﾞﾙﾊﾞｰｼｭ[/half]
+sta2:172	weapon		Zelbarsh 2 No. 1	No.1[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
+sta2:173	weapon		Zelbarsh 2 No. 2	No.2[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
+sta2:174	weapon		Zelbarsh 2 No. 3	No.3[half]ｾﾞﾙﾊﾞｰｼｭ2[/half]
+sta2:175	weapon		Saya ??? 1	？？？1[half]ｻﾔ[/half]
+sta2:176	weapon		Saya ??? 2	？？？2[half]ｻﾔ[/half]

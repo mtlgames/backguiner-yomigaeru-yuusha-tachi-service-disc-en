@@ -57,7 +57,8 @@ def pictures() -> list[str]:
 
 def cards() -> list[str]:
     """Movie cards whose lettering or strokes to fill are missing or older than movies/cards.tsv and tools/movtext.py (cards()
-    checks the frame numbers), and the logo card if Japanese shows past the strokes and the English."""
+    checks the frame numbers), and the logo card if Japanese shows past the strokes and the English, or if a frame of its
+    fades still has the Japanese or a torn picture (filling there tore 590 to 6700 pixels; now it is 21 at most)."""
     bad, film = [], movtext.decode("MOV036")
     for r in movtext.cards():
         ink, jp = movtext.path(r), movtext.path(r, "_jp")
@@ -67,8 +68,12 @@ def cards() -> list[str]:
         hidden = np.asarray(Image.open(jp).convert("L")) > 0
         if (hidden != movtext.strokes(r, film)).any():
             bad.append(f"{r['id']} (_jp)")
-        if r["layout"] == "logo" and (n := movtext.left(r, film, hidden)):
+        if r["layout"] != "logo":
+            continue
+        if n := movtext.left(r, film, hidden):
             bad.append(f"{r['id']} ({n} pixels of the Japanese left)")
+        if frames := [str(n) for n, japanese, torn in movtext.fades(r, film, hidden) if abs(japanese) > 0.06 or torn > 100]:
+            bad.append(f"{r['id']} (picture torn or Japanese left in the fades: frames {' '.join(frames)})")
     return bad
 
 
