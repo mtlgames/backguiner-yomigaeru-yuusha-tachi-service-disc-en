@@ -12,7 +12,27 @@ saves load. The executable is Hishou-hen's, so all of this holds there too. `TAL
 | `tools/debug/view.py`, `view.lua` | string viewer: any `TALK`, EXE or `STATUS` string in the game's own windows, one shot per page: `view.py 054 030:0314 exe:01` |
 | `tools/debug/save.py` | save editor (`show`, `edit`) |
 | `tools/debug/regen.py` | runs all of the above: the phase-2 check. `--build marker` or `en` for the discs of `build.py`; `--only scenes` or `view`; `--resume` keeps proven scenes |
+| `tools/debug/stress.py` | saves with the longest names and extreme numbers, walked through every menu on both discs |
+| `tools/debug/speechtour.py`, `opentour.py` | every subtitle; the opening movie, both discs at the same movie frames. `--check` judges the last tour again |
+| `tools/debug/qasheets.py` | review sheets, English beside Japanese, from all of the above: `work/qa/tour/<group>/` |
+| `tools/debug/cover.py` | was every translated string drawn, was anything drawn in the Japanese font (waivers: `docs/text_unshown.tsv`) |
 | `tools/debug/units.lua`, `freeram.lua` | list the units on the field; is the RAM the tools use left alone by the game |
+
+## QA tour (phase 8, after a change of the disc)
+`tools/phase8.py` says what is missing. In this order, never beside a build:
+
+1. `python -X utf8 tools/debug/regen.py --build en`, `stress.py`, `speechtour.py --jobs 10`, `opentour.py`, and the publisher card:
+   `emu.py build/backguiner_service_en.cue --out work/qa/boot/en --frames 850 --shots 840` (original: `work/qa/boot/jp`).
+2. `python -X utf8 tools/debug/qasheets.py [GROUP]`: scenes, stress, speech, opening, text; the groups can run side by side.
+3. The skill's `qa_gate.py init work/qa/manifest.tsv work/qa/tour --glob "*.png" --build build/backguiner_service_en.bin`, `qa_gate.py todo ...
+   --out-dir work/qa/chunks`, `vqa.py <agent> <chunks> --verdicts work/qa/verdicts --brief docs/visual-qa-brief.md --glossary glossary.md`.
+   Sheets whose pixels are the same keep their verdict.
+4. `python -X utf8 tools/phase8.py`.
+
+`regen.py --resume` compares a shot's time with the disc, not with `scenes.lua`: after an edit of a scene delete its `.png`, `.sstate` and
+`_run/<scene>` in `work/states/en` and `work/states/scenes`.
+Pictures of part two that no scene of this disc shows: `wall1_*`, `wall2_*`, `wall3_*` (any picture of a `WALL` archive, by the game's own loader
+8001F804: number = archive * 100 + entry + 1) and `upgrade_0b` to `_15` (`TALK` 110, one per entry point).
 
 ## How the warp works
 No breakpoints: `scene_states.py` starts PS1 runs without `--debugger`. Once the EXE is in RAM, `warp.lua` patches it:

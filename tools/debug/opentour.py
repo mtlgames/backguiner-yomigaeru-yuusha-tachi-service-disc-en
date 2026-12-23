@@ -36,7 +36,7 @@ def play(which: str, every: int) -> str:
         old.unlink()
     cue = disc.cue() if which == "jp" else ROOT / "build/backguiner_service_en.cue"
     r = subprocess.run([sys.executable, "-X", "utf8", f"{SCRIPTS}/emu.py", str(cue), "--out", str(out), "--script",
-                        "tools/debug/opentour.lua", "--var", f"TOUR_EVERY={every if which == 'en' else 200}", "--frames", str(FRAMES)],
+                        "tools/debug/opentour.lua", "--var", f"TOUR_EVERY={every}", "--frames", str(FRAMES)],
                        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", stdin=subprocess.DEVNULL)
     return "" if r.returncode == 0 else f"{which}: emu.py exit {r.returncode}: {(r.stdout + r.stderr)[-300:]}"
 

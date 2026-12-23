@@ -1,13 +1,13 @@
 id	graphic	first	last	in	out	boxes	layout	en	jp
 MOV036:c0	G26	221	339	30	36	18-302,38-140	logo	Soaring Chapter: "Battlefield of Betrayal"	バックガイナー よみがえる勇者たち 飛翔編「うらぎりの戦場」
-MOV036:c1	G27	365	468	14	14	60-262,91-140	12 160 104 m;18 160 134 m	Executive Producer[n]Ryozo Sugawara	エグゼクティブプロデューサー 菅原良蔵
-MOV036:c2	G27	509	612	14	14	92-230,78-142	12 160 91 m;12 160 106 m;18 160 137 m	Character Design[n]Original Mechanical Concepts[n]Hisashi Hirai	キャラクターデザイン メカニック原案 平井久司
-MOV036:c3	G27	646	748	14	14	92-232,86-155	12 160 100 m;18 160 130 m;12 160 149 m	Mechanical Design[n]Ken Otsuka[n](Studio Hercules)	メカニックデザイン 大塚健 （スタジオへらくれす）
-MOV036:c4	G27	793	896	15	14	68-132,103-123 148-254,100-142	12 130 117 r;17 146 118 l;12 146 135 l	Art Director[n]Takumi Jizomoto[n](Jizo Studio)	美術監督 地蔵本拓嗣 （地蔵スタジオ）
-MOV036:c5	G27	958	1062	14	15	76-144,99-140 156-248,106-132	12 150 113 r;12 150 132 r;17 162 125 l	Color Design[n]Photography Director[n]Yuichi Masuda	色彩設定 撮影監督 増田雄一
-MOV036:c6	G27	1122	1225	14	14	54-130,102-123 143-270,99-143	12 138 117 r;17 152 118 l;12 152 137 l	Sound Director[n]Hideyuki Tanaka[n](Audio Tanaka)	音響監督 田中英行 （AUDIO・タナカ）
-MOV036:c7	G27	1273	1377	14	14	44-280,80-158	12 60 98 r;13 72 98 l;13 194 98 l;13 72 124 l;13 194 124 l;13 72 150 l	Music[n]Takashi Furukawa[n]Kenichi Nohira[n]Jun Takemoto[n]Satoru Morikawa[n]Minoru Kunii	音楽 古川崇 野平賢一 竹本純 森川悟 国井稔
-MOV036:c8	G27	1471	1575	14	15	70-138,97-120 156-250,95-148	12 152 115 r;17 164 116 l;14 164 142 l	Production Cooperation[n]Takao Kishida[n]Ving Kid's	制作協力 岸田隆夫 ビングキッズ
-MOV036:c9	G27	1628	1731	15	14	94-228,92-146	12 160 108 m;18 160 138 m	Game Director[n]Kenichi Hirasawa	ゲームディレクター 平澤健一
-MOV036:c10	G27	1802	1921	14	14	90-234,110-136	12 134 129 r;18 148 130 l	Director[n]Takashi Noto	監督 能戸隆
-MOV036:c11	G27	1955	2088	14	15	106-222,106-134	12 158 126 r;18 170 127 l	Produced by[n]Ving	製作 ビング
+MOV036:c1	G27	365	468	14	14	60-262,91-140	18 160 103 m;20 160 134 m	Executive Producer[n]Ryozo Sugawara	エグゼクティブプロデューサー 菅原良蔵
+MOV036:c2	G27	509	612	14	14	92-230,78-142	14 160 90 m;12 160 106 m;18 160 136 m	Character Design[n]Original Mechanical Concepts[n]Hisashi Hirai	キャラクターデザイン メカニック原案 平井久司
+MOV036:c3	G27	646	748	14	14	92-232,86-155	14 160 100 m;18 160 130 m;14 160 150 m	Mechanical Design[n]Ken Otsuka[n](Studio Hercules)	メカニックデザイン 大塚健 （スタジオへらくれす）
+MOV036:c4	G27	793	896	15	14	68-132,103-123 148-254,100-142	13 131 116 r;17 146 118 l;14 154 138 l	Art Director[n]Takumi Jizomoto[n](Jizo Studio)	美術監督 地蔵本拓嗣 （地蔵スタジオ）
+MOV036:c5	G27	958	1062	14	15	76-144,99-140 156-248,106-132	13 151 114 r;12 151 132 r;17 158 125 l	Color Design[n]Photography Director[n]Yuichi Masuda	色彩設定 撮影監督 増田雄一
+MOV036:c6	G27	1122	1225	14	14	54-130,102-123 143-270,99-143	13 138 115 r;17 148 116 l;16 215 138 m	Sound Director[n]Hideyuki Tanaka[n](Audio Tanaka)	音響監督 田中英行 （AUDIO・タナカ）
+MOV036:c7	G27	1273	1377	14	14	44-280,80-158	13 62 96 r;13 185 96 r;13 194 96 l;13 185 122 r;13 194 122 l;13 185 147 r	Music[n]Takashi Furukawa[n]Kenichi Nohira[n]Jun Takemoto[n]Satoru Morikawa[n]Minoru Kunii	音楽 古川崇 野平賢一 竹本純 森川悟 国井稔
+MOV036:c8	G27	1471	1575	14	15	70-138,97-120 156-250,95-148	12 150 109 r;17 160 114 l;16 162 142 l	Production Cooperation[n]Takao Kishida[n]Ving Kid's	制作協力 岸田隆夫 ビングキッズ
+MOV036:c9	G27	1628	1731	15	14	94-228,92-146	18 160 108 m;20 160 138 m	Game Director[n]Kenichi Hirasawa	ゲームディレクター 平澤健一
+MOV036:c10	G27	1802	1921	14	14	90-234,110-136	13 135 127 r;18 144 127 l	Director[n]Takashi Noto	監督 能戸隆
+MOV036:c11	G27	1955	2088	14	15	106-222,106-134	16 166 123 r;22 173 127 l	Produced by[n]Ving	製作 ビング

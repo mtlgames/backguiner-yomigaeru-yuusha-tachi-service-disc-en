@@ -1,7 +1,7 @@
 id	box	speaker	en	jp
 110:026e	upgrade_count		P-Modules:  	Ｐモジュール数[half] [/half]
-110:0307	upgrade_note		[c:A](Upgraded)	[c:A]　【強化済み】
-110:0344	upgrade_note		[c:A]Need P-Modules	[c:A]Ｐモジュール不足
+110:0307	upgrade_note		[c:A][x:24](Upgraded)	[c:A]　【強化済み】
+110:0344	upgrade_note		[c:A][x:11]Need P-Modules	[c:A]Ｐモジュール不足
 110:0390	upgrade_name		[cell16][f1000]Kinglead	[cell16][f1000]キングリード
 110:03b2	upgrade_name		[cell16][f1000]Shin Mizuki	[cell16][f1000]水樹 慎
 110:03cb	upgrade		Add Full Repair[n]Laser Knife Up[n]HP Up (+150)[n]Armor Up (+50)[n]Mobility Up (+20)[n]Move Up (+2)[n]Add Beam Barrier[n]Add Self-Repair	ﾌﾙ･ﾘﾍﾟｱ追加装備[n]ﾚｰｻﾞｰﾅｲﾌ強化[n]ＨＰ強化(+150)[n]装甲強化(+50)[n]運動性強化(+20)[n]移動力強化(+2)[n]ビームバリア装備[n]自己修復機構装備

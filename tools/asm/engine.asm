@@ -52,16 +52,30 @@ store_image equ 0x8004DBD0
     li    a2, 48                ; its width
 .org 0x80036040
     li    a2, 72                ; system menu
+; save list: the slots are 156 wide (were 152) for the chapters' titles. They grow to the left, so that their right edge stays that
+; of the message below; the windows left of them give the 4 pixels
+.org 0x8002E6A8
+    li    v0, 140               ; the light behind the chosen slot, frame included: x (was 144), width (was 168)
+.org 0x8002E6B0
+    li    v0, 172
+.org 0x8002E768
+    li    a2, 116               ; window with the card's slot: width (was 120)
+.org 0x8002E7B8
+    li    v0, 116               ; free blocks: width (was 120)
 .org 0x8002E864
-    li    a2, 80                ; page number of the save list: x, width
+    li    a2, 76                ; page number: x (was 88), width (was 48)
 .org 0x8002E86C
     li    v0, 56
+.org 0x8002E908
+    li    a0, 148               ; the three slots: x (was 152), here for the first,
+.org 0x8002E92C
+    li    a2, 156               ; width,
+.org 0x8002EADC
+    li    a0, 148               ; x of the others (in a delay slot)
 .org 0x8003D894
     li    a0, 96                ; unit list: x of the pilots' names, in the rows and in the head
 .org 0x8003D96C
     li    a0, 96
-.org 0x8002E92C                 ; save list: width of the three slots (was 152)
-    li    a2, 156
 .org 0x8002EA50                 ; save list: x of the chapter's title (was 56), after "27."
     li    a1, 20
 .org 0x8003C73C                 ; weapon: x of the shots left, after "Uses" or "Ammo"
@@ -95,19 +109,19 @@ store_image equ 0x8004DBD0
     li    a0, 56
 .org 0x80032774
     li    a2, 208
-; pop-ups over a unit, centred on it by 80026CD0: their width (was 64-96)
+; pop-ups over a unit, centred on it by 80026CD0: their width (was 64-96), the text's, which starts at its left edge
 .org 0x80037EB0
     li    a1, 112               ; P module found
 .org 0x8003ADC8
-    li    a1, 112               ; ammunition refilled
+    li    a1, 88                ; ammunition refilled
 .org 0x8003AE20
-    li    a1, 112               ; HP restored
+    li    a1, 96                ; HP restored
 .org 0x8003AEDC
-    li    a1, 112               ; synchro level, burning gauge at their maximum
+    li    a1, 100               ; synchro level at its maximum
 .org 0x8003AFAC
-    li    a1, 112
+    li    a1, 100               ; burning gauge at its maximum
 .org 0x8003FFE8
-    li    a1, 128               ; healed with an item (only weapon 7): its name goes into the text
+    li    a1, 120               ; healed with an item (only weapon 7): its name goes into the text
 
 ; ---- hooks. Those at a function's start are "j new; nop": the draw log of tools/debug/warp.lua moves two instructions
 .org 0x80025CB8

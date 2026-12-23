@@ -9,6 +9,7 @@ Checks the dump against rom.sha1 first. files() collects every changed file; an 
 (tests/test_identity_disc.py). Changed files are kept in work/build/<name>/ too, for tools/debug/view.py ("EXE" is the executable).
 """
 import argparse
+import os
 import shutil
 import sys
 import time
@@ -49,7 +50,10 @@ def main() -> int:
         at.parent.mkdir(parents=True, exist_ok=True)
         at.write_bytes(data)
     image = ROOT / f"build/backguiner_service_{name}.bin"
+    before = (check_rom.sha1(image), image.stat()) if image.is_file() else None
     disc.pack(changed, image)
+    if before and before[0] == check_rom.sha1(image):  # the same disc: shots made of it stay valid (tools/phase8.py goes by time)
+        os.utime(image, ns=(before[1].st_atime_ns, before[1].st_mtime_ns))
     print(f"{image.relative_to(ROOT).as_posix()}  sha1 {check_rom.sha1(image)}  {time.strftime('%Y-%m-%d %H:%M:%S')}")
     return 0
 

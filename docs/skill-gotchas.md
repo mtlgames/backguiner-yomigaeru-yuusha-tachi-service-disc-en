@@ -39,3 +39,7 @@ One line each: the skill file it belongs in, then the fact.
 - `references/emulator-qa.md`: `emu.py --var` can't set a name the driver uses itself (`SHOT_EVERY`): the script sees the driver's value, without a warning.
 - `references/emulator-qa.md`: a build that runs while an emulator reads the same image gives all-black shots and exit 0. Don't put a check that builds beside a tour of `build/`.
 - `references/emulator-qa.md`: a movie that loads a data file first starts later than the original's (here 1 s): a route that presses start by frame number must wait for the later one.
+- `references/emulator-qa.md`: `scene_states.py regen --resume` compares a shot's time with the ROM only: a scene whose table entry changed is kept as proven. Delete its shot, state and `_run/` folder.
+- `references/emulator-qa.md`: a choice opens behind its question in the same window: question lines + options over the window's lines scroll the first options away. A width check per string can't see it; test the pair.
+- `references/emulator-qa.md`: a pop-up that the game centres as a window, with the text at its left edge, looks off-centre as soon as the window is wider than the text: size it to the text, one width per message.
+- `references/emulator-qa.md`: PCSX-Redux can die on exit under load (exit 4294967295, log complete up to "final frame", no shots written; once in about 160 runs): repeat that run before looking for a bug. `regen --resume` and `speechtour.py SCENE` do one scene.

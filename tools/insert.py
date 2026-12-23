@@ -24,7 +24,7 @@ MAPS = range(101, 110)  # scripts of the floors the player walks through
 LONG_PLACES = {30: (0x113E, 0x17C1), 31: (0x255,), 34: (0x245, 0xD70), 35: (0x2499, 0x2BFE), 36: (0x128E, 0x1549),
                59: (0x20F5, 0x2207, 0x241C, 0x24F4, 0x2E24, 0x368A, 0x3718, 0x38E8)}
 INTRO_X, INTRO_Y, INTRO_WIDTH = (16, 120, 224), 204, 84  # up to three names side by side in the character introductions
-INTRO_RIGHT, FRAME = 308, 8  # where the right one ends; the frame around a window
+INTRO_RIGHT, FRAME, GAP = 308, 8, 4  # where the right one ends; the frame around a window; between two frames, as in the original
 NAME_BYTES = extract.NAME - 1
 WEAPONS, WEAPON_BYTES = 2, 8  # the unit menu (8003E224) puts four names with their colours into one %s of 0x50 bytes
 
@@ -66,16 +66,19 @@ def intro_windows(places: list[int], needs: list[int]) -> list[tuple[int, int]]:
     """(x, w) of the names that stand side by side: those at `places` (indexes into INTRO_X), `needs` pixels wide."""
     if max(needs) <= INTRO_WIDTH:
         return [(INTRO_X[p], INTRO_WIDTH) for p in places]
-    size = [-(-n // 4) * 4 for n in needs]
-    wide = {p: max(INTRO_WIDTH, s) for p, s in zip(places, size)}
+    size = {p: -(-n // 4) * 4 for p, n in zip(places, needs)}
+    wide = {p: s if p == 1 else max(INTRO_WIDTH, s) for p, s in size.items()}
+    room = INTRO_RIGHT - INTRO_X[0] - (len(places) - 1) * (2 * FRAME + GAP)
+    while sum(wide.values()) > room:  # the one with the most to spare gives way: the frames must not touch
+        p = max(wide, key=lambda p: wide[p] - size[p])
+        if wide[p] == size[p]:
+            raise ValueError(f"names of {needs} px don't fit side by side")
+        wide[p] -= 4
     out = {0: (INTRO_X[0], wide.get(0, 0)), 2: (INTRO_RIGHT - wide.get(2, 0), wide.get(2, 0))}
-    if 1 in wide:  # in the middle of what the other two leave, no wider than its name
+    if 1 in wide:  # in the middle of what the other two leave
         left = INTRO_X[0] + wide[0] + FRAME if 0 in wide else INTRO_X[0] - FRAME
         right = out[2][0] - FRAME if 2 in wide else INTRO_RIGHT + FRAME
-        w = size[places.index(1)]
-        if w + 2 * FRAME > right - left:
-            raise ValueError(f"names of {needs} px don't fit side by side")
-        out[1] = ((left + right - w) // 2 // 4 * 4, w)
+        out[1] = ((left + right - wide[1]) // 2 // 4 * 4, wide[1])
     return [out[p] for p in places]
 
 
@@ -95,7 +98,7 @@ def intro_names(script: bytearray, new: dict[int, bytes]) -> None:
     for ins, after in zip(code, [*code[1:], None]):
         values = [v for _k, v in ins.args]
         if ins.op == 0x1B and values[1:4] == [INTRO_Y, INTRO_WIDTH, 12]:
-            if any(x >= values[0] for _at, x, _n in group):  # the next group starts from the left again
+            if any(x == values[0] for _at, x, _n in group):  # the next group; within one the middle name comes last
                 place()
             text = new.get(after.off, after.args[-1][1][:-1])
             at = script.index(bytes(values[:4]), ins.off + 1, ins.off + ins.length)

@@ -13,7 +13,7 @@ exe:010304	disc		[clear]This is the wrong disc[n]This is Disc %d	[clear]ＤＩ�
 exe:010334	disc		[clear]Disc change canceled[n]Checking the disc	[clear]ＤＩＳＣ交換はキャンセルされました[n]ＤＩＳＣをチェックしています
 exe:010378	weapon_note		Launches a special weapon	特殊兵器の射出を行う
 exe:010390	weapon_note		Resupplies ammo	弾薬の補給を行う
-exe:0103A4	weapon_note		Self-destructs when next to an enemy	敵が隣接すると自爆する
+exe:0103A4	weapon_note		Self-destructs next to an enemy	敵が隣接すると自爆する
 exe:0103BC	weapon_note		Lays mines	地雷の敷設を行う
 exe:0103D0	chapter		Battlefield of Betrayal	裏切りの戦場
 exe:0103E0	chapter		Battle in the Caverns	地下洞窟の戦い
@@ -323,9 +323,9 @@ exe:012F38	start_menu		Continue from the Awakening Chapter	覚醒編の続きか
 exe:012F4C	start_menu		Play the Awakening Chapter Digest	覚醒編ダイジェスト版から始める
 exe:012F6C	start_help		Start a new game in the Soaring Chapter[n]If you have a cleared Awakening Chapter save,[n]choose "Continue from the Awakening Chapter"	あたらしく飛翔編から始めます[n]覚醒編をクリアしたデータをお持ちの方は[n]覚醒編の続きからを選択して下さい
 exe:012FD4	start_help		Start the Soaring Chapter where the last one ended[n]You need a cleared save from the Awakening Chapter[n]Your stats and other data will carry over	覚醒編をクリアした所から飛翔編を始めます[n]覚醒編をクリアしたデータが必要です[n]以前のパラメーターなどを引き継ぎます
-exe:013048	start_help		The Awakening Chapter Digest on Disc 3 leaves out[n]movies and other content. We recommend starting[n]with the full version of the Awakening Chapter	ＤＩＳＣ ３に収録されている覚醒編ダイジェスト版[n]はムービーなどがカットされています[n]製品版の覚醒編から始める事をおすすめします
-exe:0130C8	title_head		Options	オプション
-exe:0130D4	title_menu		Events[n]Music[n]Characters	イベント再生[n] ＢＧＭ再生[n] キャラ紹介
+exe:013048	start_help		The Awakening Chapter Digest on Disc 3 leaves out[n]movies and other content. We recommend starting[n]with the full version of the Awakening Chapter.	ＤＩＳＣ ３に収録されている覚醒編ダイジェスト版[n]はムービーなどがカットされています[n]製品版の覚醒編から始める事をおすすめします
+exe:0130C8	title_head		[x:12]Options	オプション
+exe:0130D4	title_menu		[x:17]Events[x:72][n][x:21]Music[x:72][n][x:6]Characters[x:72]	イベント再生[n] ＢＧＭ再生[n] キャラ紹介
 exe:0130FC	title_menu		[x:15]New Game[x:72][n][x:14]Load Data[x:72][n][x:22]Options[x:72]	ゲームスタート[n] データロード [n]  オプション  
 exe:01312C	push_start		[f1000][x:33]PUSH START BUTTON	[f1000]ＰＵＳＨ　ＳＴＡＲＴ　ＢＵＴＴＯＮ
 exe:013150	replay_page		[x:8]Page %d/%d	[half] %d/%d[/half]ﾍﾟｰｼﾞ
@@ -476,14 +476,14 @@ exe:014078	ai_prompt		The AI will do the attacking[n]  	ＡＩによって攻撃
 exe:014098	ai_prompt		Order AI attack[n]No AI attack	ＡＩ攻撃を指示[n]ＡＩ攻撃しない
 exe:0140B8	turn_prompt		All units have acted[n]  	全ユニットが行動終了しました[n]  
 exe:0140D8	turn_prompt		End the turn[n]Continue this turn	ターン終了する[n]このターンを続ける
-exe:014160	item_pop		Ammo Resupplied	[half] 弾薬補給
-exe:01416C	item_pop		HP Fully Restored	[half] ＨＰ全回復
-exe:01417C	item_pop		Synchro Level Max	ｼﾝｸﾛﾚﾍﾞﾙMAX
-exe:014188	item_pop		Burning Gauge Max	ﾊﾞｰﾆﾝｸﾞｹﾞｰｼﾞMAX
+exe:014160	pop_ammo		Ammo Resupplied	[half] 弾薬補給
+exe:01416C	pop_hp		HP Fully Restored	[half] ＨＰ全回復
+exe:01417C	pop_max		Synchro Level Max	ｼﾝｸﾛﾚﾍﾞﾙMAX
+exe:014188	pop_max		Burning Gauge Max	ﾊﾞｰﾆﾝｸﾞｹﾞｰｼﾞMAX
 exe:0141C8	weapon_power		Heal[x:36][mono][half]%4d	回復力%4d
 exe:0141D4	weapon_effect		Lowers Synchro Level by %d%%	ｼﾝｸﾛﾚﾍﾞﾙ低下率 %3d[&]%%
 exe:0141EC	weapon_power		Power[x:36][mono][half]%4d	攻撃力%4d
-exe:0141F8	weapon_power		(Force%4d)	 （破壊力%4d）
+exe:0141F8	weapon_power		 (Force%4d)	 （破壊力%4d）
 exe:014208	weapon_range		Range %d-%d	射程 %d~%d
 exe:014214	weapon_kind		Mind Attack	精神攻撃
 exe:014220	weapon_kind		Hit %d%%	命中率%3d[&]%%
@@ -491,7 +491,7 @@ exe:014230	weapon_kind		For Melee	格闘戦用
 exe:01423C	weapon_kind		For Close Combat	近接戦用
 exe:014248	weapon_kind		For Shooting	射撃戦用
 exe:014254	weapon_kind		Heals Allies	味方の回復
-exe:014260	weapon_kind		Special Weapon	特殊兵器
+exe:014260	weapon_special		[x:178]Special Weapon	特殊兵器
 exe:01426C	pilot_stats		Synchro Limit[x:76][mono][half]%2d	[half]ｼﾝｸﾛ限界　 %2d
 exe:01427C	pilot_stats		[n]Willpower[x:68][mono][half]%3d	[n]精神耐久値 %3d
 exe:01428C	pilot_stats		[n]Focus[x:68][mono][half]%3d	[n]精神集中値 %3d

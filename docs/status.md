@@ -2,7 +2,14 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator is next (phase 7, Insert, fit, check, passed 2026-12-23: `python -X utf8 tools/phase7.py`, about 1 min, builds the disc).
+- **Phase:** 9. Release is next (phase 8, QA in the emulator, passed 2026-12-24: `python -X utf8 tools/phase8.py`, about 1 min; it judges the last
+  tour, so after any change of the disc the tour comes first: `docs/re/debug.md`, QA tour, about 10 min).
+- **Phase 8:** every scene, edited save, string, subtitle, movie card and 11 made-up saves with the longest names and extreme numbers were shot on the
+  final build beside the original and judged by an independent reviewer: 683 sheets, all ok (one note overruled with the reason in
+  `work/qa/verdicts/chunk_zzz_ruled.tsv`: a fleck the original movie has too). All 3590 translated strings were drawn, none in the
+  Japanese font. Fixed on the way: a choice of three lines that scrolled its first options away (`067:02e5`, `068:02e7`; `tests/test_choices.py`), name
+  plates over each other in the introductions, the save list's cursor and place, off-centre pop-ups and options menu, "Special Weapon" cut
+  off, "Which machine do you want to upgrade?" running into the list, a mistranslation (`035:0f43`), the staff cards moved onto the Japanese they replace.
 - **Phase 7:** everything is on the disc: text, redrawn pictures (`tools/pictures.py`), subtitles over the 53 voiced scenes of the digest and the
   introductions (`tools/speech.py`, D20) and the opening movie's 12 cards (`tools/opening.py`, D21). How they work: `docs/re/engine.md`.
   Against the original disc 7 files differ and `ZMOV/CARDS.BIN` is new; `phase7.py` unpacks the built disc to prove it. Toured on
@@ -24,14 +31,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
   new-game menu plays the digest of the prequel (Kakusei-hen, ACT.1): voiced stills, then stages 1-9 with the full story text.
   After stage 9 it asks for disc 1. The options' character introductions play here too.
 - **Where the English comes from:** the prequel's text by the `jp` column, never by id (offsets differ); D11, D15-D18 have the rest.
-- **Next:** phase 8. `docs/visual-qa-brief.md` and `docs/playtester-brief.md` are ready (the prequel's, adapted). Its tools for the sheets
-  (EN beside JP, manifest) are in the prequel's `tools/`; none of them is copied here yet.
-  - Pictures of the survey seen in the running game: publisher, both title logos, chapter cards 1-9, opening cards, Galderant (scene `digest_0e`).
-    **Not seen in the running game**, only in the built archives (`python -X utf8 tools/pictures.py` -> `work/gfx/in_build.png`): `WALL1` 94, chapter
-    cards 10-18, "Title Undecided", Mission Preparation (`WALL2` 27, 28), the upgrade screen (`WALL3` 59). They belong to part two or are
-    unused; find a scene for them or show them by swapping the picture number.
+- **Next:** phase 9. `tools/release.py` is not here yet (the prequel's `tools/` and the skill's `assets/release.py` have one). Agent playtesters with
+  `docs/playtester-brief.md` on the release candidate, findings in `docs/bugs.md`; the disc swap both ways with Hishou-hen's patched disc 1 (D11);
+  README with the base hashes. A picture of part two that no scene of this disc shows has its own warp (`wall1_..`, `wall2_..`, `wall3_..`, `upgrade_..`).
 - **Known limits:** the logo in the opening movie fades in and out at about 11 frames per second instead of 15 (D21); the movie starts 2 s
-  later than the original's (black screen, it loads the cards); soft patches beside the staff's names where Japanese stood.
+  later than the original's (black screen, it loads the cards); level smears between the letters of the
+  opening's logo and soft patches beside the staff's names where Japanese stood (D22).
 - **For the Hishou-hen repo:** take over our English of `exe:012368`, `exe:014740` and `exe:014824` (same Japanese, reviewed here); the weapon names
   `sta2:144`-`176` are that repo's wording since 2026-12-23, so compare them again if it changes them (D11). Its pilot page still cuts the "g" of "Shooting"; `engine.asm` 8003CA98 here has the fix. Names of part two are in our
   `glossary.md` (D16). Its discs hold the same scripts 43 and 46, `MOV036` and movie player, so `speech.*`, `opening.*` and their hooks fit as they are.

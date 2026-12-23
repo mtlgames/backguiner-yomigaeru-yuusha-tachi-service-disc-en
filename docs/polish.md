@@ -17,3 +17,8 @@ disc's new text were applied. A review of the whole phase (2026-12-23) found one
 - [x] `006:22b3` "Defend the Kisarazu Base" without the Maritime Self-Defense Force: kept, the defeat condition needs the lines; `006:2252` has it in full.
 - [x] `018:0ed0` "lurking" dropped from the objective: kept, the box has 288 px.
 - [x] `065:0aca` "come waltzing in here", `exe:06C950` "Heh.", `exe:01197C` "Toryaaa!": kept, the prequel's.
+- [x] Phase 8, `exe:0120A8` "as its newest member": kept, the prequel's (D11).
+- [x] Phase 8, `sta0:070` "Dolorun", `sta2:057` "Arm Missiles", `sta2:130` "Bad Bang Chop", `sta2:133` "Dran Boogie": kept, Hishou-hen's patch has
+  them, the first two also the prequel's (D11); "Arm Missile Launcher" is 110 px and the weapon column has 96.
+- [x] Phase 8, `035:0f43` "read the report" against 報告を聞いた: fixed to "heard". Hishou-hen's patch has its own wording there, which is right.
+- For the owner, no work here: Hishou-hen's `engine.asm` has the 112-pixel pop-ups too (off-centre when the text is shorter); fixed on this disc in phase 8.

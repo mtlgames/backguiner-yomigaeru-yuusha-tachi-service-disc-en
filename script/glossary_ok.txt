@@ -5,7 +5,7 @@ sta0:040 on foot; the unit column has 80 px and her full name is in the pilot co
 sta0:041 on foot; the unit column has 80 px and her full name is in the pilot column beside it
 sta0:042 on foot; the unit column has 80 px and her full name is in the pilot column beside it
 sta1:029 the pilot column has 104 px
-sta1:030 the pilot column has 104 px
+sta1:030 "Ground Soldier": the pilot column has 104 px, "Ground Force Soldier" 109
 103:0d1f a caption has 146 px; both full names stand on the plates of their other rooms
 107:036b the box has 140 px; the building is "Research Facility" in chapter 9 too
 108:036b the box has 140 px; the building is "Research Facility" in chapter 9 too

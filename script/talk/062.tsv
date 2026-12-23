@@ -83,6 +83,6 @@ id	box	speaker	en	jp
 062:24ec	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
 062:251b	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 062:266b	caption		Shell Hangar	シェル格納庫
-062:268d	talk	整備班長	[clear]Which machine do you want to upgrade?	[clear]どの機体を改造する？
+062:268d	talk	整備班長	[clear]Which machine do you want[n]to upgrade?	[clear]どの機体を改造する？
 062:26b6	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 062:282f	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]

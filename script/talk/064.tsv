@@ -70,7 +70,7 @@ id	box	speaker	en	jp
 064:1cda	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
 064:1d09	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 064:1e59	caption		Shell Hangar	シェル格納庫
-064:1e7b	talk	整備班長	[clear]Which machine do you want to upgrade?	[clear]どの機体を改造する？
+064:1e7b	talk	整備班長	[clear]Which machine do you want[n]to upgrade?	[clear]どの機体を改造する？
 064:1ea4	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 064:2078	talk	麻生 鈴音	Ah, Shin-sama, you came![wait]	あっ、慎さま、来てくれたんですか。[wait]
 064:2104	talk	湊 響子	Perfect timing. Since she's here, we were going[n]to test Suzune-san's Synchro Level, but...[wait]	ちょうどよかった。[n]せっかくですから、鈴音さんのシンクロレベルを[n]調べようとしたのだけれど…[wait]

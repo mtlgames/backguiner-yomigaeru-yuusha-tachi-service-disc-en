@@ -105,7 +105,7 @@ local function after(frames)  -- no string to go by: this long after the last ke
   return { ok = function(G, n, pressed) return pressed and n > pressed + frames end }
 end
 
-S.title = { title = true, ok = function(G, n) return n > 1300 end }
+S.title = { title = true, ok = function(G, n) return n > 1700 end }  -- the logo has slid in and "push start" is lit
 S.menu = { menu = true, shows = "exe:0130FC" }
 S.load = on(S.menu, "1200 circle", "exe:012B6C")
 S.options = on(S.menu, "1200 down;60 circle", "exe:0130D4", { frame = seen_all })
@@ -278,12 +278,28 @@ for _, n in ipairs({ 33, 34, 36 }) do
   end }
 end
 
+-- Pictures of the graphics survey (docs/re/graphics.md) that this disc's own scenes don't show: the prequel's title, chapter cards
+-- 10-18, the unused cards, Mission Preparation, the upgrade screen. The title's two logos too: there they stand on a picture. The game's own background instruction puts each on the screen.
+-- Its number is archive * 100 + entry, both WALL<archive> and the entry counted as in graphics.md, plus 1.
+for _, p in ipairs({ { 1, 89 }, { 1, 94, 95 }, { 2, 9, 28 }, { 3, 59 } }) do
+  for entry = p[2], p[3] or p[2] do
+    S[string.format("wall%d_%d", p[1], entry)] = { hold = 200, ok = after(60).ok,
+      code = code(op(0x44, 0), op(0x54), op(0x31), op(0x52), op(0x3A, 0, 0),
+                  op(0x38, 0, 0, 0, { p[1] * 100 + entry + 1 }), op(0x3A, 0, 0), op(0x3A, 100, 20)) }  -- as TALK 30 begins a scene
+  end
+end
+
+-- The upgrade screen with its text: TALK 110, an entry point for each pilot (part two plays it, from TALK 61-68).
+for n = 0x0B, 0x15 do
+  S[string.format("upgrade_%02x", n)] = { hold = 200, code = code(op(0x3A, 100, 1), op(0x05, 110, n)), expect = { 110 } }
+end
+
 -- Adventure mode: flag 30D on, variable 10F = the chapter's script (54-59), entry point 1; as TALK 111 does it.
 local V10F = { 0x10F, var = true }
 local function adventure(chapter, entry)
   return op(0x07, { 0x30D }), op(0x0E, V10F, 50 + chapter), op(0x04, V10F, entry)
 end
-for n = 4, 9 do S["adv" .. n] = { stage = n, hold = 300, code = code(adventure(n, 1)), expect = { 50 + n, 1 } } end
+for n = 4, 9 do S["adv" .. n] = { stage = n, hold = 600, code = code(adventure(n, 1)), expect = { 50 + n, 1 } } end
 S.adv9_f0 = { stage = 9, hold = 200, code = code(adventure(9, 0xF0)), expect = { 59, 0xF0 } }
 -- The rooms, from the developers' room menu (TALK 120, entry point 6E): TALK 111 loads the graphics, 101-109 the room.
 for i, r in ipairs({ { 0xC8, 0xC9 }, { 0xC8, 0xC9 }, { 0xC8, 0xC9 }, { 0xC8, 0xC9 }, { 0xC8, 0xC9 }, { 0xC8, 0xCA },

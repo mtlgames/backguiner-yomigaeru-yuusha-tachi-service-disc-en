@@ -88,7 +88,7 @@ id	box	speaker	en	jp
 065:2885	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
 065:28b4	unit_choice		Kinglead[n]Tsugumi[n]Jeso[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 065:2a1e	caption		Shell Hangar	シェル格納庫
-065:2a40	talk	整備班長	[clear]Which machine do you want to upgrade?	[clear]どの機体を改造する？
+065:2a40	talk	整備班長	[clear]Which machine do you want[n]to upgrade?	[clear]どの機体を改造する？
 065:2a69	unit_choice		Kinglead[n]Tsugumi[n]Jeso[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]ジェソ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 065:2c53	talk	相田 ひびき	All right, let's start training on the brain-wave[n]synchro aiming system. Are you both ready?[wait]	じゃあ、脳波同調照準システムの訓練を始めるわね。[n]二人とも準備はいい？[wait]
 065:2cb8	talk	水樹 慎	Huh? What are you doing?[n]Dressed in those inner suits...[wait]	あれ、何をやっているんですか？[n]インナースーツなんか着て…[wait]

@@ -84,7 +84,7 @@ id	box	speaker	en	jp
 061:2629	talk	矢代 要	So I thought, if I threw you across the room,[n]Shin-kun, maybe I'd feel better...[wait]	だからぁ、慎君を投げ飛ばしたら[n]スカッとするんじゃないかと思って…[wait]
 061:268a	talk	水樹 慎	Please don't throw people around for a[n]dumb reason like that![wait]	そんな、しょーもない理由で[n]人を投げ飛ばさないでください！[wait]
 061:276f	talk	整備班長	Yo, so you're the high school pilot everybody's[n]talkin' about. We're the crack maintenance team[n]that just got assigned to the Mobile Unit.[wait]	よぉ、お前が噂の高校生パイロットか。[n]俺達は、今度から特機隊に配属になった[n]腕利きの整備チームだ。[wait]
-061:27d7	talk	整備班長	[clear]Leave the Shells to us. We'll even upgrade 'em for[n]you, on the quiet from the big shots upstairs.[wait]	[clear]シェルの事は俺達に任せてくれ。[n]上の偉いさん達には内緒で改造もしてやるぜ。[wait]
+061:27d7	talk	整備班長	[clear]Leave the Shells to us. We'll even upgrade 'em for[n]you, and the big shots upstairs needn't know.[wait]	[clear]シェルの事は俺達に任せてくれ。[n]上の偉いさん達には内緒で改造もしてやるぜ。[wait]
 061:282a	talk	整備班長	[clear]But upgrades take special parts called[n][c:E]P-Modules[c:F]. When you move out, don't[n]forget to pick 'em up for us.[wait]	[clear]ただし、改造には[c:E]Ｐモジュール[c:F]っていう[n]改造用パーツが必要なんだ。[n]出動したら忘れずに拾ってきてくれよ。[wait]
 061:289c	talk	整備班長	[clear]And by way of sayin' hello, we've souped up your[n][c:E]Repair Kit[c:F] and [c:E]Supply Kit[c:F]. Check 'em out later.[wait]	[clear]それと、あいさつ代わりに[c:E]リペアキット[c:F]と[n][c:E]補給キット[c:F]を改造しておいてやったぜ。[n]あとで確認してくれよ。[wait]
 061:2910	talk	整備班長	[clear]One more thing. A part called [c:E]Full Repair[c:F] has[n]been added to your swappable gear.[wait]	[clear]それにもう一つ、[c:E]フル・リペア[c:F]っていうパーツが[n]交換武装に追加されている。[wait]
@@ -96,7 +96,7 @@ id	box	speaker	en	jp
 061:2ac1	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
 061:2af0	unit_choice		Kinglead[n]Tsugumi[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 061:2c20	caption		Shell Hangar	シェル格納庫
-061:2c42	talk	整備班長	[clear]Which machine do you want to upgrade?	[clear]どの機体を改造する？
+061:2c42	talk	整備班長	[clear]Which machine do you want[n]to upgrade?	[clear]どの機体を改造する？
 061:2c6b	unit_choice		Kinglead[n]Tsugumi[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 061:2dc4	talk	水樹 慎	There's nobody here.[wait]	ここには、誰もいないな。[wait]
 061:2e35	talk	整備班長	Well, well! You picked up every last[n]P-Module on that last run?[wait]	ほぉ、前回の出動ではＰモジュールを全部[n]回収したのか。[wait]

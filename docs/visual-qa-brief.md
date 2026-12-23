@@ -33,12 +33,19 @@ Not a bug, `ok`:
   line that wraps there is no bug. Judge only their letters, spelling and meaning. The game prints `%%` as one `%`.
 - Windows and name plates wider than the original's: widened for English.
 - A "..." line whose window shows dots; text still typing out; a cursor mid-blink; a fade; an animation or a walking
-  unit caught at another moment than the original's; a random damage number or hit that differs.
+  unit caught at another moment than the original's (scene `room8`: the lift's door slides, its red mark is the original's); a random damage number or hit that differs.
 - **Subtitles** of the digest (at the bottom) and the character introductions (at the top): they have no counterpart in the
-  original, which has only speech. White bold letters with a dark edge, without a box, are the style. Judge if they can be
-  read, fit and are good English.
+  original, which has only speech. White bold letters with a dark edge, without a box, are the style. The right side of the
+  `speech/` sheets is a machine transcription of the speech in our own letters: it can have mishearings. Judge if the
+  English can be read, fits, is good English and doesn't contradict what is said.
+- Scenes `wall..` are single pictures of the survey on a black screen; `upgrade_..` is the upgrade screen of part two,
+  started without a game behind it (0 modules, a picture may be missing on both sides).
 - **Opening movie:** title logo and staff cards are drawn in English in place of the Japanese, on the moving picture. A frame at
-  the start or end of a card is faded on purpose. Judge leftovers of Japanese strokes, streaks and fringes. English lettering
+  the start or end of a card is faded on purpose. Judge leftovers of Japanese strokes, streaks and fringes: an issue when
+  a piece of a Japanese character can be recognised or a spot draws the eye in a moving picture; a slightly soft or speckled
+  patch where the Japanese stood is accepted (D22). So are, on the logo card (movie frames 221-339), short level smears in the
+  gaps between and just around the English letters, and faint traces on a moving picture while a card fades in or out (under a second). English lettering has to
+  be right and readable on every card. English lettering
   of the original stays as it is. The two sides may be up to a second apart.
 - Made-up saves with the longest names and extreme numbers, so units, pilots and stats that make no sense together are
   meant. If the original's screen breaks in the same way, it is the game's own. If the two sides show different screens:
@@ -46,7 +53,9 @@ Not a bug, `ok`:
 - Emblems painted on robots (特機, 特警) and the scroll in the dojo (武) stay Japanese (D12). The scribbled signature on a
   framed picture in the digest is scenery.
 - The developers' menus, scripts 120 and 121, stay Japanese (D19).
-- Rulings in `docs/decisions.md` and `docs/polish.md`: search them for the id or word before you call wording an issue. Among them:
+- Rulings in `docs/decisions.md`, `docs/polish.md` and `script/glossary_ok.txt` (names shortened because the column holds no more):
+  search all three for the id or word before you call wording an issue. Among them:
+  "Ground Soldier" for 陸自隊員 in the pilot column (the full name is wider than the column);
   save titles and slots say only "Awakening", "Soaring", "Final" (D15); `054:14cb` has Shizuku's name on the plate where the
   original has Shin's (D14); titles of chapters 10-18 are shortened to fit (D17).
 - Bars of HP, SYNCHRO, BURNING and EXP pulse between dark and bright on both discs: another shade is no bug.

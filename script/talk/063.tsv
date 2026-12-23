@@ -87,7 +87,7 @@ id	box	speaker	en	jp
 063:2527	talk	整備班長	[clear]Which machine's weapons[n]do you want to swap?	[clear]どの機体の武装を交換する？
 063:2556	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 063:26a6	caption		Shell Hangar	シェル格納庫
-063:26c8	talk	整備班長	[clear]Which machine do you want to upgrade?	[clear]どの機体を改造する？
+063:26c8	talk	整備班長	[clear]Which machine do you want[n]to upgrade?	[clear]どの機体を改造する？
 063:26f1	unit_choice		Kinglead[n]Tsugumi[n]Baisch Kai[n]Vascus[n]Suiran[n]Cygnus[n]Galvan[n]Mikagami[n]Gervais	キングリード[n]ツグミ[n]バイッシュ改[n]バスクス[n]スイラン[n]シグナス[n]ガルバン[n]ミカガミ[n]ジェバイス
 063:289e	talk	相田 ひびき	Currently stable at Synchro Level 7.[wait]	現在、シンクロレベル７で安定しています。[wait]
 063:28e7	talk	湊 響子	Understood. Next, we'll restart the BCS in[n]aggressive mode and test it. Stop the BCS for now.[wait]	わかりました。[n]次はＢＣＳをアグレッシブモードで再起動して[n]テストします。いったん、ＢＣＳを止めて。[wait]

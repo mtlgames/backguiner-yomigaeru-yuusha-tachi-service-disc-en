@@ -117,6 +117,21 @@ class MarkerTest(unittest.TestCase):
         self.assertEqual(seen, sum(name.startswith("sta") for name in self.new))
         self.assertEqual(old, new, "something besides the names changed")
 
+    def test_names_of_an_introduction_do_not_touch(self):
+        script, _tail = speech.split(unpacked(entries(self.read("DATA/TALK.BPE"))[extract.INTROS - 1]))
+        frames, seen = [], 0
+        for ins in tak.parse(script)[2]:
+            values = [v for _k, v in ins.args]
+            if ins.op == 0x1B and values[1] == insert.INTRO_Y:
+                frames.append((values[0] - insert.FRAME, values[0] + values[2] + insert.FRAME))
+            elif ins.op == 0x00:  # the end of one introduction
+                frames.sort()
+                for (_x, end), (after, _end) in zip(frames, frames[1:]):
+                    self.assertLessEqual(end, after, f"before {ins.off:04x}: {frames}")
+                seen += len(frames)
+                frames = []
+        self.assertEqual(seen, 47)
+
     def test_scripts(self):
         old, new = entries(original("DATA/TALK.BPE")), entries(self.read("DATA/TALK.BPE"))
         speakers = {self.rows[name]["jp"]: text for name, text in self.new.items() if name.startswith("spk:")}

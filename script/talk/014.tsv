@@ -5,7 +5,7 @@ id	box	speaker	en	jp
 014:07bb	talk	モリマサ	A puny barrier like this won't work on me.[n]Prepare yourself, Mizuha![wait]	この程度の結界など効かないぜ。[n]覚悟するんだな、ミズハ！[wait]
 014:085d	talk	麻生 鈴音	Ahh... Without me, no one can stop Beckers...[wait]	あぁ、わたくしがいなくてはベッケルスを[n]止められない…[wait]
 014:09a1	talk	麻生 鈴音	No! If you destroy Beckers, the energy in its[n]body will run wild and wipe out the city.[wait]	いけない！[n]ベッケルスを倒せば、暴走する体内エネルギーで[n]街が消滅します。[wait]
-014:0c34	win5		  Synchro Level Down	　シンクロレベル低下
+014:0c34	win5		[x:20]Synchro Level Down	　シンクロレベル低下
 014:0c70	win6		Orders for the Dabail Squad	ダバイル隊への命令
 014:0cae	win6		Orders for the Zephros Squad	ゼフロス隊への命令
 014:0d30	win1		Orders:  	行動命令　

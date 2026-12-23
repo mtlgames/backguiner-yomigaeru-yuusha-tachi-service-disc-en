@@ -15,7 +15,7 @@ read on a sheet; movie text on screen for under a second.
 | # | Text | Where | Notes | English |
 |---|---|---|---|---|
 | G1-G9 | chapter cards 第1話 to 第9話 | `WALL2` 0-8 | **reached on this disc**; the prequel's titles, its redraws can be reused | drawn: `graphics/en/WALL2_0` to `_8`, the prequel's |
-| G10-G18 | chapter cards 第10話 to 第18話 (titles: Hishou-hen's `docs/re/graphics.md`) | `WALL2` 9-17 | not reached here (stage 10 asks for disc 1); same file, so same redraw | drawn: `WALL2_9` to `_17` |
+| G10-G18 | chapter cards 第10話 to 第18話 (titles: Hishou-hen's `docs/re/graphics.md`) | `WALL2` 9-17 | not reached in play (stage 10 asks for disc 1), scenes `wall2_9` to `_17` show them; same file, so same redraw | drawn: `WALL2_9` to `_17` |
 | G19 | タイトル未定 ("title undecided") | `WALL2` 18-26 | placeholders; guess: never shown | drawn: `WALL2_18` to `_26` |
 | G20 | 作戦準備 | `WALL2` 27, 28 | "mission preparation", left and right | drawn: `WALL2_27`, `_28` |
 | G21 | バックガイナー logo + よみがえる勇者たち | `WALL1` 89 | title | drawn: `WALL1_89`, the prequel's |

@@ -342,9 +342,11 @@ class EnglishTest(unittest.TestCase):
         self.assertEqual(insert.intro_windows([0, 2], [60, 70]), [(16, 84), (224, 84)])  # nothing too wide: as in the original
         self.assertEqual(insert.intro_windows([0, 2], [66, 101]), [(16, 84), (204, 104)])
         self.assertEqual(insert.intro_windows([0], [112]), [(16, 112)])
-        windows = insert.intro_windows([0, 1, 2], [72, 66, 101])
-        for (x, w), (after, _w) in zip(windows, windows[1:]):
-            self.assertLessEqual(x + w + 8, after - 8)
+        for needs in ([72, 66, 101], [60, 101, 55], [70, 101, 55]):
+            windows = insert.intro_windows([0, 1, 2], needs)
+            for (x, w), (after, _w), need in zip(windows, windows[1:], needs):
+                self.assertLessEqual(x + w + 8 + 2, after - 8)  # their frames don't touch
+                self.assertGreaterEqual(w, need)
         with self.assertRaises(ValueError):
             insert.intro_windows([0, 1, 2], [112, 112, 112])
 
