@@ -11,6 +11,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/backguiner_service_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 3600 --sheet` (scenes: `tools/debug/scenes.tsv`; all of them, saves and string viewer, about 2 min: `python -X utf8 tools/debug/regen.py`; never ask the user to play to a scene)
 - Tours:    `python -X utf8 tools/debug/speechtour.py --jobs 10` (every subtitle of the digest and introductions), `python -X utf8 tools/debug/opentour.py` (opening movie against the original), `tools/debug/moviestart.py` (it starts at once, after a change of its card file); not while a build runs. Phase 7 check, builds the disc: `python -X utf8 tools/phase7.py`. Phase 8 check: `python -X utf8 tools/phase8.py`, after the QA tour of `docs/re/debug.md`
 - Release:  `python -X utf8 tools/release.py --version X.Y` (build, gates, patch, zip: about 2 min; `--force` overwrites; after a change of the disc the QA tour comes first; never publish without the user). Agent playtest: `tools/debug/playstart.py`, findings in `docs/bugs.md`
+- Human QA: `python -X utf8 tools/debug/humanqa.py` (background; the user plays, `humanqa.py watch` of the skill prints the reports; `--prepare` after each build)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths

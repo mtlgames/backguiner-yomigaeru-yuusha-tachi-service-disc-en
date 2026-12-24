@@ -37,7 +37,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
   new-game menu plays the digest of the prequel (Kakusei-hen, ACT.1): voiced stills, then stages 1-9 with the full story text.
   After stage 9 it asks for disc 1. The options' character introductions play here too.
 - **Where the English comes from:** the prequel's text by the `jp` column, never by id (offsets differ); D11, D15-D18 have the rest.
-- **Next:** nothing is open here. The owner publishes v1.0 (skill, `references/pipeline.md` §Publish). When Hishou-hen's patch is released, its README should
+- **Human QA:** first session opened 2026-12-24 on the v1.0 disc: `python -X utf8 tools/debug/humanqa.py` (in the background; reports in
+  `work/qa/human/`, skill `references/human-qa.md`). Its card has a save for each chapter and two battles. After a build: `--prepare`.
+- **Next:** the reports of that session, if any. The owner publishes v1.0 (skill, `references/pipeline.md` §Publish). When Hishou-hen's patch is released, its README should
   say the same about changing discs, and D23 can be taken up again. A picture of part two that no scene of this disc shows has its own warp
   (`wall1_..`, `wall2_..`, `wall3_..`, `upgrade_..`).
 - **Known limits:** the logo in the opening movie fades in and out at about 11 frames per second instead of 15 (D21); the movie starts 2 s
