@@ -4,7 +4,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
 
 - **Phase:** 9. Release: passed 2026-12-24. `python -X utf8 tools/release.py --version 1.0 --force` builds the disc (sha1 162c141077d0), runs every
   gate, makes `release/BackGuiner_Service_EN_v1.0.zip` (0.9 MB: patch and README), applies the patch again and compares. About 1 min.
-  **Not published:** that is the owner's call (D9). The gates judge the last QA tour, so after any change of the disc the tour comes first
+  **Published 2026-12-24** as GitHub release `v1.0`, on the owner's word (D9). The gates judge the last QA tour, so after any change of the disc the tour comes first
   (`docs/re/debug.md`, QA tour, about 5 min).
 - **Playtest:** eleven agents played the release candidate: chapters 1-9 to their save screens (cheat on), the digest and stage 1 by hand, all menus.
   Findings, fixes and rulings: `docs/bugs.md`. The three small fixes made after it were seen in the tour of the final disc, not played again.
@@ -37,9 +37,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   new-game menu plays the digest of the prequel (Kakusei-hen, ACT.1): voiced stills, then stages 1-9 with the full story text.
   After stage 9 it asks for disc 1. The options' character introductions play here too.
 - **Where the English comes from:** the prequel's text by the `jp` column, never by id (offsets differ); D11, D15-D18 have the rest.
-- **Human QA:** first session opened 2026-12-24 on the v1.0 disc: `python -X utf8 tools/debug/humanqa.py` (in the background; reports in
+- **Human QA:** the owner played the v1.0 disc on 2026-12-24 (three sessions, no reports, "all good"): `python -X utf8 tools/debug/humanqa.py` (in the background; reports in
   `work/qa/human/`, skill `references/human-qa.md`). Its card has a save for each chapter and two battles. After a build: `--prepare`.
-- **Next:** the reports of that session, if any. The owner publishes v1.0 (skill, `references/pipeline.md` §Publish). When Hishou-hen's patch is released, its README should
+- **Next:** players' reports (GitHub issues). `tools/clean.py` ran after the release: `build.py` and the skill's `fetch_emu.py` bring back what it
+  deleted, `tools/debug/regen.py` the saves and states. When Hishou-hen's patch is released, its README should
   say the same about changing discs, and D23 can be taken up again. A picture of part two that no scene of this disc shows has its own warp
   (`wall1_..`, `wall2_..`, `wall3_..`, `upgrade_..`).
 - **Known limits:** the logo in the opening movie fades in and out at about 11 frames per second instead of 15 (D21); the movie starts 2 s
